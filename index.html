@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>2027，AI开始收账 · 李尚龙年度演讲全文</title>
+<style>
+:root{
+  --paper:#E9ECE4; --sheet:#F8F9F4; --ink:#1E2928; --ink2:#5B6764; --rule:#CDD3C8;
+  --redrule:#E3B9B4; --seal:#B0242C; --indigo:#24477C; --hilite:#F3E2A0;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --fs:17px; --side:272px; --bar:56px;
+}
+body.night{--paper:#151B1A;--sheet:#1C2423;--ink:#E3E7E1;--ink2:#9AA6A2;--rule:#33403D;--redrule:#5A3433;--seal:#E0525A;--indigo:#9DB9EA;--hilite:#5A4F1E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--fs);line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--sheet);border-bottom:1px solid var(--rule);z-index:30}
+.bar .brand{font-family:var(--serif);font-weight:700;font-size:17px;white-space:nowrap;text-decoration:none}
+.bar .brand i{font-style:normal;color:var(--seal)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--seal);width:0}
+.srch{flex:1;max-width:420px;margin-left:auto;position:relative}
+.srch input{width:100%;font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:4px}
+.tools{display:flex;gap:4px}
+.tools button,.menu{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer;white-space:nowrap}
+.tools button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.menu{display:none}
+.results{position:absolute;top:42px;right:0;width:min(560px,92vw);max-height:70vh;overflow:auto;background:var(--sheet);border:1px solid var(--rule);box-shadow:0 12px 32px rgba(20,30,28,.18);border-radius:6px;display:none}
+.results.on{display:block}
+.results .rc{font-size:13px;color:var(--ink2);padding:10px 14px;border-bottom:1px solid var(--rule)}
+.results button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.6;padding:9px 14px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.results button:hover,.results button:focus{background:var(--paper)}
+.results small{display:block;color:var(--seal);font-size:12px}
+mark{background:var(--hilite);color:inherit;padding:0 1px}
+
+/* sidebar */
+.side{position:fixed;top:var(--bar);bottom:0;left:0;width:var(--side);overflow:auto;padding:18px 12px 40px 18px;border-right:1px solid var(--rule);background:var(--paper);font-size:14px;line-height:1.5;z-index:20}
+.side ol{list-style:none;margin:0;padding:0}
+.ng{margin-bottom:14px}
+.ng-h{font-family:var(--serif);font-size:13px;color:var(--seal);margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--redrule)}
+.nl{display:flex;gap:8px;padding:5px 6px;text-decoration:none;border-radius:3px}
+.nn{font-family:var(--serif);color:var(--ink2);min-width:2.2em}
+.side li.on>.nl{background:var(--sheet);font-weight:600}
+.side li.on>.nl .nn{color:var(--seal)}
+.ns{display:none;margin:2px 0 6px 2.9em!important;border-left:1px solid var(--rule)}
+.side li.on .ns{display:block}
+.ns a{display:block;padding:3px 0 3px 10px;text-decoration:none;color:var(--ink2);font-size:13px}
+.ns a.on{color:var(--ink);box-shadow:inset 2px 0 0 var(--seal)}
+
+/* main */
+main{margin-left:var(--side);padding:calc(var(--bar) + 28px) 28px 80px}
+.wrap{max-width:780px;margin:0 auto}
+
+/* hero */
+.hero{background:var(--sheet);border:1px solid var(--rule);padding:44px 44px 36px;position:relative;overflow:hidden}
+.hero .by{font-size:14px;color:var(--ink2);margin:0}
+.hero h1{font-family:var(--serif);font-weight:900;margin:10px 0 6px;line-height:1.08;letter-spacing:.02em}
+.hero h1 .yr{display:block;font-size:clamp(64px,11vw,124px);color:var(--ink)}
+.hero h1 .tt{display:block;font-size:clamp(36px,6vw,64px)}
+.hero .tag{font-family:var(--serif);font-size:20px;margin:14px 0 0;color:var(--ink2)}
+.big-seal{position:absolute;right:38px;top:40px;width:118px;height:118px;border:4px solid var(--seal);color:var(--seal);border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:26px;line-height:1.15;text-align:center;transform:rotate(-8deg);opacity:.9}
+.intro-note{font-size:15px;color:var(--ink2);margin:22px 0 0;max-width:36em}
+
+.ledger{margin-top:28px;background:var(--sheet);border:1px solid var(--rule)}
+.ledger h2,.toolkit h2{font-family:var(--serif);font-size:22px;margin:0;padding:18px 24px 12px;border-bottom:2px solid var(--seal)}
+.ledger h2 small,.toolkit h2 small{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--ink2);margin-left:10px}
+.ledger table{width:100%;border-collapse:collapse;font-size:15px}
+.ledger td{padding:11px 12px;border-bottom:1px solid var(--redrule);vertical-align:middle}
+.ledger tr[data-href]{cursor:pointer}
+.ledger tr[data-href]:hover{background:var(--paper)}
+.ledger .ln{font-family:var(--serif);font-size:20px;color:var(--seal);width:3.4em;text-align:center;border-right:1px solid var(--redrule)}
+.ledger .lt{font-family:var(--serif);font-weight:700;width:7.5em;white-space:nowrap}
+.ledger .lt a{text-decoration:none}
+.ledger .lv{color:var(--ink)}
+.ledger .ls{width:5.2em;text-align:center}
+.lhalf td,.ledger thead td{font-family:var(--serif);font-size:13px;color:var(--seal);background:var(--paper);padding:6px 12px}
+.mini-seal{display:inline-block;font-family:var(--serif);font-weight:700;font-size:12px;color:var(--seal);border:1.5px solid var(--seal);padding:1px 5px;border-radius:3px;transform:rotate(-6deg);animation:stamp .38s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(.25s + var(--d)*.09s)}
+@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-6deg)}}
+
+.toolkit{margin-top:28px;background:var(--sheet);border:1px solid var(--rule)}
+.toolkit ul{list-style:none;margin:0;padding:8px 0;columns:2;column-gap:0}
+.toolkit li{break-inside:avoid}
+.toolkit a{display:flex;gap:10px;padding:8px 24px;text-decoration:none;font-size:15px;line-height:1.55}
+.toolkit a:hover{background:var(--paper)}
+.tn{font-family:var(--serif);color:var(--seal);min-width:2.2em;flex:none}
+
+/* halves */
+.half{margin:64px 0 28px;text-align:center}
+.half p{margin:0;font-size:14px;color:var(--seal);font-family:var(--serif)}
+.half h2{font-family:var(--serif);font-size:clamp(34px,5vw,48px);margin:2px 0 4px;font-weight:900}
+.half span{font-size:14px;color:var(--ink2)}
+.half::after{content:"";display:block;height:6px;margin:20px auto 0;max-width:780px;border-top:1px solid var(--seal);border-bottom:1px solid var(--seal)}
+
+/* account */
+.acct{background:var(--sheet);border:1px solid var(--rule);margin-top:28px;padding:40px 52px 28px}
+.ah{display:flex;gap:24px;align-items:flex-start;padding-bottom:22px;border-bottom:2px solid var(--seal)}
+.numeral{font-family:var(--serif);font-weight:900;color:var(--seal);font-size:76px;line-height:1;min-width:1.1em;writing-mode:vertical-rl;letter-spacing:-.05em}
+.ah-k{margin:0;font-size:14px;color:var(--ink2);font-family:var(--serif)}
+.ah h2{font-family:var(--serif);font-size:38px;margin:0 0 10px;line-height:1.2;font-weight:900}
+.verdict{margin:0;font-family:var(--serif);font-size:20px;line-height:1.55}
+.verdict span{display:inline-block;font-family:var(--sans);font-size:12px;color:var(--sheet);background:var(--seal);padding:1px 7px;border-radius:2px;margin-right:10px;vertical-align:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--redrule);margin-bottom:12px}
+.st{padding:14px 12px 14px 0;border-right:1px solid var(--redrule);padding-left:12px}
+.st:first-child{padding-left:0}.st:last-child{border-right:0}
+.st b{display:block;font-family:var(--serif);font-size:21px;line-height:1.25;color:var(--indigo)}
+.st span{display:block;font-size:12.5px;line-height:1.5;color:var(--ink2);margin-top:4px}
+.txt{max-width:36em}
+.sub{padding-top:8px}
+.sub h3{font-family:var(--serif);font-size:23px;margin:34px 0 12px;line-height:1.35;display:flex;gap:12px;align-items:baseline}
+.subn{font-size:14px;color:var(--seal);border:1px solid var(--seal);border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;flex:none;font-family:var(--sans);transform:translateY(-2px)}
+.txt p{margin:0 0 .55em}
+.txt strong{font-weight:700;color:var(--indigo)}
+.txt em.hl{font-style:normal;color:var(--indigo)}
+.txt p.poll{font-size:.92em;color:var(--ink2);border-left:3px solid var(--rule);padding:2px 0 2px 12px;background:linear-gradient(90deg,var(--paper),transparent)}
+.txt p.poll::before{content:"现场互动";font-size:11px;color:var(--sheet);background:var(--ink2);padding:0 5px;border-radius:2px;margin-right:8px;vertical-align:2px}
+.txt p.motto{font-family:var(--serif);font-size:1.45em;line-height:1.5;margin:.4em 0 .8em;padding:14px 0 14px 18px;border-left:4px solid var(--seal)}
+.txt p.motto strong{color:var(--ink)}
+.stamp-line{display:flex;align-items:center;gap:16px;margin:30px 0 10px!important;padding:16px 0;border-top:1px dashed var(--redrule);border-bottom:1px dashed var(--redrule);font-family:var(--serif)}
+.seal{flex:none;font-family:var(--serif);font-weight:900;color:var(--seal);border:3px solid var(--seal);border-radius:6px;padding:4px 10px;font-size:20px;transform:rotate(-7deg);letter-spacing:.08em}
+.pic{margin:18px 0;max-width:100%}
+.pic img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+body.nopic .pic{display:none}
+.clip{display:flex;gap:10px;align-items:center;margin:22px 0;padding:12px 16px;border:1px dashed var(--ink2);font-size:14px;color:var(--ink2)}
+.clip-mark{color:var(--seal)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px}
+.pn a{text-decoration:none;color:var(--ink2)}.pn a:hover{color:var(--seal)}
+.flash{animation:fl 2.2s ease}
+@keyframes fl{0%,40%{background:var(--hilite)}100%{background:transparent}}
+footer{text-align:center;font-size:13px;color:var(--ink2);margin:48px 0 0}
+
+/* skim mode */
+body.skim .txt p:not(.em):not(.motto):not(.stamp-line){display:none}
+body.skim .pic,body.skim .clip{display:none}
+.skim-note{display:none;margin:0 0 10px;font-size:13px;color:var(--seal)}
+body.skim .skim-note{display:block}
+
+@media (max-width:1000px){
+  .side{transform:translateX(-100%);transition:transform .2s;box-shadow:8px 0 24px rgba(0,0,0,.15);background:var(--sheet)}
+  body.navopen .side{transform:none}
+  main{margin-left:0;padding:calc(var(--bar) + 16px) 12px 60px}
+  .menu{display:inline-block}
+}
+@media (max-width:720px){
+  .bar .brand{display:none}
+  .tools .opt{display:none}
+  .hero{padding:28px 22px}.big-seal{width:80px;height:80px;font-size:17px;right:16px;top:20px}
+  .acct{padding:26px 20px 20px}
+  .ah{gap:14px}.numeral{font-size:52px}.ah h2{font-size:30px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .st{padding-left:0!important;border-right:0;border-bottom:1px solid var(--redrule)}
+  .ledger .lv{font-size:14px}.ledger .lt{width:auto}.ledger .ls{display:none}
+  .toolkit ul{columns:1}
+}
+@media print{.bar,.side{display:none}main{margin:0;padding:0}.acct{break-before:page;border:0}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <button class="menu" id="menu" aria-controls="side" aria-expanded="false">目录</button>
+  <a class="brand" href="#top">2027，AI开始<i>收账</i></a>
+  <div class="srch"><input id="q" type="search" placeholder="搜索全文，如：杠杆、Anthropic、红包" aria-label="搜索全文"><div class="results" id="res" role="listbox"></div></div>
+  <div class="tools">
+    <button id="skim" aria-pressed="false" title="只显示原文加粗的重点句与每笔账的结论">速览</button>
+    <button id="pic" class="opt" aria-pressed="true" title="显示或隐藏原文配图（部分配图需联网加载）">配图</button>
+    <button id="fsm" class="opt" aria-label="缩小字号">A−</button>
+    <button id="fsp" class="opt" aria-label="放大字号">A+</button>
+    <button id="night" class="opt" aria-pressed="false">夜读</button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+<nav class="side" id="side" aria-label="目录"><div class="ng"><ol><li data-sec="top"><a href="#top" class="nl"><span class="nn">总</span>总账与干货</a></li></ol></div><div class="ng"><p class="ng-h">开场</p><ol><li data-sec="intro"><a href="#intro" class="nl"><span class="nn">序</span>开场：我来对账</a><ol class="ns"><li><a href="#intro-1">第一次年度演讲</a></li><li><a href="#intro-2">这一年：基金、AIFA与新船头</a></li><li><a href="#intro-3">AI长大的三步：算力、模型、应用</a></li><li><a href="#intro-4">信息差：太平洋两边的玻璃</a></li><li><a href="#intro-5">乌兰察布的故事</a></li><li><a href="#intro-6">一面镜子：每天五分钟的AI工作流</a></li><li><a href="#intro-7">小团队与杠杆</a></li><li><a href="#intro-8">主题：十二笔账，两个半场</a></li><li><a href="#intro-9">三条规矩与热身</a></li></ol></li></ol></div><div class="ng"><p class="ng-h">上半场　让AI上班</p><ol><li data-sec="a1"><a href="#a1" class="nl"><span class="nn">壹</span>对自己的账</a><ol class="ns"><li><a href="#a1-1">擦鞋童信号：走廊里的小姑娘</a></li><li><a href="#a1-2">买在没人理的时候：龙虾的腿和本子</a></li><li><a href="#a1-3">年度对错表：对三件，错两件</a></li><li><a href="#a1-4">2026赊账，2027账期到了</a></li><li><a href="#a1-5">账本两栏：支出与收入</a></li><li><a href="#a1-6">为什么是2027：三个原因</a></li></ol></li><li data-sec="a2"><a href="#a2" class="nl"><span class="nn">贰</span>钱的账</a><ol class="ns"><li><a href="#a2-1">一道折现数学题</a></li><li><a href="#a2-2">最赚钱的公司开始借钱</a></li><li><a href="#a2-3">一百年的借条</a></li><li><a href="#a2-4">合伙人与房东</a></li><li><a href="#a2-5">月光族与演唱会效应</a></li><li><a href="#a2-6">OpenAI与Anthropic的账本</a></li><li><a href="#a2-7">收入是外卖，成本是房租</a></li><li><a href="#a2-8">有没有泡沫？只看账期</a></li><li><a href="#a2-9">干货：看账本稳不稳的三个数</a></li></ol></li><li data-sec="a3"><a href="#a3" class="nl"><span class="nn">叁</span>补贴的账</a><ol class="ns"><li><a href="#a3-1">春节红包大战</a></li><li><a href="#a3-2">三种补贴，全是预支</a></li><li><a href="#a3-3">词元：AI的电表</a></li><li><a href="#a3-4">Kimi的“客满谢客”</a></li><li><a href="#a3-5">自助餐遇上相扑选手</a></li><li><a href="#a3-6">一周请9亿人吃午餐</a></li><li><a href="#a3-7">补贴的尽头：AI短剧</a></li><li><a href="#a3-8">干货：补贴使用手册三条</a></li></ol></li><li data-sec="a4"><a href="#a4" class="nl"><span class="nn">肆</span>内容的账</a><ol class="ns"><li><a href="#a4-1">坦白：我给AI初稿加了错话</a></li><li><a href="#a4-2">AI缺的三样东西</a></li><li><a href="#a4-3">年度词汇：slop（泔水）</a></li><li><a href="#a4-4">内容通胀：供给翻了十四倍</a></li><li><a href="#a4-5">没有观众的演唱会：AI音乐</a></li><li><a href="#a4-6">《牛来》与“非AI溢价”</a></li><li><a href="#a4-7">2027七条预测：AI越发达，线下越值钱</a></li><li><a href="#a4-8">流量是租来的，信任是自己的</a></li></ol></li><li data-sec="a5"><a href="#a5" class="nl"><span class="nn">伍</span>中美的账</a><ol class="ns"><li><a href="#a5-1">大脑在硅谷，手脚在深圳</a></li><li><a href="#a5-2">美国在练嘴，中国在练腿</a></li><li><a href="#a5-3">风口工资的老规律</a></li><li><a href="#a5-4">两种钱：企业的钱与时间的钱</a></li><li><a href="#a5-5">两边各有一门功课</a></li><li><a href="#a5-6">出海：从卖货到扎根</a></li><li><a href="#a5-7">干货：出海三句话</a></li><li><a href="#a5-8">杭州，与中国模型出海</a></li></ol></li><li data-sec="a6"><a href="#a6" class="nl"><span class="nn">陆</span>应用的账</a><ol class="ns"><li><a href="#a6-1">手机里的AI应用，像健身卡</a></li><li><a href="#a6-2">谁在认真付钱</a></li><li><a href="#a6-3">钱从哪来，花在哪儿</a></li><li><a href="#a6-4">从考试到干活：GDPval与任务长度</a></li><li><a href="#a6-5">按结果收费：发电厂和电器</a></li><li><a href="#a6-6">上半场六个章</a></li></ol></li><li data-sec="mid"><a href="#mid" class="nl"><span class="nn">中</span>中场</a><ol class="ns"><li><a href="#mid-1">中场放映</a></li><li><a href="#mid-2">下半场开场</a></li></ol></li></ol></div><div class="ng"><p class="ng-h">下半场　让人回家吃饭</p><ol><li data-sec="a7"><a href="#a7" class="nl"><span class="nn">柒</span>打工的账</a><ol class="ns"><li><a href="#a7-1">微软的邮件与裁员账本</a></li><li><a href="#a7-2">Anthropic的2030三种情景</a></li><li><a href="#a7-3">工资与分红</a></li><li><a href="#a7-4">煤矿里的金丝雀：消失的学徒期</a></li><li><a href="#a7-5">从培养人到筛选人</a></li><li><a href="#a7-6">干货：自造学徒期三招</a></li><li><a href="#a7-7">出题、验题、定规矩：做导演</a></li><li><a href="#a7-8">从工资走向分红的三条路</a></li></ol></li><li data-sec="a8"><a href="#a8" class="nl"><span class="nn">捌</span>资产的账</a><ol class="ns"><li><a href="#a8-1">四个顶部信号</a></li><li><a href="#a8-2">产业一本账，股票另一本账</a></li><li><a href="#a8-3">老黄这一年</a></li><li><a href="#a8-4">接班人的账与单点故障</a></li><li><a href="#a8-5">5%的利率与72法则</a></li><li><a href="#a8-6">所有资产重新考试</a></li><li><a href="#a8-7">干货：三把尺子</a></li></ol></li><li data-sec="a9"><a href="#a9" class="nl"><span class="nn">玖</span>身体的账</a><ol class="ns"><li><a href="#a9-1">先问AI，再去医院</a></li><li><a href="#a9-2">2.3亿人的候诊室</a></li><li><a href="#a9-3">AI诊断准不准</a></li><li><a href="#a9-4">诊断可以白送，兜底最贵</a></li><li><a href="#a9-5">看病三层：翻译、参谋、签字</a></li><li><a href="#a9-6">AI当参谋：OpenEvidence与未来医生</a></li><li><a href="#a9-7">促进与规范，以及“挂两个号”</a></li><li><a href="#a9-8">AI在药上兑现</a></li></ol></li><li data-sec="a10"><a href="#a10" class="nl"><span class="nn">拾</span>孩子的账</a><ol class="ns"><li><a href="#a10-1">家长的盲区</a></li><li><a href="#a10-2">生成式AI的学习惩罚</a></li><li><a href="#a10-3">土耳其实验：枪手与家教</a></li><li><a href="#a10-4">禁与不禁，都躲不掉</a></li><li><a href="#a10-5">先自己想，再让AI碰</a></li><li><a href="#a10-6">兜底，不是代劳</a></li><li><a href="#a10-7">真正的复利：自主性</a></li><li><a href="#a10-8">儿子挨的那一巴掌</a></li><li><a href="#a10-9">给家长的三条建议</a></li></ol></li><li data-sec="a11"><a href="#a11" class="nl"><span class="nn">拾壹</span>我的2027</a><ol class="ns"><li><a href="#a11-1">决定：放下基金</a></li><li><a href="#a11-2">造东西：AI硬件与AI应用</a></li><li><a href="#a11-3">做产品的三条土规矩</a></li><li><a href="#a11-4">产品：CA智学院、CreateAgent、小窗、AhaTime</a></li><li><a href="#a11-5">路线：从CES走向世界</a></li><li><a href="#a11-6">AIN：一个全球的社群</a></li><li><a href="#a11-7">综艺《AI智造者》</a></li><li><a href="#a11-8">2027时间表</a></li><li><a href="#a11-9">杠杆越小，越要先站稳</a></li></ol></li><li data-sec="a12"><a href="#a12" class="nl"><span class="nn">拾贰</span>回家吃饭</a><ol class="ns"><li><a href="#a12-1">AI到底省了多少时间</a></li><li><a href="#a12-2">洗衣机悖论：时间会被填满</a></li><li><a href="#a12-3">4160个星期</a></li><li><a href="#a12-4">父亲的第一口稀饭</a></li><li><a href="#a12-5">最小的一笔账：360顿饭</a></li><li><a href="#a12-6">十二笔账，一起收尾</a></li><li><a href="#a12-7">三个作业，以及“吃了吗”</a></li></ol></li></ol></div></nav>
+<main><div class="wrap">
+<section id="top" data-sec="top">
+  <div class="hero">
+    <p class="by">李尚龙年度演讲　全文整理版</p>
+    <h1><span class="yr">2027，</span><span class="tt">AI开始收账</span></h1>
+    <p class="tag">让AI上班，让人回家吃饭。</p>
+    <div class="big-seal" aria-hidden="true">年度<br>对账会</div>
+    <p class="intro-note">一场三个小时的年度对账会，十二笔账，分两个半场。这里收录演讲全文，并按“账”和小节重新编排：左侧目录可逐节跳转，顶部可搜索全文；打开“速览”只看原文加粗的重点句与每笔账的结论。</p>
+  </div>
+  <div class="ledger">
+    <h2>总账<small>十二笔账，每对完一笔，盖一个“已对账”的章。点击任一行跳转</small></h2>
+    <table><tbody><tr class="lhalf"><td colspan="4">上半场　让AI上班</td></tr><tr data-href="#a1" tabindex="0"><td class="ln">壹</td><td class="lt"><a href="#a1">对自己的账</a></td><td class="lv">2026年AI在赊账，2027年账期到了。</td><td class="ls"><span class="mini-seal" style="--d:0">已对账</span></td></tr><tr data-href="#a2" tabindex="0"><td class="ln">贰</td><td class="lt"><a href="#a2">钱的账</a></td><td class="lv">讲故事，要付利息了。</td><td class="ls"><span class="mini-seal" style="--d:1">已对账</span></td></tr><tr data-href="#a3" tabindex="0"><td class="ln">叁</td><td class="lt"><a href="#a3">补贴的账</a></td><td class="lv">补贴是预支，总有人来结账。</td><td class="ls"><span class="mini-seal" style="--d:2">已对账</span></td></tr><tr data-href="#a4" tabindex="0"><td class="ln">肆</td><td class="lt"><a href="#a4">内容的账</a></td><td class="lv">稿子让AI写，经历写不了。</td><td class="ls"><span class="mini-seal" style="--d:3">已对账</span></td></tr><tr data-href="#a5" tabindex="0"><td class="ln">伍</td><td class="lt"><a href="#a5">中美的账</a></td><td class="lv">美国AI收企业的钱，中国AI收时间的钱。</td><td class="ls"><span class="mini-seal" style="--d:4">已对账</span></td></tr><tr data-href="#a6" tabindex="0"><td class="ln">陆</td><td class="lt"><a href="#a6">应用的账</a></td><td class="lv">以前比跑分，以后比谁把活干完。</td><td class="ls"><span class="mini-seal" style="--d:5">已对账</span></td></tr><tr class="lhalf"><td colspan="4">下半场　让人回家吃饭</td></tr><tr data-href="#a7" tabindex="0"><td class="ln">柒</td><td class="lt"><a href="#a7">打工的账</a></td><td class="lv">以后的收入分两种：拿工资的，和拿分红的。</td><td class="ls"><span class="mini-seal" style="--d:6">已对账</span></td></tr><tr data-href="#a8" tabindex="0"><td class="ln">捌</td><td class="lt"><a href="#a8">资产的账</a></td><td class="lv">利率回来了，所有资产重新考试。</td><td class="ls"><span class="mini-seal" style="--d:7">已对账</span></td></tr><tr data-href="#a9" tabindex="0"><td class="ln">玖</td><td class="lt"><a href="#a9">身体的账</a></td><td class="lv">诊断可以白送，兜底最贵。</td><td class="ls"><span class="mini-seal" style="--d:8">已对账</span></td></tr><tr data-href="#a10" tabindex="0"><td class="ln">拾</td><td class="lt"><a href="#a10">孩子的账</a></td><td class="lv">答案可以白送，想学的那股劲最贵。</td><td class="ls"><span class="mini-seal" style="--d:9">已对账</span></td></tr><tr data-href="#a11" tabindex="0"><td class="ln">拾壹</td><td class="lt"><a href="#a11">我的2027</a></td><td class="lv">上杠杆之前，先成为更好的自己。</td><td class="ls"><span class="mini-seal" style="--d:10">已对账</span></td></tr><tr data-href="#a12" tabindex="0"><td class="ln">拾贰</td><td class="lt"><a href="#a12">回家吃饭</a></td><td class="lv">让AI上班，让人回家吃饭。</td><td class="ls"><span class="mini-seal" style="--d:11">已对账</span></td></tr></tbody></table>
+  </div>
+  <div class="toolkit">
+    <h2>随身干货<small>演讲里“请拍下来”的方法和清单</small></h2>
+    <ul><li><a href="#intro-6"><span class="tn">开场</span>想弄懂一件事，就把它讲出来</a></li><li><a href="#a1-1"><span class="tn">壹</span>最准的卖出信号，是有人开始教你买</a></li><li><a href="#a2-9"><span class="tn">贰</span>看一家AI公司账本稳不稳的三个数</a></li><li><a href="#a3-8"><span class="tn">叁</span>补贴使用手册：换成资产、按事算账、留备胎</a></li><li><a href="#a4-3"><span class="tn">肆</span>一眼认出“泔水”内容的三个信号</a></li><li><a href="#a4-7"><span class="tn">肆</span>2027年七条预测：AI越发达，线下越值钱</a></li><li><a href="#a5-7"><span class="tn">伍</span>想出海的三句话</a></li><li><a href="#a6-5"><span class="tn">陆</span>AI应用的竞争：从“谁更聪明”到“谁把活干完”</a></li><li><a href="#a7-6"><span class="tn">柒</span>没有学徒期？自造学徒期三招</a></li><li><a href="#a7-7"><span class="tn">柒</span>在岗的人：出题、验题、定规矩</a></li><li><a href="#a7-8"><span class="tn">柒</span>从工资走向分红：拥有、杠杆、站位</a></li><li><a href="#a8-1"><span class="tn">捌</span>四个顶部信号</a></li><li><a href="#a8-4"><span class="tn">捌</span>看任何一家公司都可以问的三个问题</a></li><li><a href="#a8-5"><span class="tn">捌</span>72法则：本金翻倍需要几年</a></li><li><a href="#a8-7"><span class="tn">捌</span>给资产打分的三把尺子：现金流、稀缺性、融资成本</a></li><li><a href="#a9-5"><span class="tn">玖</span>看病三层：翻译、参谋、签字</a></li><li><a href="#a10-5"><span class="tn">拾</span>先自己想，再让AI碰</a></li><li><a href="#a10-7"><span class="tn">拾</span>养自主性的三件小事</a></li><li><a href="#a10-9"><span class="tn">拾</span>给家长的三条建议</a></li><li><a href="#a11-3"><span class="tn">拾壹</span>做产品三条土规矩，和交卷三问</a></li><li><a href="#a12-7"><span class="tn">拾贰</span>给自己留的三个作业</a></li></ul>
+  </div>
+</section>
+<p class="skim-note" id="skimnote">速览模式：仅显示原文重点句。点击顶部“速览”可恢复全文。</p>
+<article class="acct" id="intro" data-sec="intro"><header class="ah"><div class="numeral" aria-hidden="true">序</div><div class="ah-t"><p class="ah-k">开场</p><h2>我来对账</h2><p class="verdict"><span>开场结论</span>我们决定了，调准船头，开始做跨境电商，做AI的应用。</p></div></header><div class="txt"><section class="sub" id="intro-1"><h3><span class="subn">1</span>第一次年度演讲</h3>
+<p>各位朋友好。先谢谢大家。</p>
+<p>这些年一说跨年演讲，大家想到的，都是60后、70后的老师。今年，终于咱们90后，也翻身做主人了。</p>
+<p>我36岁。在硅谷的AI圈，已经算老登。可在跨年演讲这个圈子，我还是童工。</p>
+<p>线上的朋友也好，谢谢你们守在屏幕前面。</p>
+<p>这是我第一次做年度演讲。</p>
+<p class="em">起因是团队跟我说：<strong>你今年录了快500条视频，一条5分钟，加起来四十多个小时。</strong></p>
+<p>等于观众陪你上了一个星期的班，工资没领，还越看越焦虑。要不你做个总结，给大家对个账。</p>
+<p>所以今天，我来对账。</p>
+<p>其实焦虑的不光是你们。</p>
+<p>我每次录完一条，自己也发慌：世界变这么快，我上周那条，是不是又白录了。</p>
+<p>这场演讲，我准备了很长时间。</p>
+<p>今天不卖货，大家把手从小黄车上拿开，就当陪我聊聊天。</p>
+<p>讲完没几天，我就回硅谷了。</p>
+<p>所以想骂我的，今天抓紧。过几天我在飞机上，听不见。</p>
+</section>
+<section class="sub" id="intro-2"><h3><span class="subn">2</span>这一年：基金、AIFA与新船头</h3>
+<p>去年，我举家搬到了硅谷。</p>
+<p>搬过去以后，我的成长速度，自己都没想到。</p>
+<p>每天见不同的人，去不同的地方。</p>
+<p>说好听点，叫开眼界。说实在点，叫眼睛不够用。</p>
+<p>我一直觉得，有些事，得当面跟大家说清楚。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-001.webp" alt="原文配图" style="aspect-ratio:1/0.6667" onerror="this.parentNode.remove()"></figure>
+<p class="em">所以开始之前，先承诺一件事：<strong>以后每一年，我都争取把看到的东西，当面跟大家汇报一次。</strong></p>
+<p>明年我接着跑，跑遍世界各个角落。</p>
+<p>你们负责好好生活，我负责到处乱跑，把一手的消息带回来。</p>
+<p>这一年多，我们做了几件大事。</p>
+<p>去年，团队开始国际化，走进美国、香港、加拿大，进了资本市场，有了自己的基金。</p>
+<p class="em">后来，<strong>又有了自己的上市公司AIFA。</strong>一个写书的，写着写着，写进了纳斯达克。</p>
+<p>这一路，大家在视频里零零碎碎看到过，像只看了预告片。</p>
+<p>为什么这么走，我想借今天，把正片完整放一遍。</p>
+<p>希望对每一个在创业、在投资的普通朋友，有点启发。</p>
+<p class="em">结论我先摆在前面，省得大家等三个小时：<strong>我们决定了，调准船头，开始做跨境电商，做AI的应用。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-002.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="intro-3"><h3><span class="subn">3</span>AI长大的三步：算力、模型、应用</h3>
+<p>为什么是应用？这得从AI长大的三步说起。</p>
+<p>我看AI这几年，它长大，一共三步。</p>
+<p class="em"><strong>第一步，算力。</strong></p>
+<p>孩子长大，先得吃饱。</p>
+<p class="em">它吃的饭，叫算力：<strong>芯片，存储，数据中心。</strong></p>
+<p>这孩子饭量还特别大，一顿饭，吃掉一座电厂。</p>
+<p class="em">我们的基金，最早押的，就是这一步。<strong>别人养孩子，我们投的是食堂。</strong></p>
+<p>可英伟达那件事之后，我觉得这条路走到头了。</p>
+<p>掌勺的黄仁勋走了又回来，往后的菜单，更没人说得清。</p>
+<p class="em"><strong>第二步，模型。</strong></p>
+<p>吃饱了，得长脑子。光吃不长脑子，那叫饭桶。</p>
+<p>这一步，跑在最前面的几家公司，大家都听过名字。</p>
+<p>其中一家前几天刚上市，没几天就跌破了一万亿美元。</p>
+<p>我的看法，在社群里跟大家聊过，这里不展开，也不构成投资建议。</p>
+<p class="em">我只说一句实话：<strong>Claude是我现在用得最舒服的AI，没有之一。</strong></p>
+<p class="em"><strong>第三步，应用。</strong></p>
+<p>脑子长好了，就该出去上班了：看病，教书，写稿，做客服。</p>
+<p>这一步，才是普通人真正碰到AI的地方。</p>
+<p class="em">我的判断是：<strong>等Anthropic、OpenAI这些头部公司陆续上市，大模型这一层的格局，会越来越清楚。</strong></p>
+<p>中国的模型，也在往前冲，中美这一笔账，我后面细讲。</p>
+<p>格局清楚了，大家的力气，就该往下一层使：应用。</p>
+<p class="em"><strong>谁能把AI真的用进一个行业里，谁就是下一轮的主角。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-003.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="em">我自己看好两个方向：<strong>医疗，教育科技，当然中间夹杂着金融。</strong></p>
+<p>这两件事，后面我详细跟大家说。</p>
+<p class="em"><strong>以上是我个人的看法，不构成任何投资建议。</strong></p>
+<p>所以，AI吃饱了，脑子也长好了，该上班了。</p>
+<p>我们调准船头，冲着它上班的地方去。</p>
+<p>这也是为什么我们要两边跑的原因，因为超级应用端一定是在中国，我们的数据太多了，人多，场景复杂。</p>
+</section>
+<section class="sub" id="intro-4"><h3><span class="subn">4</span>信息差：太平洋两边的玻璃</h3>
+<p>这一路，我最大的体会，都来自中美两边跑。</p>
+<p>原来我以为，互联网把信息摊平了，大家看到的东西，应该差不多。</p>
+<p class="em">我这一年跑下来，发现正好相反：<strong>信息差没有变小，反而越变越大。</strong></p>
+<p>同一个AI，太平洋两边，像两个物种。</p>
+<p>硅谷这边，大家拿它写代码、接业务。</p>
+<p>国内这边，最热闹的是拿它拍短剧、做视频。</p>
+<p>两边的人，都以为自己看到的，就是AI的全部。</p>
+<p>互联网确实把信息摊平了。</p>
+<p>可算法又把它一人一份，重新包了起来。</p>
+<p class="em"><strong>你刷到的越多，你知道的越窄。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-004.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>为什么？因为信息不缺了，缺的是筛。</p>
+<p>AI把写东西的成本，降到了几乎为零，内容多了不知道多少倍。</p>
+<p>会用AI筛的人，一天能过一万条。</p>
+<p>不会的人，一天被喂一万条。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-005.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>还有一层。</p>
+<p class="em"><strong>AI这个行业，一手的消息，大部分在美国，大部分是英文，要读懂，要筛，要判断，成本不低。</strong></p>
+<p>反过来也一样，美国的朋友看中国，同样隔着一层。</p>
+<p>两边的人，都隔着一层玻璃看对方。这两年，我一直站在玻璃的中间。</p>
+</section>
+<section class="sub" id="intro-5"><h3><span class="subn">5</span>乌兰察布的故事</h3>
+<p>有一天，在Palo Alto，我投的那家餐厅里，我听见两个美国人在聊一个词：乌兰察布。</p>
+<p>我走过去问：你们说的乌兰察布，是Mongolia那个吗？</p>
+<p>人家纠正我：Inner Mongolia。内蒙古。</p>
+<p>一个中国人，在加州，被两个美国人上了一堂中国地理课。</p>
+<p>我当时就震惊了。</p>
+<p>我问，你们聊它干嘛？他们说，那儿机柜便宜，天冷，数据中心自带风冷，地广人稀，最适合放机器。</p>
+<p>乌兰察布，我们自己人想到的还是土豆。人家想到的，是算力。</p>
+<p>我赶紧录了一条视频，讲乌兰察布和算力。</p>
+<p>一下就十万加，后来到了两千万左右的播放。</p>
+<p>第二天我开了会儿直播，一看大家的定位，全是内蒙古，吓我一跳。</p>
+<p>后来好几位当地领导来找我，请我去乌兰察布看看。</p>
+<p>还有人跟我说，我一条视频，把那儿的房价都讲起来了。</p>
+<p>这个功劳我不敢领，这个锅我也背不起。</p>
+<p>一座中国城市值多少钱，我是在加州的饭桌上听来的。这就是那层玻璃。</p>
+</section>
+<section class="sub" id="intro-6"><h3><span class="subn">6</span>一面镜子：每天五分钟的AI工作流</h3>
+<p>中间站久了，我也从一个网红，慢慢变成了很多人看AI、看美国的一面镜子。</p>
+<p>说句实话，现在很多人都把我当网红，只有我知道，若非形式所迫，谁愿意把自己弄得那么火。</p>
+<p class="em"><strong>镜子这东西，要求不高：不用好看，只要照得准，别照成哈哈镜就行。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-006.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>我这个人不爱洗头，也不爱照镜子，但是这面镜子，我每天都在擦，我要确保我的信息准确，确保我的表达清楚和信息前沿。</p>
+<p>这也是我在日更的原因，但是你们可能想不到，其实录制视频，每天只花五分钟。但这背后要准备很久很久。</p>
+<p>每天，我的agent，也就是我的AI助手，把当天世界上重要的新闻，全部捞出来，摆在我面前。</p>
+<p>我从里面挑一两条。</p>
+<p class="em">我挑两种：<strong>一种，我觉得有意思的。另一种，别的账号还没讲的。</strong></p>
+<p>挑好以后，create agent用我的语气，把稿子写出来。</p>
+<p>稿子，我自己念一遍，基本上会背了。因为这本来就是属于我的东西。</p>
+<p>然后AI自动剪辑，出成片，自动上传。</p>
+<p>整个过程，我自己动手的，就两下：挑，和念。加起来，五分钟。</p>
+<p>所以经常有人开玩笑，说龙哥你是做自媒体的，你当什么上市公司董事长啊。</p>
+<p>我说，我要真做自媒体，每天就不止五分钟了，我得赶紧直播带货了。</p>
+<p>这五分钟，给我两个好处。</p>
+<p class="em"><strong>第一，认识更多的朋友。</strong></p>
+<p>看我视频的人里，有不少后来变成了朋友，变成了合作伙伴。我的资源问题，基本就是这么解决的。</p>
+<p class="em"><strong>第二，它让我更懂这个世界。</strong></p>
+<p>有些事，我心里其实不确定。可是我出声讲一遍，就确定了。</p>
+<p>讲不明白的东西，说明我自己还没明白。</p>
+<p>所以，今天的第一个干货，送给大家：</p>
+<p class="em"><strong>在AI时代，你不要担心自己不懂，你可以弄懂任何一件事。但想弄懂一件事，就把它讲出来。</strong></p>
+<p>还有一件事。</p>
+</section>
+<section class="sub" id="intro-7"><h3><span class="subn">7</span>小团队与杠杆</h3>
+<p>你们别看我们现在体量不小，其实我们团队非常少。</p>
+<p>因为能交给AI的活，我们都交给了AI。现在一个人可以顶得上十个人。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-007.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="em">我们一直在想一件事：<strong>怎么用最小的杠杆，去撬最大的市场，和最多的机会。</strong></p>
+<p>杠杆这个词，我先放在这儿。到最后一笔账，我会回来。</p>
+<p>这也是我今年写的最让我自豪的一本书《杠杆思维》，我们在福袋里给大家抽100本，大家喜欢自己去取。</p>
+</section>
+<section class="sub" id="intro-8"><h3><span class="subn">8</span>主题：十二笔账，两个半场</h3>
+<p>说完交代，说今天。</p>
+<p>这一年，我看了无数条AI新闻，见了无数行业的从业者，翻到最后一页，全是同一件事：钱。是的，谁花了，谁赚了，谁欠着，谁要还。</p>
+<p>所以，这场演讲叫<em class="hl">《2027，AI开始收账》。</em></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-008.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>我把今天，当成一场年度对账会。</p>
+<p>一共十二笔账。每对完一笔，屏幕上盖一个红章，叫「已对账」。</p>
+<p>十二个章盖完，我们回家吃饭，讲完后，估计要吃夜宵了。</p>
+<p>我到时候请我的团队小伙伴今天在杭州美食沙漠吃点喝点。</p>
+<p class="em">十二笔账，分两个半场。上半场，叫<strong>「让AI上班」。</strong></p>
+<p class="em">下半场，叫<strong>「让人回家吃饭」。</strong></p>
+<p>大概是每对三笔账，我就会给大家放一个视频，中间，我给大家放一支五分钟的短片，这是我的AI做的，你们喘口气，我也喘口气。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-009.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="intro-9"><h3><span class="subn">9</span>三条规矩与热身</h3>
+<p>开始之前，立三条规矩。</p>
+<p class="em"><strong>第一，今天我什么都不卖。</strong></p>
+<p>没有二维码，没有课，没有优惠券。你们可以放心把手机拿出来，只许拍照。</p>
+<p class="em"><strong>第二，这场我会讲三个小时。</strong></p>
+<p>每十分钟讲一个干货。哪一段你不感兴趣，忍十分钟，就换了。</p>
+<p>中间那支短片，是大家起身走动的时间。</p>
+<p class="em"><strong>第三，最后我会宣布一个决定。</strong></p>
+<p>所以，别提前走。</p>
+<p>先做个小调查，热热身。</p>
+<p class="em poll"><strong>今年用AI写过东西、做过图、查过病的，请举手，请你扣个1。</strong></p>
+<p class="em poll"><strong>再问一个：觉得AI已经抢了自己饭碗的，请扣个2。</strong></p>
+<p class="em poll"><strong>放下。最后一个：觉得AI还没来抢，但是很快就要来的，请扣个3。</strong></p>
+<p>好，我看到了，这个房间里的每一个人，都跟AI有一笔账。三个小时以后，我们再举一次手。</p>
+<p>好，现在开始。</p>
+</section></div><nav class="pn"><a href="#top">← 总账</a><a href="#a1">第一笔：对自己的账 →</a></nav></article><div class="half" id="h1"><p>上半场</p><h2>让AI上班</h2><span>第一笔至第六笔：AI这个行业，怎么运转</span></div><article class="acct" id="a1" data-sec="a1">
+<header class="ah"><div class="numeral" aria-hidden="true">壹</div><div class="ah-t"><p class="ah-k">第一笔账</p><h2>对自己的账</h2><p class="verdict"><span>对账结论</span>2026年AI在赊账，2027年账期到了。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>4倍</b><span>基金从3000万做到1.2亿美金</span></div><div class="st"><b>7000亿+</b><span>美国四大云厂商今年资本开支（美金）</span></div><div class="st"><b>约3万亿</b><span>九家科技公司表外AI承诺（美金）</span></div><div class="st"><b>650亿</b><span>Anthropic 7月底年化收入（美金）</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-010.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<section class="sub" id="a1-1"><h3><span class="subn">1</span>擦鞋童信号：走廊里的小姑娘</h3>
+<p>第一笔账，先算我自己的。</p>
+<p>今年7月的第二个星期，我去一所商学院讲课。</p>
+<p>一个二代班，二代班的姑娘比较多，咱们也不知道为啥二代班都是女孩子多，下了课，一个小姑娘追到走廊里，对我说：龙哥，我教你炒美股吧。</p>
+<p>我当时有点愣。她真不知道我是干嘛的。</p>
+<p>但我这个人从来不亮底牌，我说好啊，我特别期待，对了你都买什么？</p>
+<p>她就一只一只往外报。我听着听着，越听越熟。因为这几只，全是我重仓的。</p>
+<p>我就逗她，我说，你知道你买的是什么吗？</p>
+<p>我心想，她肯定答不上来，就是跟着别人买的几个代号。</p>
+<p>结果人家门儿清。</p>
+<p>这家公司做什么的，那家的产品卖给谁，下一代什么时候出，讲得比我们研究员还顺。</p>
+<p class="em">我站在走廊里，脑子里只剩一句话：<strong>坏了，到顶了。</strong></p>
+<p>这个故事真正好玩的地方，在后面。我心里咯噔了一下，可是我没有马上动手。</p>
+<p>人就是这样，脑子知道了，手还舍不得。</p>
+<p>涨了那么久了，肯定还要涨吧，巴菲特还没出手呢，于是，我又扛了快三个星期，7月底，才把仓位基本卖掉。</p>
+<p>那三个星期，我的心理活动，够写一本书。</p>
+<p>书名我都想好了，叫《再等等》或者《山顶见》</p>
+<p>我甚至琢磨过，要不要把那个小姑娘请来，当我们的首席信号官。她一开口，我们就知道该跑了。</p>
+<p>这跟他们开玩笑说要多去商K逻辑一样，说商K就是听那些妹子给你说商业K线图，当听到她们重仓什么的时候赶紧跑了。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-011.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>老华尔街有个老故事。据说1929年大崩盘之前，一位大佬发现，给他擦鞋的小孩，开始给他推荐股票。</p>
+<p>他回家，把手里的股票全卖了。</p>
+<p>这个故事是真是假，我不知道。</p>
+<p>但它流传了快一百年，现在华尔街的朋友还在说这件事，说明每一代人，都在用它。</p>
+<p>我一直觉得，这个故事对擦鞋的孩子不太公平。</p>
+<p>孩子好好擦鞋，凭什么背锅？</p>
+<p>孩子很诚实，他把市场的温度，直接讲了出来。</p>
+<p>真正该反省的，是听完孩子荐股，还想再等一等的大人。比如我。</p>
+<p>都说牛市不言顶。这话不对。</p>
+<p class="em"><strong>顶一直在说话，只是它说的每一句，我们都当成了好消息。</strong></p>
+<p>所以我给大家一条规矩，写下来，最好拍下来。</p>
+<p class="em"><strong>最准的卖出信号，是有人开始教你买。</strong></p>
+</section>
+<section class="sub" id="a1-2"><h3><span class="subn">2</span>买在没人理的时候：龙虾的腿和本子</h3>
+<p>说完这个，我得把账交一下，免得你们觉得，我只会讲故事。</p>
+<p>卖，看的是人多。买，正好反过来，看的是没人。</p>
+<p>去年圣诞节前后，我们开始建仓，买的都是半导体和存储这条线上的东西。</p>
+<p>那时候便宜，没什么人理。</p>
+<p class="em">没人理的东西，有一个好处：<strong>你可以慢慢买。等所有人都来问你的时候，你已经买完了。</strong></p>
+<p>后来，龙虾火了。龙虾是什么？就是今年初冒出来的那种AI。</p>
+<p>以前的AI，你问一句，它答一句，像打电话问客服。</p>
+<p>龙虾是你交代一件事，它自己去干：自己开网页，自己翻文件，自己写代码，干完了再回来找你。</p>
+<p>等于雇了一个不睡觉的实习生。</p>
+<p>龙虾一火，满世界都在开龙虾课，教你怎么养。</p>
+<p>我在想另一件事：这么多龙虾，天天干活，到底在费什么？</p>
+<p>后来弄明白了，费两样东西。</p>
+<p class="em"><strong>第一样，CPU。</strong></p>
+<p>AI想问题，用的是显卡。</p>
+<p>可它跑腿，开网页，翻文件，来回倒腾，用的是电脑里另一颗芯片，叫CPU。</p>
+<p>光聊天的时候，CPU是配角。一干活，跑腿的事多了，配角就不够用了。</p>
+<p class="em"><strong>第二样，存储。</strong></p>
+<p>实习生干活得记事，干到第十步，得记得第一步干了什么。</p>
+<p>每只龙虾，都有一个小本本。龙虾越多，小本本越多。这些小本本放的地方，就叫存储。</p>
+<p>所以别人忙着教人养龙虾，我们去买了龙虾的腿和本子。</p>
+<p>重仓了四家：做存储的闪迪、美光，做CPU的AMD、英特尔。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-012.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>到今年7月，我们管的那笔钱，从三千万美金，做到了一点二亿美金，大约是原来的四倍。</p>
+<p>7月底到8月初，我基本都卖掉了。仓位一直很低，一直到今天。</p>
+<p class="em"><strong>提醒一句：这是我个人的经历，不构成任何投资建议。</strong></p>
+<p class="em"><strong>接下来这三个小时，我不推荐任何一只股票，也不报代码，你们别等。要等可以去别的直播间等。</strong></p>
+</section>
+<section class="sub" id="a1-3"><h3><span class="subn">3</span>年度对错表：对三件，错两件</h3>
+<p>我为什么要把这个数字摆出来？</p>
+<p>因为接下来，我要讲一个更重要的东西：我今年的错。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-013.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>我给自己做了一张对错表。今年，对三件，错两件。</p>
+<p>先说对的。</p>
+<p>第一件。</p>
+<p class="em"><strong>8月底，我说降息的时代结束了。9月，美联储真的加息了，三年来第一次。</strong></p>
+<p>我是怎么看出来的？</p>
+<p class="em">那天，美联储主席沃什，在杰克逊霍尔做第一次公开演讲，话里有一层意思：<strong>通胀不回到2%，工作就没做完。</strong></p>
+<p class="em">你把它翻译成人话就是：<strong>别等降息了，等的人要等很久。</strong></p>
+<p>第二件。</p>
+<p class="em"><strong>9月初，我说大加息的时代来了，科技公司要抓紧融资。</strong></p>
+<p>后来你们都看到了，利率一路往上走，十年期美债冲到了5%以上。</p>
+<p>为什么科技公司要抓紧？</p>
+<p>因为AI是个烧钱的行业，盖数据中心，靠的是借钱。</p>
+<p>借钱的价格一涨，故事就得重新算。</p>
+<p class="em"><strong>第三件。7月底8月初离场。</strong></p>
+<p>再说错的。</p>
+<p>第一个错，就是刚才那个。</p>
+<p class="em"><strong>7月的第二个星期，我看见了信号，却拖了快三个星期。</strong></p>
+<p>这个错，比所有看错行情的错都贵。</p>
+<p class="em"><strong>看错行情，是交学费。看对了不动手，是交罚款。</strong></p>
+<p>我们AIN会员朋友也跟着我呆了几天，没有逃顶，但好在跟着久的人能赚到钱。</p>
+<p>第二个错。</p>
+<p class="em"><strong>8月下旬，我曾经判断，那家AI算力龙头发完财报之后，可能是个抄底的位置。</strong></p>
+<p>一个星期以后，我自己把这个判断推翻了。</p>
+<p>事实证明，推翻得对，你永远不可能预测什么时候是底。</p>
+<p>我今天当着这么多人讲出来，就算给自己交罚款。</p>
+<p>我为什么非要讲错的？</p>
+<p>因为我发现，一年到头，大家愿意晒的，都是对的那一半。</p>
+<p>只摆对的那一半，那叫宣传。两边都摆出来，才叫对账。</p>
+</section>
+<section class="sub" id="a1-4"><h3><span class="subn">4</span>2026赊账，2027账期到了</h3>
+<p>对完我自己的账，我再给今年的AI行业，下一个判断。</p>
+<p>2026年，AI在赊账。2027年，账期到了。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-014.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>做过生意的朋友，都懂账期。货先拿走，钱过三个月再付。</p>
+<p>账期里的日子最舒服，为什么，因为手里有货，兜里有钱，谁都觉得自己是大老板，谁都觉得自己是甲方。</p>
+<p>2026年的AI，就在过这样的日子。</p>
+<p>算力先用着，补贴先拿着，估值先吹着。钱，着什么急，都是好朋友，给个面子啦，往后付。</p>
+<p class="em"><strong>可是账期有个特点，它从来不会自己消失，就跟你的债主一样，从来不回。</strong></p>
+<p>2027年，所有赊过的账，都会陆续找上门。</p>
+<p>有人会问，龙哥，你在唱衰AI吗？</p>
+<p>当然没有，我每天都在用AI，我的稿子离不开它，我明年的饭碗，也押在它身上。我唱衰它，等于砸自己的锅。</p>
+<p>我讲的是账本。账本有两栏，我们一栏一栏看。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-015.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a1-5"><h3><span class="subn">5</span>账本两栏：支出与收入</h3>
+<p>先看支出这一栏。</p>
+<p>今年，美国四家最大的云厂商，微软、谷歌、亚马逊、Meta，给自己定的资本开支，加在一起，超过7000亿美金。注意，是一年。</p>
+<p class="em">光谷歌一家，今年的指引就是<strong>1950亿到2050亿美金。</strong></p>
+<p>它还说，明年会更多。是的，谷歌现在都开始负债了。</p>
+<p>这还只是摆在明面上的。</p>
+<p>今年8月，《华尔街日报》替九家科技公司算过一笔暗账：表外的AI承诺，大约3万亿美金。</p>
+<p class="em">其中<strong>1.2万亿</strong>，是签了合同、还没开始交付的租赁。<strong>1.9万亿</strong>，是已经答应下来的采购。</p>
+<p>表外，说白了就是：账本上看不见，但已经答应了的钱。账期在财务报表里，就长这个样子。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-016.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>再看收入这一栏，收入也是真的，而且涨得吓人。</p>
+<p>Anthropic，也就是Claude背后的公司，今年第二季度，单季收入超过115亿美金。</p>
+<p class="em"><strong>去年同一个季度，不到8亿。到7月底，它的年化收入，是650亿美金。</strong></p>
+<p class="em">微软说，它的AI业务，年化收入超过<strong>370亿美金，</strong>一年翻了一倍还多。</p>
+<p class="em">谷歌云，这个季度，<strong>单季307亿美金</strong>，同比涨了一倍。</p>
+<p>所以，需求是真的，增长是真的，钱也真的有人在付。</p>
+<p>这世界就是这么充满着矛盾，所以，我对AI的判断，今年没变过：AI是真的，账也是真的。</p>
+<p>真的东西，都会找上门。但正确的方向，可能会有错误的时间和价格。</p>
+</section>
+<section class="sub" id="a1-6"><h3><span class="subn">6</span>为什么是2027：三个原因</h3>
+<p>那为什么偏偏是2027？三个原因，我先预告，后面每一个，都有专门的一笔账。</p>
+<p class="em"><strong>第一，借钱要利息了。</strong></p>
+<p>今年9月，美联储三年来第一次加息，十年期美债冲到5%以上。</p>
+<p>什么意思，就是你把钱放在那里，每年能有百分之五，那如果你的投资年化到不了百分之五，为什么要投你不投美债呢？</p>
+<p class="em"><strong>过去十几年，钱几乎是白送的，这一轮AI，是在最便宜的钱里长大的。现在，钱有价格了。</strong></p>
+<p class="em"><strong>第二，补贴有尽头。</strong></p>
+<p>还记得互联网时代么，为了抢用户，大家都在烧钱，白送，打折，包月无限用。</p>
+<p>现在AI时代，这几家公司用的方法是一样的，烧钱有个特点，烧到最后，总有人先喊停，总有人先说，大哥扛不住了。</p>
+<p class="em"><strong>第三，交货期到了。</strong></p>
+<p>刚才那3万亿的承诺，每一笔都有合同，会一年一年到期。</p>
+<p>合同这东西，没有人情可讲，尤其是在美国，一个契约为核心的国家。</p>
+<p>三件事凑在一起，2027年，就是AI的对账年。这也是我们今天的主题。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-017.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="stamp-line"><span class="seal" aria-hidden="true">已对账</span>第一笔，对自己的账，已对账。</p>
+<p>下面还有十一笔。先从钱说起。</p>
+</section></div>
+<nav class="pn"><a href="#intro">← 开场</a><a href="#a2">第二笔：钱的账 →</a></nav></article><article class="acct" id="a2" data-sec="a2">
+<header class="ah"><div class="numeral" aria-hidden="true">贰</div><div class="ah-t"><p class="ah-k">第二笔账</p><h2>钱的账</h2><p class="verdict"><span>对账结论</span>讲故事，要付利息了。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>1750亿</b><span>五大科技公司今年预测发债（五年均值280亿，美金）</span></div><div class="st"><b>100年</b><span>谷歌一笔债券的期限</span></div><div class="st"><b>40%→~100%</b><span>赚到的现金投向资本开支的比例</span></div><div class="st"><b>8954亿</b><span>Anthropic采购与租赁承诺（美金）</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-018.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>上一笔，我对的是自己的账。这一笔，我们对整个行业的账。</p>
+<section class="sub" id="a2-1"><h3><span class="subn">1</span>一道折现数学题</h3>
+<p>先问大家一个问题：一个故事，值多少钱？</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-019.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>我是一个写故事的人，我写过电影剧本，小说，故事都有价格。</p>
+<p>但是这一轮故事到底值多少钱，我更想说的是，这个问题，我用一道很简单的数学题来回答。</p>
+<p>假设我答应你，十年以后，给你一百块钱。</p>
+<p>请问，今天的你，愿意花多少钱，买下这个承诺？</p>
+<p>答案取决于一个数，叫利率。</p>
+<p>利率2%的世界里，这一百块，今天值82块。</p>
+<p>利率5%的世界里，今天值61块。</p>
+<p>利率7%的世界里，今天只值51块。</p>
+<p>同样的承诺，同样的十年。利率从2%涨到7%，它的价格，少了将近四成。我数学真好啊。</p>
+<p>这道题，跟AI有什么关系？</p>
+<p class="em"><strong>AI这一行，卖的是什么？卖的是十年以后。</strong></p>
+<p>你今天买一家AI公司，买的是它十年以后的钱。</p>
+<p>利率低的时候，十年以后的钱，折扣打得很轻，所以什么故事，都能卖出好价钱。利率高了，折扣就回来了。</p>
+<p>故事讲得越远，折扣越狠，故事讲得越大，大家越不知道是真是假。</p>
+<p class="em">所以我今年有个新发现：<strong>贷款的人怕加息，讲故事的人，更怕。因为大家看不到未来了。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-020.png" alt="原文配图" style="aspect-ratio:1/0.3130" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a2-2"><h3><span class="subn">2</span>最赚钱的公司开始借钱</h3>
+<p>那么，AI这一行，到底借了多少钱？</p>
+<p>先看借钱的人。</p>
+<p class="em">美国最大的五家科技公司，2020年到2024年，平均每年发的债券，<strong>大约280亿美金。</strong></p>
+<p class="em">2025年一年，<strong>1210亿。</strong></p>
+<p class="em">今年，银行预测，要到<strong>1750亿。</strong></p>
+<p>五年平均280亿，今年预测1750亿，六倍多。</p>
+<p>这五家公司，是全世界最赚钱的公司。</p>
+<p class="em">最赚钱的公司都开始借钱了，说明一件事：<strong>这场仗，光靠赚来的钱，不够烧了。</strong></p>
+<p>于是今年年初2月，谷歌发了大约320亿美金的债。</p>
+<p>3月，亚马逊发了大约540亿。4月底，Meta发了250亿。</p>
+</section>
+<section class="sub" id="a2-3"><h3><span class="subn">3</span>一百年的借条</h3>
+<p>这里面，谷歌那一批，有一张特别有意思。因为这笔账极度离谱：</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-021.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>它的期限，是一百年。</p>
+<p>不给你开玩笑，一百年，我当时在想，今天听直播的朋友，你们敢不敢借钱给谷歌，借了怎么还？</p>
+<p>有命还吗？当然你可以开玩笑说，现在不都是百岁人生了么？</p>
+<p>好吧，你这么安慰自己，你就借吧。反正我不借。</p>
+<p>一份一百年的借条。</p>
+<p>一百年以后，借钱的人，放贷的人，台上这位，台下各位，大概都见不着了。</p>
+<p>这张借条，是写给孙子的孙子的。这么离谱的事情就发生在这个世界。</p>
+<p>我不担心它还不还。</p>
+<p>我担心的是，一百年以后，这公司还在不在，或者假设它还在，谁来提醒它？</p>
+<p>说句公道话，借一百年，是聪明的借法，把账期拉到了最长。</p>
+<p class="em">可是聪明的借法，也说明一件事：<strong>借钱的人自己清楚，这笔钱，短不了，或者短期内还不了。</strong></p>
+<p>那这个风险背后是谁在兜底呢？</p>
+</section>
+<section class="sub" id="a2-4"><h3><span class="subn">4</span>合伙人与房东</h3>
+<p>这里我多说一句，债和股票，有什么区别？</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-022.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="em"><strong>股票的钱，是请了个合伙人，亏就亏了。债的钱，是请了个房东，你欠的钱必须还。</strong></p>
+<p>合伙人亏了，陪你一起亏。</p>
+<p>房东不会。房东只关心一件事：这个月的钱呢？你别给我说日活月活，我要看你现在怎么活。</p>
+<p>记住这个说法，后面还要用。</p>
+</section>
+<section class="sub" id="a2-5"><h3><span class="subn">5</span>月光族与演唱会效应</h3>
+<p>借钱的人，其实也知道在烧钱，为什么还要借？</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-023.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>瑞银算过一个比例，这几家大公司，每年赚到的现金，有多少拿去盖数据中心、买芯片了？</p>
+<p class="em">过去十年的平均，大约<strong>40%</strong>。今年，接近<strong>100%。</strong></p>
+<p>以前，赚一百块，花四十块在厂房机器上，剩下六十块，可以分红，可以回购，可以存着。</p>
+<p>今年，赚一百块，花出去一百块。</p>
+<p>你想，一个人每个月把工资花光，叫月光族。</p>
+<p>月光族不可怕。</p>
+<p>月光，还每个月借一点，还签了十年的合同，这个，不就叫杠杆吗？</p>
+<p>那有一个问题，为什么没有人先停下来？答案很简单，没人敢。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-024.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>你们有没有看过演唱会？</p>
+<p>我就看过五月天的演唱会，今年我去看五月天演唱会特别痛苦，因为原来我可以嗨一场，现在我站起来唱两首歌就腰酸背痛，我蹦哒一首歌就要休息一会儿，但不敢坐下来。</p>
+<p>那有人问为什么你不坐下来？很简单，前面一个人站起来，后面的人看不见，只好也站起来。</p>
+<p>再后面的人，也站起来。</p>
+<p>最后全场站着，视野没有变好，腿，都酸了。</p>
+<p>AI这一行，就是这个局面。</p>
+<p class="em"><strong>每家公司都知道在烧钱，没有一家敢先坐下，因为坐下的那一家，什么都看不见了。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-025.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a2-6"><h3><span class="subn">6</span>OpenAI与Anthropic的账本</h3>
+<p>我们来看两本最有代表性的账本。先看OpenAI。</p>
+<p class="em">今年3月底，它融资<strong>1220亿美金，估值8520亿。</strong></p>
+<p class="em">同期披露的数字：月收入大约<strong>20亿美金</strong>，每周有<strong>9亿人</strong>在用，付费订阅超过<strong>5000万。</strong></p>
+<p class="em">有意思的是，同一本账本里，今年2月还有一条消息：他们把到2030年的算力花费目标，从大约<strong>1.4万亿美金</strong>，调到了大约<strong>6000亿。</strong></p>
+<p>砍了一多半。</p>
+<p>这个砍法，像不像家里有人说：我这个月的预算，砍了一多半。</p>
+<p>你问，砍完还剩多少？他说：六千亿，美金哦。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-026.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>再说说另外一笔账，Anthropic。</p>
+<p class="em">第三季度，收入<strong>169.6亿美金</strong>，去年同期<strong>13.8亿</strong>，翻了<strong>十二倍多</strong>。</p>
+<p class="em">经营上，亏<strong>5.67亿美金。</strong></p>
+<p>换句话说，每赚一百块，经营上还亏三块多。离赚钱，只差一口气。</p>
+<p>这是账本的左边，增长。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-027.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="em">它已经签下来的采购和租赁承诺，合计大约<strong>8954亿美金</strong>，基本上都是算力和基础设施。</p>
+<p>再看现金。</p>
+<p class="em">它手里，现金加短期投资，<strong>大约1320亿美金</strong>，加上能借到的额度，流动性大约<strong>1466亿。</strong></p>
+<p>所以短期，它不缺钱。</p>
+<p>我关心的，是后面很长很长的一条线。</p>
+</section>
+<section class="sub" id="a2-7"><h3><span class="subn">7</span>收入是外卖，成本是房租</h3>
+<p>这两边放在一起，有一个特点。我用开餐馆来比方。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-028.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>开过餐馆的人都知道：收入，像外卖订单。</p>
+<p>今天三百单，明天可能一百单，客人想走就走，没人跟你签合同。</p>
+<p>成本呢，像房租。合同签十年，餐馆生意再差，房租照付。</p>
+<p>我在palo alto投过一家火锅店，所以对“房租”这两个字，有切身的体会。</p>
+<p>Palo alto那家店生意有好有坏，但房租永远要给。</p>
+<p>欢迎大家来硅谷去我那家火锅店吃饭，报我的名字，把我欠的钱还一下。</p>
+<p>AI公司的账本，长得一模一样。</p>
+<p>Anthropic的收入，主要按用量收费，大部分没有长期合同绑着。</p>
+<p>成本这边，和谷歌、亚马逊签的算力合同，除非对方严重违约，不能取消。</p>
+<p class="em"><strong>收入是外卖，成本是房租。</strong></p>
+<p>外卖订单涨得快，大家都开心。</p>
+<p>可是哪一天，订单涨得慢了一点，房租不会慢一点。</p>
+<p>说句公道话，到今天为止，外卖订单涨得比房租还快，这是它能走到今天的原因。</p>
+<p class="em">2027年的问题，只有一个：<strong>这个速度，能不能一直保持。</strong></p>
+<p>那么你说，这两家公司就算停下来了，请问meta停不停？请问谷歌停不停，就算全美国都停了，请问中国停不停？</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-029.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>说回anthropic这笔承诺，我把这笔承诺，按时间摆开给大家看。</p>
+<p>8954亿，未来12个月内，要付大约698亿。</p>
+<p>2030年底之前，累计大约4475亿。</p>
+<p>剩下的一半，排在2031年到2045年，最后一笔，是2045年。</p>
+<p>2045年是哪一年？</p>
+<p>假设你们家今天出生的孩子，等他上大学的时候，这张账单，才付完最后一期。</p>
+<p class="em"><strong>最大的三个供应商：谷歌，至少1213亿；亚马逊，至少1100亿；微软，至少449亿。</strong></p>
+<p>这三家，同时也是它的股东。既是股东，又是房东。</p>
+</section>
+<section class="sub" id="a2-8"><h3><span class="subn">8</span>有没有泡沫？只看账期</h3>
+<p>说到这儿，肯定有人想问：龙哥，AI到底有没有泡沫？</p>
+<p>我给大家讲一段历史。</p>
+<p>2000年前后那一轮，互联网是真的，光纤也是真的。</p>
+<p>可是最先倒下去的，有一大批，是借钱铺光纤的公司。</p>
+<p>等到网络真的热闹起来，视频、搜索、电商都上来的时候，吃到红利的，是后来的人。</p>
+<p>所以有时候，我一直让大家等好的机会，因为等可能是人类最伟大的智慧。</p>
+<p class="em"><strong>真东西，先倒的，常常是借钱的人。因为你没等到。</strong></p>
+<p>每一轮，都会有人说：这次不一样。历史从来不跟你争论，它只是等着。</p>
+<p>等到大家都安静了，都不说话了。</p>
+<p class="em"><strong>你要明白，这世界上最残忍的打脸就是你说：“这次不太一样”，事实证明，每次都一样。</strong></p>
+<p>所以我看AI，把“泡沫”这个词放到一边，只看账期。</p>
+<p>账期对得上的，活下来。账期对不上的，等着被收账。</p>
+</section>
+<section class="sub" id="a2-9"><h3><span class="subn">9</span>干货：看账本稳不稳的三个数</h3>
+<p>看到这儿，大家可能想问：龙哥，我怎么判断一家AI公司的账本，稳不稳？</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-030.png" alt="原文配图" style="aspect-ratio:1/0.3130" onerror="this.parentNode.remove()"></figure>
+<p>讲个干货啊，这个部分我都是要收费的，免费跟大家说，我们基金的逻辑就是送大家三个数。</p>
+<p class="em"><strong>第一个数，到期的账除以年收入。</strong></p>
+<p>未来12个月要付的钱，是年收入的几倍？</p>
+<p>Anthropic是1倍左右，698亿，除以第三季度折成全年的678亿。</p>
+<p class="em"><strong>第二个数，融资现金除以经营现金。</strong></p>
+<p>前九个月，它经营上收回来65.7亿，融资进来1107亿。</p>
+<p>每一块靠自己挣回来的钱，背后有17块，是外面进来的。</p>
+<p class="em"><strong>第三个数，估值除以收入。</strong></p>
+<p>你为一块钱的收入，付了几块钱的价格。</p>
+<p>Anthropic今年5月那一轮9650亿的估值，除以第三季度折成全年的收入，粗算，大约14倍。</p>
+<p>这三个数，请大家拍下来。回去量一量你手里的，你关注的，任何一家公司。</p>
+<p>所以，第二笔账，我的总结只有一句。</p>
+<p class="em motto"><strong>讲故事，要付利息了。</strong></p>
+<p class="em"><strong>我也靠讲故事吃饭。区别是，我的故事，不用付利息。</strong></p>
+<p>最多，没讲好，会掉粉。</p>
+<p>所以今天化妆了，还涂粉了。希望不掉粉。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-031.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="stamp-line"><span class="seal" aria-hidden="true">已对账</span>第二笔，钱的账，已对账。</p>
+<p>刚才说的，是借钱的人。下一笔，我们看烧钱的人。故事从一场红包大战开始。</p>
+</section></div>
+<nav class="pn"><a href="#a1">← 第一笔：对自己的账</a><a href="#a3">第三笔：补贴的账 →</a></nav></article><article class="acct" id="a3" data-sec="a3">
+<header class="ah"><div class="numeral" aria-hidden="true">叁</div><div class="ah-t"><p class="ah-k">第三笔账</p><h2>补贴的账</h2><p class="verdict"><span>对账结论</span>补贴是预支，总有人来结账。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>80亿+</b><span>今年春节各大厂AI红包合计</span></div><div class="st"><b>140万亿</b><span>全国每日AI调用词元（3月底）</span></div><div class="st"><b>5.6%</b><span>ChatGPT周活用户中的付费比例</span></div><div class="st"><b>95%+</b><span>一季度新上线微短剧中AI制作占比</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-032.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<section class="sub" id="a3-1"><h3><span class="subn">1</span>春节红包大战</h3>
+<p class="poll">先热个身。今年春节，用AI点过奶茶、领过红包的，请举手。</p>
+<p>好，放下。你们刚才吃下去的，也是一笔账。</p>
+<p>今年春节，国内的大厂，把AI搬进了红包里。</p>
+<p>阿里的千问，推出30亿的“请客计划”，25块钱的无门槛免单券，全国人民点奶茶；另外还拿出20亿，给外卖骑手。</p>
+<p>腾讯元宝，10亿现金红包。百度，5亿。蚂蚁的阿福，接近1个亿。字节的豆包，据报道11亿，外加春晚。</p>
+<p>眼熟么？当年互联网大战也是这么搞的。</p>
+<p>这几家加在一起，据估算，超过80亿。</p>
+<p>80亿，听着很吓人。</p>
+<p>我算了一下，平摊给14亿人，每人5块7毛，才半杯奶茶，另外半杯你自己花钱。果然还是互联网的逻辑。</p>
+<p class="em">可是这半杯奶茶，换来了什么？<strong>是的，换来了流量。</strong></p>
+<p class="em">千问的日活，从不到1000万，冲到了<strong>7352万</strong>。</p>
+<p class="em">有<strong>1.3亿</strong>多人，用它点了奶茶。豆包，除夕那一天，互动<strong>19亿次。</strong></p>
+<p>你看，补贴这件事，有用。花得值不值，另说，有用，是真的。</p>
+<p>补贴本身，是商业竞争里很正常的手段，我今天不评价谁对谁错。</p>
+<p>我只算一件事：账，怎么算。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-033.png" alt="原文配图" style="aspect-ratio:1/0.3130" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a3-2"><h3><span class="subn">2</span>三种补贴，全是预支</h3>
+<p>今年AI行业的补贴，我把它分成三种。</p>
+<p class="em"><strong>第一种，补贴用户。</strong></p>
+<p>红包，免单，白送。目的只有一个：抢第一次，抢流量。</p>
+<p class="em"><strong>第二种，补贴习惯。</strong></p>
+<p>包月，订阅，无限用。月费几十块，让你每天都用。目的是：抢你的目光和注意力，以及第一千次。</p>
+<p class="em"><strong>第三种，补贴买家。</strong></p>
+<p>给开发者，给企业，模型调用的价格，压得很低，让你先把业务搭在它身上。目的是：抢你第一个项目。</p>
+<p class="em">三种补贴，有一个共同点：<strong>全是预支。预支的，是未来的收入。预支，就要还。</strong></p>
+</section>
+<section class="sub" id="a3-3"><h3><span class="subn">3</span>词元：AI的电表</h3>
+<p>这笔预支，到底有多大？先看一个数字。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-034.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>国家数据局公布：全国每天，AI被调用的词元，2024年初，1000亿。</p>
+<p class="em">去年底，100万亿。今年3月底，<strong>突破140万亿。</strong></p>
+<p>两年多，涨了一千多倍。</p>
+<p>而且还会增加，因为毕竟李佳琦都开始卖token了，未来，李尚龙会不会也要卖token。</p>
+<p>什么是词元，是AI干活的计量单位，你可以把它理解成，AI的电表度数。</p>
+<p>电表转了一千多倍。每一度电，都有人在付钱。</p>
+<p>今年春节，是大厂在付。平时，是投资人在付。</p>
+<p>这笔电费，终究要有人来结。谁来结呢，我先卖个关子。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-035.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a3-4"><h3><span class="subn">4</span>Kimi的“客满谢客”</h3>
+<p>说到包月，我要讲一个今年让我印象特别深的故事：Kimi。</p>
+<p>今年7月，Kimi发布了K3，2.8万亿参数，一上线，拿下了Arena前端代码榜的第一名。</p>
+<p>然后呢？两天以后，它宣布，暂停新增个人订阅。</p>
+<p>官方的说法大意是：48小时内的请求，远远超过预期。</p>
+<p>第一名拿到手，大门关上了，奇怪么。</p>
+<p>这大概是科技圈最体面的一次“客满谢客”。</p>
+<p>10月24日，K3.1 Pro发布。</p>
+<p>两天以后，凌晨，Kimi发了一封道歉。</p>
+<p>大意是：有限流，有不必要的额度消耗，问题出在我们，我们本应更早修复。</p>
+<p>然后补偿：所有付费会员，补25%的月额度，大约一个星期。</p>
+<p>我之前吐槽过kimi，但今天我想夸一句，这封道歉，很坦率。</p>
+<p>一家公司，肯说“问题出在我们”，在今年的科技圈，不多见。</p>
+<p>可是我更想讲的，是这件事背后的账。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-036.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a3-5"><h3><span class="subn">5</span>自助餐遇上相扑选手</h3>
+<p>各位去过自助餐厅吗？</p>
+<p>自助餐的定价，是按普通食客的胃口算的。</p>
+<p>一个人收你一百块，大多数人吃不回本，少数人吃回本，老板赚的，是平均数。</p>
+<p>过去的AI聊天，是普通食客。你问一句，它答一句，几百个字。</p>
+<p>现在的AI Agent，你交给它一个任务，它背后要调用几十次，上百次，读很多文件，写很多代码，还要自己检查自己。</p>
+<p>这位，是一个大胖子来吃自助餐了，一个相扑选手来了。</p>
+<p>自助餐遇上相扑选手，老板有两个办法：涨价，或者限量。</p>
+<p>限量，就是你们看到的：排队，限流，额度扣得比想象中快。</p>
+<p>Kimi的会员，从49块，到最高1399块一个月，分好几档，就是在给不同胃口的人，对号入座。</p>
+<p>有一家数据可视化的公司，做过一个独立测试，43道数据题。</p>
+<p>新版K3.1 Pro，答对了42道。老版本K3，答对35道。更聪明了，对吧？</p>
+<p>可是答完这套题，花掉的模型调用成本，从5块钱，涨到了13块多，2.7倍。中位耗时，从43秒，到2分半。</p>
+<p>更聪明的AI和更聪明的人一样，都更能吃。</p>
+<p>这个剧本，全世界都在演。</p>
+<p>去年6月，美国一款很火的AI编程工具，Cursor，把月费20美金的套餐，从“每月500次快速回复”，改成了“每月20美金的额度”。</p>
+<p>用户炸了，有人几条提示，额度就用完了，还被收了额外的钱。</p>
+<p>后来，CEO发文道歉，大意是：我们这次沟通得不好，对不起。</p>
+<p>并且给被意外扣费的用户退款。</p>
+<p>公司的解释什么意思呢，就是新的模型，处理一个长任务，用的词元多得多，之前这笔成本，是公司自己吃掉的。</p>
+<p>去年7月底，Anthropic宣布，给Claude Code加每周额度。</p>
+<p>理由是，有人把它一天24小时，挂在后台，你猜这样的人都是谁，是的，都是我们身边的一群人。</p>
+<p>公司说，这条新规矩，影响不到5%的订阅用户。</p>
+<p>但是不到5%的人，让整个自助餐厅，改了规矩。这5%，就是相扑选手。</p>
+<p class="em">所以我一直跟大家说：<strong>能用，就赶紧用。</strong></p>
+<p>包月的好日子，不会一直有。</p>
+<p>我现在每天不跟AI聊天，我就感觉不舒服。</p>
+<p>因为这就是薅羊毛啊，未来一定有可能是一千美金一个月才能用到最好的模型。</p>
+</section>
+<section class="sub" id="a3-6"><h3><span class="subn">6</span>一周请9亿人吃午餐</h3>
+<p>继续说回自助餐，全世界最大的一场请客，是OpenAI请的。</p>
+<p class="em">今年3月，它披露的数字：<strong>每周9亿人在用ChatGPT，付费订阅，5000多万。5000万，除以9亿，大约5.6%。</strong></p>
+<p>一百个人里，九十四个人，在吃免费的午餐。</p>
+<p>世上没有免费的午餐，如果说今年有，有，那是AI公司请的，一周请9亿人。</p>
+<p>请客，总要有人买单。</p>
+<p>今年3月，OpenAI融了1220亿美金。</p>
+<p>我的理解是，这1220亿里，有一部分，变成了免费用户手里的那些午餐。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-037.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a3-7"><h3><span class="subn">7</span>补贴的尽头：AI短剧</h3>
+<p>但是别忘了一件事，补贴是会没有得，补贴到了尽头，是什么样子？我们看一个行业：AI短剧。</p>
+<p>去年，AI短剧的制作报价，大约每分钟5000块。</p>
+<p>今年，据报道，跌到每分钟几百块，接近成本。</p>
+<p>半年，跌了九成。我录过类似的视频，现在我们再详细说说：</p>
+<p>这个行业有多卷？</p>
+<p>据中国网络视听协会统计，今年第一季度，国内上线的微短剧，大约12.8万部，其中12.2万部是AI做的，超过95%。每天新增1300多部。</p>
+<p>钢铁行业用了很多年才走完的那条路，AI短剧，半年就走完了：产能过剩。</p>
+<p>我跟几个做AI影视的朋友聊过，问他们赚不赚钱。</p>
+<p>几个人的回答，出奇一致：不赚钱。</p>
+<p>为什么这么累还是不赚钱，因为生产力变了，生产关系从来没变。</p>
+<p>看看某视频平台，股价从几十块已经跌得快一块钱了，是的，平台也没钱了，我们还听说过好多平台都不回款的故事，为什么？</p>
+<p>产能一多，价格就跌。价格一跌，赚钱的人就少。</p>
+<p class="em"><strong>到最后，赚钱的，是平台。</strong></p>
+<p class="em">所以我的判断是：<strong>当制作成本无限接近零的时候，值钱的，是那个真的有故事的人。</strong></p>
+<p class="em">这也是为什么我写了一本书叫<strong>《人生，体验而已》</strong>，未来人生的体验会越来越重要。</p>
+</section>
+<section class="sub" id="a3-8"><h3><span class="subn">8</span>干货：补贴使用手册三条</h3>
+<p>我们继续说补贴，补贴这个故事，我们中国人都熟：团购，打车，共享单车，外卖。</p>
+<p>每一轮，补贴停的那一天，都有人离场。</p>
+<p class="em">活下来的，有一个共同点：<strong>补贴期间，他们把补贴，换成了自己的东西。</strong></p>
+<p>在有钱有补贴的时候，他们把补贴想办法变成了自己的资产。</p>
+<p>所以，补贴还在的时候，我们普通人，做生意的人，怎么用？我给大家一份使用手册，三条。又是干货咯：</p>
+<p class="em"><strong>第一条，把补贴换成资产。</strong></p>
+<p>补贴是别人请你的客，吃完就没了。把免费的额度，换成你自己的东西：一套你自己的提示词，一套流程，一个素材库，一份客户名单。补贴会停，资产留下。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-038.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="em"><strong>第二条，按一件事的成本算账。</strong></p>
+<p>别问“这个会员划不划算”，问“做成这一件事，一共花了多少”。</p>
+<p>我随便举个例子，数字是假的，道理是真的：一篇稿子，以前请人写，一千块。</p>
+<p>现在AI写，成本五块。</p>
+<p>补贴停了，涨十倍，五十块，还是赚。这样，你心里就有底了。</p>
+<p>哪天涨到不划算，你也知道该换了。</p>
+<p class="em"><strong>第三条，留备胎。</strong></p>
+<p>别把整个生意，建在一家公司的包月上。</p>
+<p>它今天可以暂停新增订阅，明天可以限流，后天可以涨价。</p>
+<p>每一个流程，至少留两家能替换的。</p>
+<p>我其实说了很多公司现在没有claude，就没法正常运转。</p>
+<p>我听起来是很害怕的，因为这样的风险很大，一旦claude再次抽风给你封禁了，你确实什么也做不了了。</p>
+<p>所以，要有备胎。</p>
+<p class="em"><strong>备胎这个词，在感情里不太体面，在生意里，是美德。</strong></p>
+<p>叫做永远有plan B。</p>
+<p>这三条，请大家拍下来。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-039.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>所以第三笔账，我的总结只有一句。</p>
+<p class="em motto"><strong>补贴是预支，总有人来结账。</strong></p>
+<p>最后送大家一句大白话：吃惯了白送的人，你收他一块钱，他觉得你在抢劫。</p>
+<p>所以补贴这东西，开始容易，收尾难。</p>
+<p>今年春节你领的那份红包，别觉得占了便宜。</p>
+<p>那是别人替你预支的。</p>
+<p>未来没有红包的日子里，你还会不会用这个AI工具，看的是这款Ai工具是否真的厉害，是否真的是不可替代的。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-040.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="stamp-line"><span class="seal" aria-hidden="true">已对账</span>第三笔，补贴的账，已对账。我休息一下，让我的Ai上个岗。</p>
+<div class="clip" aria-label="现场短片"><span class="clip-mark">▶</span><span>现场放映短片 · 视频未随网页保存，可在原文中观看</span></div>
+<p>接下来这一笔，跟在座做内容的朋友，关系最大。我先坦白一件事。</p>
+</section></div>
+<nav class="pn"><a href="#a2">← 第二笔：钱的账</a><a href="#a4">第四笔：内容的账 →</a></nav></article><article class="acct" id="a4" data-sec="a4">
+<header class="ah"><div class="numeral" aria-hidden="true">肆</div><div class="ah-t"><p class="ah-k">第四笔账</p><h2>内容的账</h2><p class="verdict"><span>对账结论</span>稿子让AI写，经历写不了。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>20亿条+</b><span>2025年国内AI生成音视频（2024年的14倍多）</span></div><div class="st"><b>50%+</b><span>Deezer每日新上传歌曲中AI占比</span></div><div class="st"><b>1%–3%</b><span>纯AI歌曲在总播放量中的占比</span></div><div class="st"><b>7711元→303万</b><span>《牛来》上映10天与8月16日的累计票房</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-041.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<section class="sub" id="a4-1"><h3><span class="subn">1</span>坦白：我给AI初稿加了错话</h3>
+<p>先坦白一件事。今天这场演讲，很多数据，是AI帮我查的。</p>
+<p>稿子的骨架，AI也帮我搭过，效率是前所未有的高。</p>
+<p>几万字的稿子框架，我想明白后几个小时后Ai就给我弄完了。</p>
+<p>更让人后背发凉的是，初稿出来，我读了一遍，发现一个问题：太顺了。一句错话都没有，一个包袱都不踩空。</p>
+<p>我一看就知道，这不像龙哥。</p>
+<p class="em">于是我动手，把它改得像我一点，你猜我做了什么：<strong>我加了几句错话。</strong></p>
+<p>为什么呢，因为未来犯错是人类专有的权利。</p>
+<p>第一笔账里，我当着大家的面，认了两个错。那两段，是整场演讲里，AI最写不出来的部分。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-042.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a4-2"><h3><span class="subn">2</span>AI缺的三样东西</h3>
+<p>我从chatgpt3.5开始用AI写东西，我发现AI缺三样东西。</p>
+<p class="em"><strong>第一样，经历。</strong></p>
+<p>它读过全世界的书，却没有一天，真的生活过。有些话，要经历过，才写得出来。</p>
+<p class="em"><strong>第二样，错误。</strong></p>
+<p>AI写的东西，什么都对。没有错误，也就没有惊喜。</p>
+<p class="em"><strong>第三样，代价。</strong></p>
+<p>AI说错了，没有人找它算账。我说错了，有人找我。就是我们老说的那句话，Ai不能替你坐牢吧。</p>
+<p>这三样东西，加在一起，就是内容真正值钱的地方。</p>
+<p>好的东西是有血有肉，能让人又哭又笑的。这才是人和Ai最大的区别。</p>
+</section>
+<section class="sub" id="a4-3"><h3><span class="subn">3</span>年度词汇：slop（泔水）</h3>
+<p>我再做一个小调查。</p>
+<p class="poll">今年读到一篇文章，读到一半，发现是AI写的，心里咯噔一下，觉得被骗了的，请在直播间扣个1。</p>
+<p>好，放下。这种感觉，词典给它起了个名字。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-043.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>美国的韦氏词典，评选2025年度词汇，选中的词，叫slop。</p>
+<p class="em">意思是：<strong>用AI批量生产的、低质量的数字内容。</strong></p>
+<p>这个词，字面意思，翻译成中文，叫泔水。猪吃的那个东西就是泔水。</p>
+<p>全世界选出来的年度词汇，叫泔水。</p>
+<p>难怪我今年的主题，是回家吃饭。是的，得吃点好的啊朋友们，不要总吃泔水了。</p>
+<p>怎么一眼认出泔水？我总结了三个信号。</p>
+<p class="em"><strong>第一，每一句都对，却没有一句，让你想起一个人、一件事。</strong></p>
+<p class="em"><strong>第二，从头到尾，没有一个具体的时间，地点，名字。</strong></p>
+<p class="em"><strong>第三，读完，什么都记不住。只记得什么，不是而是……那种AI的表达。</strong></p>
+<p>所以你看我今天的演讲，有时间，有地点，有名字，还没有“不是而是”。所以，不是Ai完全写的。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-044.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a4-4"><h3><span class="subn">4</span>内容通胀：供给翻了十四倍</h3>
+<p>泔水到底有多少？</p>
+<p class="em">《中国网络视听发展研究报告》说，2025年，国内AI生成的视频和音频，超过<strong>20亿条</strong>，是2024年的14倍多。</p>
+<p>AI生成的内容，一年翻了十四倍。</p>
+<p>未来会越来越多，可是我们每个人一天，还是二十四小时，是的，你看不完，也不用焦虑，因为大多数的视频都是泔水。</p>
+<p>这是一笔最简单的账：供给翻了十四倍，需求没有变，价格会怎么样？</p>
+<p>价格必然会掉。平均到每一条内容身上的注意力，只会越来越少。</p>
+<p class="em"><strong>所以我觉得，内容这笔账，本质上是一笔通胀的账。</strong></p>
+<p>AI在给内容印钞票。印得越多，每一张，越不值钱。</p>
+<p class="em"><strong>但是你要记住，好的东西是AI替代不了的。</strong></p>
+</section>
+<section class="sub" id="a4-5"><h3><span class="subn">5</span>没有观众的演唱会：AI音乐</h3>
+<p>我再给大家看一组音乐平台的数据。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-045.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>Deezer，一家法国的音乐平台，今年7月公布：每天新上传的歌曲里，超过一半，是AI做的，今年6月第一次越过了50%。</p>
+<p>纯AI生成的歌，每天大约9万首。</p>
+<p>可是这些歌，有人听吗？只占了总播放量的1%到3%。</p>
+<p>生产的人很多，听的人很少。我现在说实话还在听过去的歌，还是周杰伦和五月天，新歌我一句都听不进去。</p>
+<p>更有意思的是，去年，这些纯AI歌曲的播放里，最多有85%，是刷出来的假流量。</p>
+<p>机器写歌，机器听歌，机器刷播放量。</p>
+<p>这什么意思，一场演唱会，观众席上，一个人也没有。</p>
+<p>这太离谱了吧，那么这生产的是什么？</p>
+<p>是的，就是大量的不走心的垃圾，日更一百条的垃圾。</p>
+<p>开玩笑。在所有艺术形态里，我最受不了的就是音乐是AI写的，有一天我听一首歌特别感动，后来被告知是Ai，当时我就疯了，再也不听了。</p>
+</section>
+<section class="sub" id="a4-6"><h3><span class="subn">6</span>《牛来》与“非AI溢价”</h3>
+<p>那么，什么东西反而值钱了？我讲一部电影。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-046.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>今年8月5号，一部动画电影上映，叫《牛来》。86分钟。</p>
+<p>据报道，是一对母子做的，做了五年。</p>
+<p>画面很粗糙，片名谐音“牛市来”，票价20块，一杯奶茶的钱。</p>
+<p>上映头十天，累计票房，7711块。观众不到300人。</p>
+<p>然后8月14号前后，网友开始在社交媒体上吐槽它，吐槽着吐槽着，影院开始加场。8月16号早上，累计票房303万，预测还会冲到598万。</p>
+<p>从7711块，到303万，涨了将近400倍。</p>
+<p>这部电影最后破了千万的票房。</p>
+<p>但很快，A股科技股就崩了，崩得非常快。</p>
+<p>当然两者没有联系，可是我却开始发问：为什么这部电影能这么火。</p>
+<p>为什么？当然原因很多，但我是这么看的：这一年，大家被AI的完美，喂饱了。</p>
+<p class="em"><strong>太光滑，太顺，太对。</strong></p>
+<p>突然看到一个全是毛边的东西，反而觉得，终于有人在里面了。</p>
+<p>虽然烂，但这种行为艺术是AI替代不了，我自己，也想去看这部电影，可惜美国电影院里没公放，我姐说带着儿子去看电影，那牛一出来，全电影院都一起喊：妈妈。</p>
+<p>犯错，是人类独有的。</p>
+<p>AI写出来的剧本，什么都OK，唯独缺了错误。</p>
+<p>没有错误，就没有惊喜。</p>
+<p>未来会不会有一个博物馆展览人类写的东西，走过来一个导游说，这是人类最后一份脚本，原因是里面一个错别字。</p>
+<p>可是你知道，犯错不一定是错的。</p>
+<p>青霉素是怎么来的？</p>
+<p>弗莱明度假回来，发现桌上的培养皿，长了霉。换一个不犯错的人，直接倒掉。他多看了一眼。</p>
+<p class="em"><strong>AI不会忘记收拾桌子。所以，AI也做不出来青霉素。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-047.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>我给这个现象起了个名字，叫“非AI溢价”在网上传播得很火。</p>
+<p>一个东西，只要能证明是人手做的，有毛边，有错误，它就值钱。</p>
+<p>我的观察是，年轻人为了躲开AI，现在宁愿把手机放在家里。</p>
+<p>未来让人放下手机、带着真情实感的地方，酒吧，夜店，估值开始有溢价了。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-048.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a4-7"><h3><span class="subn">7</span>2027七条预测：AI越发达，线下越值钱</h3>
+<p>基于这个逻辑，我对2027年，有七条预测：AI越发达，线下越值钱。拍下来，我念给你们看。</p>
+<p class="em"><strong>第一条，见面，会变成消费品。</strong></p>
+<p>以前见面是顺手的事，以后见一面，像买一张演唱会的票。</p>
+<p class="em"><strong>第二条，瑕疵涨价。</strong></p>
+<p>有毛边的，手作的，带一点歪的东西，会比光滑的贵。《牛来》是第一个。</p>
+<p class="em"><strong>第三条，在场，会变成证明。</strong></p>
+<p>有人会问，龙哥，以后AI也能学会犯错，也能做出毛边，怎么办？能。</p>
+<p>我相信会有那一天，因为AI太厉害了，人类会把一瓶酒做旧，AI也能。</p>
+<p class="em">所以值钱的，是你能证明：<strong>这个毛边，是一个活人，在某个具体的时间，某个具体的地方，真的犯的。</strong></p>
+<p>以后你发一张照片，别人最想问的，是：你真的在场吗？</p>
+<p class="em"><strong>第四条，线下两极分化。</strong></p>
+<p>一头，是什么都不用人的无人店，越来越便宜。</p>
+<p>另一头，是必须人到场的体验，越来越贵。</p>
+<p>中间那一层，被压扁，中间层必然会消失。</p>
+<p>无论是大公司的中层，还是商业世界的中层，甚至中产也会透着深深无奈。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-049.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="em"><strong>第五条，真人服务，变成奢侈品。</strong></p>
+<p>现在打客服电话，想转人工，要按八次0。以后，转人工，是VIP才有的待遇。</p>
+<p class="em"><strong>第六条，教育未来不会卖知识，卖的是环境。</strong></p>
+<p>知识，AI免费送。</p>
+<p>学校能卖的，是你和谁坐在一起。这个，后面讲孩子的时候，我再细说。</p>
+<p class="em"><strong>第七条，城市，重新值钱。</strong></p>
+<p>AI让远程更容易，也让面对面更值钱。</p>
+<p>一座城市里，同时住着阿里，宇树，DeepSeek，这就是城市值钱的证明。</p>
+<p>你们脚下的这座城市，就是证据。</p>
+</section>
+<section class="sub" id="a4-8"><h3><span class="subn">8</span>流量是租来的，信任是自己的</h3>
+<p>最后说回我们做内容的人。</p>
+<p>我在2024年初追过一阵流量，标题全是“太震惊”，一条几百万播放，粉丝一个也留不住。</p>
+<p>改回讲教育，投资，AI，流量掉了，粉丝反而稳了。</p>
+<p>现在最多会说后背发凉，再夸张的词我可能就不说了。</p>
+<p class="em">所以内容这笔账，我是这样算的：<strong>流量是租来的，信任是自己的。</strong></p>
+<p>AI时代，这个差别会被放大很多。</p>
+<p>内容的产量会变成无限，人的注意力，永远只有二十四小时。</p>
+<p>租来的流量，只会越来越贵。自己的信任，只会越来越稀缺。</p>
+<p>所以第四笔账，我的总结只有一句。</p>
+<p class="em motto"><strong>稿子让AI写，经历写不了。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-050.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="stamp-line"><span class="seal" aria-hidden="true">已对账</span>第四笔，内容的账，已对账。</p>
+<p>下一笔，我们从内容，走到国家。我今年最大的一笔开销，是机票。</p>
+</section></div>
+<nav class="pn"><a href="#a3">← 第三笔：补贴的账</a><a href="#a5">第五笔：中美的账 →</a></nav></article><article class="acct" id="a5" data-sec="a5">
+<header class="ah"><div class="numeral" aria-hidden="true">伍</div><div class="ah-t"><p class="ah-k">第五笔账</p><h2>中美的账</h2><p class="verdict"><span>对账结论</span>美国AI收企业的钱，中国AI收时间的钱。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>743 : 438</b><span>自训模型的AI公司，美国 : 中国</span></div><div class="st"><b>6.02亿</b><span>中国生成式AI用户（普及率42.8%）</span></div><div class="st"><b>154→1283家</b><span>杭州海外仓经营主体</span></div><div class="st"><b>约六成</b><span>美国公司在OpenRouter上用的中国模型token</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-051.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<section class="sub" id="a5-1"><h3><span class="subn">1</span>大脑在硅谷，手脚在深圳</h3>
+<p>开场我说过，信息差越变越大。这一笔，我替大家，把两边的玻璃擦一擦。</p>
+<p>先交代一件事。我今年最大的一笔开销，叫机票。</p>
+<p>房租，学费，生活费都排在它后面。</p>
+<p>我是真的两边跑。</p>
+<p>今天在杭州，明天去深圳，上个月在上海，下个星期回硅谷，之后是拉斯维加斯、洛杉矶。</p>
+<p>我估计，我这一年的收入，有相当一部分，贡献给了航空公司。</p>
+<p>明年可能还要再加一站，波士顿，去看药企和AI4S。航空公司那边，应该很开心。</p>
+<p>有朋友问我，龙哥，你图什么？</p>
+<p class="em">我图一件事：<strong>想亲眼看看，AI这件事，在两个国家，各自长成了什么样子。</strong></p>
+<p class="em">跑了一年，我有一句话，送给大家：<strong>大脑在硅谷，手脚在深圳。</strong></p>
+<p>在硅谷，你能感觉到钱，和脑子。</p>
+<p>最聪明的人，最贵的算力，最敢下注的投资人，都挤在那几十公里的地方。</p>
+<p>你在咖啡馆随便坐下，隔壁桌可能就在聊下一代模型。</p>
+<p>在深圳，你能感觉到手，和脚。</p>
+<p>你有个想法，几天之内，能找到工厂，几个星期，能拿到样品。</p>
+<p>硅谷想得出来，深圳做得出来。两样东西凑在一起，才叫一个完整的AI。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-052.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a5-2"><h3><span class="subn">2</span>美国在练嘴，中国在练腿</h3>
+<p>今年有一份很有意思的报告，美国兰德公司做的。</p>
+<p>他们把全球2.6万家AI公司拉出来，一家一家筛，最后筛出1181家，真的在自己训练模型。</p>
+<p>这1181家里，美国743家，中国438家。</p>
+<p>我最喜欢它的一个细节。</p>
+<p>美国的AI公司，扎堆在大学旁边，斯坦福，伯克利，麻省理工，一圈一圈围着。</p>
+<p>中国的AI公司，扎堆在工厂旁边，珠三角，长三角，一圈一圈围着。</p>
+<p class="em">所以我管它叫：<strong>美国在练嘴，中国在练腿。</strong></p>
+<p>美国的AI，先学会了说话，写文章，写代码，回答问题，嘴巴在学校附近训练。</p>
+<p>中国的AI，要学会走路，抓东西，进车间，手脚在工厂里训练。</p>
+<p>嘴练得好，能讲道理。腿练得好，能干活。你们说，哪个更值钱？或许，结合起来才值钱。</p>
+</section>
+<section class="sub" id="a5-3"><h3><span class="subn">3</span>风口工资的老规律</h3>
+<p class="em">今年8月，世界机器人大会上，优必选的一位副总裁说，他们现在招具身智能的博士，起步年薪<strong>150万。</strong></p>
+<p class="em">特别优秀的，<strong>300万到500万。</strong></p>
+<p>天啊，这是什么价位？</p>
+<p>你要知道，之前具身智能的博士都在毕业后转型做互联网，现在教机器人走路的人，比机器人还贵。</p>
+<p class="em">我听完，想起一条老规律：<strong>风口行业的天价工资，永远先发给没学过这个专业的人。</strong></p>
+<p>等大学把这个专业开出来，红利就结束了。</p>
+<p>比如你想想看十年前，有没有短视频编导专业，有没有主播专业？</p>
+<p>这条规律，讲到孩子那一笔账，我还要再用一次。</p>
+</section>
+<section class="sub" id="a5-4"><h3><span class="subn">4</span>两种钱：企业的钱与时间的钱</h3>
+<p class="em">市场的答案是，腿值钱。我的答案是：<strong>两个都值钱，只是收钱的方式，不一样。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-053.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>先看美国。</p>
+<p class="em"><strong>美国的AI，赚的主要是企业的钱。</strong></p>
+<p>Anthropic，我们前面提到的那家，它的收入里，按调用量收费的接口，占到七成以上。</p>
+<p>什么意思？</p>
+<p>企业写程序，做产品，跑业务，每调用一次，付一次钱。</p>
+<p>程序员，是它最大的客户。</p>
+<p>这是一门卖给企业的生意：客户少，单子大，续约看效果。</p>
+<p>再看中国。</p>
+<p>中国的AI，很大一部分故事，发生在你我的手机里：视频生成，短剧，陪聊，推荐。</p>
+<p class="em"><strong>它们收的钱，是时间和注意力换来的：你多看一分钟，它就多赚一分钟。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-054.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="em">这一块，量有多大？中国互联网络信息中心的统计，截至去年年底，中国的生成式AI用户，<strong>6.02亿人</strong>，普及率<strong>42.8%。</strong></p>
+<p>差不多每十个中国人，就有四个多，已经在用AI了。</p>
+<p>用户基数这么大，哪怕每个人每天多花一分钟，加起来就是6个亿分钟。</p>
+<p>收时间的钱，靠的就是这个量。</p>
+<p>但这也让我担心，如果我们的AI未来都只是放在这个赛道，这将会是可怕的。</p>
+<p>当然这两种钱，没有高低。企业的钱，贵，但是少。时间的钱，便宜，但是多。</p>
+<p>你们要是问我，哪种更长久？</p>
+<p>我不知道，但我想借一个词：放大器。</p>
+<p class="em"><strong>AI是个放大器，放大的是用它的人。</strong></p>
+<p>企业用它，放大的是生产力。</p>
+<p>我们每个人用它，放大的是我们自己：自律的人更自律，刷手机的人，刷得更猛。</p>
+<p>我只能说到这儿，但我很期待看到中国真的可以有除了视频、游戏、娱乐之外的AI开发。</p>
+</section>
+<section class="sub" id="a5-5"><h3><span class="subn">5</span>两边各有一门功课</h3>
+<p>讲了半天两边的不同，我得公道一点。</p>
+<p>两边我都住过，两边的朋友都有，谁的好话，我都愿意说。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-055.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>美国最厉害的地方，是敢把真金白银，砸向一件还没有答案的事。</p>
+<p>大模型这条路，最早那几年，没有人知道走不走得通，是美国的钱，一笔一笔砸出来的。</p>
+<p>还有一样，叫人才的密度。</p>
+<p>你在湾区随便走进一家咖啡馆，隔壁桌，说不定就是一篇论文的作者。</p>
+<p>中国最厉害的地方，是把一个想法变成产品，再把产品变成便宜的产品。</p>
+<p>同样一件东西，中国做出来，价格常常只有别人的一半，速度常常是别人的两倍。</p>
+<p>还有一样，叫场景。</p>
+<p>十四亿人，每天都在用，每天都在反馈，这是别人学不来的练习册。</p>
+<p>所以我觉得，两边各有一门功课。</p>
+<p>美国可以学学，怎么把东西做便宜，做到人人用得起。</p>
+<p>中国可以学学，怎么在没有答案的地方，先下一注。</p>
+<p>我夹在中间，其实占了大便宜：两边的好，我都能学。</p>
+<p>这也是为什么很多人愿意加入我们AIN社群的原因，两边住久了，就会有很多不一样的想法，对比才有新知。</p>
+<p>代价嘛，刚才说过了，机票。</p>
+<p>当然大家也不用太担心，欢迎各位加入我们AIN社群，就当作机票吧。</p>
+</section>
+<section class="sub" id="a5-6"><h3><span class="subn">6</span>出海：从卖货到扎根</h3>
+<p>讲到这儿，我想拐个弯，讲一个我这一年越来越有感觉的词：出海。</p>
+<p class="em">为什么要在中美这笔账里讲出海？<strong>因为深圳的那双手，正在伸向全世界。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-056.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="em">国家统计局10月19日公布：今年前三季度，中国GDP超过<strong>107万亿元</strong>，同比增长<strong>4.6%。</strong></p>
+<p class="em">再看海关。前三季度，货物出口，<strong>23.2万亿元。</strong></p>
+<p class="em"><strong>23.2万亿，对107万亿。</strong>出口的规模，相当于全国GDP的两成出头。</p>
+<p>再看增速。同一个时间段，GDP增长4.6%，货物贸易增长18.8%，出口增长16.4%，进口增长22.3%。</p>
+<p class="em">你们注意最后一个数：<strong>进口，比出口涨得还快。</strong></p>
+<p>中国一边卖出去，一边买回来，出海这条路，两个方向都在跑。</p>
+<p>10月单月，进出口涨了31.2%，其中出口涨了28.7%。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-057.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>去了哪儿？看今年前10个月。</p>
+<p class="em">对东盟，进出口<strong>7.68万亿元</strong>，增长<strong>24.2%</strong>，是增速最快的一块。</p>
+<p class="em">对共建「一带一路」国家，<strong>22.88万亿元</strong>，增长<strong>18.5%。</strong></p>
+<p class="em">对欧盟，<strong>5.29万亿元，增长8.5%。</strong>对美国，<strong>3.59万亿元，增长6.3%。</strong></p>
+<p>你们看，对美国的贸易，也在涨。两边都在涨，只是东盟和新兴市场，涨得更快。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-058.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>谁在出海？</p>
+<p class="em">前三季度，民营企业的进出口，占了外贸总值的<strong>56.9%，增长19.1%。</strong></p>
+<p class="em">民营企业自主品牌的出口，<strong>增长29.6%，</strong>占全国自主品牌出口的七成还多。</p>
+<p>电动汽车，锂电池，太阳能电池，业内叫「新三样」。</p>
+<p>民营企业这三样的出口，前三季度增长了43.6%。</p>
+<p>说白了，出海的主力，是你我身边的老板们。</p>
+<p>他们没有谁兜底，靠的是自己想办法。</p>
+<p class="em"><strong>以前出海，叫卖货：东西装上船，运出去，收钱。</strong></p>
+<p class="em"><strong>现在出海，叫扎根：在当地建仓库，雇当地人，做当地的生意。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-059.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>跨境电商，前三季度进出口约2.18万亿元，增长4.4%。</p>
+<p>这块增速不快。</p>
+<p class="em">可是海外仓，浙江前8个月，通过海外仓模式出口<strong>245.8亿元</strong>，同比增长<strong>2.6倍。</strong></p>
+<p class="em">我们公司也在杭州，所以我这次特意问了杭州的朋友，杭州地区做海外仓的经营主体，从去年同期的<strong>154家</strong>，增加到<strong>1283家。</strong></p>
+<p class="em">还有一个数字：中国企业在海外的子公司，雇的外国员工，<strong>有330万人，</strong>占那些公司员工总数的六成五。</p>
+<p>卖货，是把东西送出去。扎根，是把工作留在当地。</p>
+<p>这也是我为什么跟很多老板说，你要有一号位出海的计划，不能派一个副总，这是走不通的。</p>
+<p>你必须有出海的决心，这是你必须要做的。</p>
+</section>
+<section class="sub" id="a5-7"><h3><span class="subn">7</span>干货：出海三句话</h3>
+<p>有朋友问我，龙哥，我也想出海，从哪儿下手？我送三句话。</p>
+<p class="em"><strong>第一，别把国内的打法，原样搬过去。</strong></p>
+<p>国内打得赢，靠的是流量和价格。到了国外，客户先问两件事：你是谁，出了问题找谁。国外的合规非常重要。</p>
+<p class="em"><strong>第二，先把账和税弄明白，再谈赚钱。</strong></p>
+<p>再说一遍，合规这件事，越早做越便宜，越晚做越贵。一旦出事，罚款罚死人。</p>
+<p class="em"><strong>第三，请一个真正懂当地的人。</strong></p>
+<p>哪怕他一句中文都不会说。也至少比你强。</p>
+<p>最后补一句，是我这几年看下来的体会：</p>
+<p class="em"><strong>在国外，信任是一块一块攒的，攒起来要三年，丢掉，只要一个晚上。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-060.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a5-8"><h3><span class="subn">8</span>杭州，与中国模型出海</h3>
+<p>讲了这么多全国的，我们回到今天这座城市。</p>
+<p>我们去年在杭州创立了自己的MCN公司，是因为这是一座伟大的城市。</p>
+<p class="em">杭州，前三季度，生产总值<strong>18128亿元</strong>，增长<strong>5.2%</strong>，比全国高0.6个百分点。</p>
+<p class="em"><strong>出口5462亿元，增长13.6%。</strong></p>
+<p class="em">新三样出口，<strong>326.8亿元</strong>，增长<strong>76.8%。</strong></p>
+<p>杭州一座城市，出口的规模，相当于它GDP的三成，比全国的两成出头，又高了一截。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-061.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>再给大家两个数字。</p>
+<p class="em">今年1到7月，杭州的AI企业，出口增长<strong>156%。</strong>全球四足机器人的出货量，前五名里，杭州的企业占了三个。</p>
+<p>最后讲一个AI故事里的出海。</p>
+<p>全世界的开发者，会在一个叫OpenRouter的平台上，调用各种模型。</p>
+<p>今年7月，美国公司在这个平台上用的token，大约六成，来自中国的模型。</p>
+<p>一年前，这个数字，还不到一成。</p>
+<p>便宜，好用，这是中国模型出海的第一张名片。</p>
+<p>也真是因为这个故事，把美股半导体给吓到了。</p>
+<p>所以第五笔账，我的总结只有一句。</p>
+<p class="em motto"><strong>国内是一个大池子，全世界是另一个池子。两个池子都有水，日子才稳。</strong></p>
+<p>出海，就是给中国的这双手脚，找第二个池子。</p>
+<p>我们做AIN，也想做这件事：把一个中国的社群，做成全世界的社群。</p>
+<p>这个，我在第十一笔账里细讲。</p>
+<p class="em"><strong>美国AI收企业的钱，中国AI收时间的钱。</strong></p>
+<p>两边的手脚，都在往世界上伸。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-062.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="stamp-line"><span class="seal" aria-hidden="true">已对账</span>第五笔，中美的账，已对账。</p>
+<p>下一笔，我们从国家，回到产品。AI应用，到底靠什么活下去。</p>
+</section></div>
+<nav class="pn"><a href="#a4">← 第四笔：内容的账</a><a href="#a6">第六笔：应用的账 →</a></nav></article><article class="acct" id="a6" data-sec="a6">
+<header class="ah"><div class="numeral" aria-hidden="true">陆</div><div class="ah-t"><p class="ah-k">第六笔账</p><h2>应用的账</h2><p class="verdict"><span>对账结论</span>以前比跑分，以后比谁把活干完。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>1768亿</b><span>美国企业今年AI落地支出（去年的5.4倍，美金）</span></div><div class="st"><b>340亿</b><span>其中写代码，最大的一块（美金）</span></div><div class="st"><b>84.9%</b><span>GPT-5.5在GDPval打平或胜过专家</span></div><div class="st"><b>0.99美金</b><span>Fin每解决一个客服问题的收费</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-063.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<section class="sub" id="a6-1"><h3><span class="subn">1</span>手机里的AI应用，像健身卡</h3>
+<p>开场我讲过，AI长大的第三步，是应用。这一笔，就讲应用怎么算账。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-064.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>先请大家做一件事：拿出手机，数一数，你手机里，装了几个AI应用。</p>
+<p class="poll">数好了吗？五个以上的，请扣5。</p>
+<p class="poll">十个以上的，请继续举着。扣10</p>
+<p class="poll">二十个以上的，让我们看看这些AI收藏家。持续扣收藏家。</p>
+<p class="poll">好，现在问第二个问题：这里面，你每天都会打开的，有几个？三个以下的，请扣1，三个以上的，2。</p>
+<p class="poll">最后一个问题：付过费的，有几个？一个以上的，扣3。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-065.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="em">大家看，这就是应用这笔账的全部秘密：<strong>下载的人最多，每天用的人少很多，肯付钱的人，更少。</strong></p>
+<p>手机里的AI应用，跟健身房的会员卡是一个道理。</p>
+<p>办的时候，下了很大的决心。去的时候，一个月一次。</p>
+<p>可是我今天要讲的，是另一面。</p>
+<p>可以负责任告诉大家，真的有一群人，在认认真真地付钱。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-066.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a6-2"><h3><span class="subn">2</span>谁在认真付钱</h3>
+<p>我先给大家看，谁在付钱。</p>
+<p class="em">硅谷有家投资机构，叫Menlo Ventures，今年11月3号发了一份报告：<strong>今年，美国企业花在AI落地上的钱，1768亿美金，是去年330亿的5.4倍。</strong></p>
+<p class="em">这里面，花得最多的，<strong>是写代码。340亿美金，涨了7.7倍。</strong></p>
+<p>其中，Claude Code和Codex两个产品，加起来占了240亿，将近七成。</p>
+<p>再看Anthropic招股书里的客户分层：一年花10万美金以上的客户，约11900家。</p>
+<p>花100万美金以上的，约1900家。花1000万美金以上的，约250家。</p>
+<p class="em">所以我今天要说一句公道话：<strong>AI应用的钱，是真的，在付的人，也是真的。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-067.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a6-3"><h3><span class="subn">3</span>钱从哪来，花在哪儿</h3>
+<p>更有意思的是，这笔钱，是从哪里来的？</p>
+<p>Menlo调查了大约400位美国企业的决策者。</p>
+<p>他们新花出去的AI预算，55%，是新增的。</p>
+<p>大约22%，是从软件预算里转过来的。</p>
+<p>还有大约23%，来自人力和其他预算。</p>
+<p>花在AI上的钱，有将近四分之一，是从人头预算里挪出来的。</p>
+<p class="em"><strong>是的，就是从优化人中挪出来的。</strong></p>
+<p>这个，我们下一笔账，打工的账，再细说。</p>
+<p>这些钱，花在了哪些活上？</p>
+<p>答案很简单，写代码，340亿，是最大的一块。然后是客户服务，27亿，涨了4.3倍。</p>
+<p>销售，14亿。市场，12亿。人力，9亿。再看行业：医疗，37亿，法律，18亿。</p>
+<p>你们发现了吗？</p>
+<p class="em">这些活，有一个共同点：<strong>有明确的预算，有明确的验收标准。</strong></p>
+<p>代码能不能跑，客服的问题有没有解决，一眼就看得出来。</p>
+<p class="em"><strong>所以AI应用最先赚到钱的地方，是那些能验收的活。想做应用的朋友，先去找这样的活。</strong></p>
+<p>还有一个细节：写代码的钱，340亿，比聊天助手的250亿还要多。</p>
+<p class="em"><strong>在企业里，让AI干活的钱，已经比让AI聊天的钱，多了。</strong></p>
+<p>AI不再是游戏了，就是再解决问题。</p>
+</section>
+<section class="sub" id="a6-4"><h3><span class="subn">4</span>从考试到干活：GDPval与任务长度</h3>
+<p>接下来，换个角度。过去几年，我们看一个AI好不好，看的是跑分。</p>
+<p>跑分，就是考试。</p>
+<p>数学题，常识题，编程题，满分是一百。</p>
+<p>AI一年比一年考得好，好到后来，满分了，连最难的数学题都做完了。</p>
+<p>可是满分的学生，不一定会干活。</p>
+<p>这个我们都懂：大学里的学霸，进了公司第一周，连打印机都不会用。</p>
+<p>所以今年，比赛的规则换了。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-068.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>OpenAI搞了一套考卷，叫GDPval，不考题，考活儿干得怎么样。</p>
+<p>44个职业，真实的工作任务，写文件，做表格，出方案。</p>
+<p>让行业里的专家，盲评：是AI做得好，还是人做得好？</p>
+<p>GPT-4o那一代，打平或者赢过人类专家的比例，12.5%。</p>
+<p>去年9月的GPT-5，39%。今年4月的GPT-5.5，84.9%。</p>
+<p>另外几个我们也看看。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-069.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>还有一把尺子，我特别喜欢，叫任务长度。</p>
+<p>它是一家叫METR的非营利机构测的。</p>
+<p>问题特别朴素：一件事，人类专家要花多少小时，AI独立干成的概率，一半一半？</p>
+<p>2023年的GPT-4，是4分钟。2025年的o3，大约2小时。</p>
+<p>去年底的Claude Opus 4.5，大约5小时。</p>
+<p>今年4月，一个还没有公开发布的模型，大约17小时。</p>
+<p>大概每4个月，翻一倍。</p>
+<p>17个小时，是什么概念？一个资深工程师，两个工作日。</p>
+</section>
+<section class="sub" id="a6-5"><h3><span class="subn">5</span>按结果收费：发电厂和电器</h3>
+<p>活能干了，怎么收钱？</p>
+<p>Intercom，一家做客服软件的公司，它的AI客服，叫Fin。</p>
+<p class="em">它的收费方式，特别有意思：<strong>每解决一个问题，收0.99美金。没解决，不收钱。</strong></p>
+<p>这不就是外卖的逻辑吗？送到了，才算钱。过去的AI公司，是菜做了，吃不吃，看你。</p>
+<p>这个收费方式，我觉得是2027年最重要的信号。</p>
+<p class="em">因为它说明，<strong>AI应用的竞争，从“谁更聪明”，变成了“谁把活干完”，按照结果收费。</strong></p>
+<p>我给大家一个比方，叫“发电厂和电器”。</p>
+<p>大模型公司，是发电厂。它卖电，电的度数，就是我们前面讲的词元。</p>
+<p>可是你想想，从古到今，有谁想买电吗？你买电回去干嘛？电自己吗？没有。</p>
+<p>大家想买的，是洗干净的衣服，是冰镇的可乐，是亮着的灯。</p>
+<p>AI也是一样。</p>
+<p class="em">没有人想买词元，大家想买的，是：<strong>事情办成了。</strong></p>
+<p class="em">所以应用这笔账的本质，是电器的账：<strong>你能不能把电，变成一件让人愿意付钱的事。</strong></p>
+<p>以前比跑分，以后比谁把活干完。欢迎各位从SAAS来到了RAAS。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-070.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="stamp-line"><span class="seal" aria-hidden="true">已对账</span>第六笔，应用的账，已对账。</p>
+<p>活，有人干了。那人，干什么？这个问题，留给下半场。</p>
+</section>
+<section class="sub" id="a6-6"><h3><span class="subn">6</span>上半场六个章</h3>
+<p>上半场，六笔账，对完了。我把六个章，快速念一遍，想拍的，现在拍。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-071.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>第一笔，对自己的账：2026年AI在赊账，2027年账期到了。</p>
+<p>第二笔，钱的账：讲故事，要付利息了。</p>
+<p>第三笔，补贴的账：补贴是预支，总有人来结账。</p>
+<p>第四笔，内容的账：稿子让AI写，经历写不了。</p>
+<p>第五笔，中美的账：美国AI收企业的钱，中国AI收时间的钱。</p>
+<p>第六笔，应用的账：以前比跑分，以后比谁把活干完。</p>
+<p class="em">六句话，连起来，是一个意思：<strong>AI吃饱了，脑子长好了，已经上班了。而且，开始交活了。</strong></p>
+</section></div>
+<nav class="pn"><a href="#a5">← 第五笔：中美的账</a><a href="#mid">中场 →</a></nav></article><article class="acct" id="mid" data-sec="mid"><header class="ah"><div class="numeral" aria-hidden="true">中</div><div class="ah-t"><p class="ah-k">中场</p><h2>AI接着上班</h2><p class="verdict"><span>上半场结论</span>AI吃饱了，脑子长好了，已经上班了。而且，开始交活了。</p></div></header><div class="txt"><section class="sub" id="mid-1"><h3><span class="subn">1</span>中场放映</h3>
+<p>接下来这五分钟，是一支我们自己做的短片和我们自己做的一个产品。</p>
+<p>我们也不上链接，大家自己看看，让AI替我工作会儿，你们看，我去喝口水，下半场见。</p>
+<div class="clip" aria-label="现场短片"><span class="clip-mark">▶</span><span>现场放映短片 · 视频未随网页保存，可在原文中观看</span></div>
+</section>
+<section class="sub" id="mid-2"><h3><span class="subn">2</span>下半场开场</h3>
+<p>欢迎回来。</p>
+<p>刚才这五分钟，我去喝了口水，AI接着在上班。未来的生活，就是如此，欢迎来到新世界。</p>
+<p>上半场，我们对了六笔账，讲的是AI这个行业，怎么运转。结论只有一个：AI开始上班了。</p>
+<p>来，做个小互动。上半场六笔账，哪一笔，让你最有感觉？</p>
+<p>线上的朋友，也可以在评论区打个数字。</p>
+<p>那下半场，我们讲人。AI上了班，我们每一个人的日子，会怎么变？</p>
+<p>下半场，叫「让人回家吃饭」，也是六笔账：打工的账，资产的账，身体的账，孩子的账，我自己的2027，最后，是时间的账。</p>
+<p>先坐直，伸个懒腰。下半场，从工资说起。</p>
+</section></div><nav class="pn"><a href="#a6">← 第六笔：应用的账</a><a href="#a7">第七笔：打工的账 →</a></nav></article><div class="half" id="h2"><p>下半场</p><h2>让人回家吃饭</h2><span>第七笔至第十二笔：AI上了班，我们每个人的日子会怎么变</span></div><article class="acct" id="a7" data-sec="a7">
+<header class="ah"><div class="numeral" aria-hidden="true">柒</div><div class="ah-t"><p class="ah-k">第七笔账</p><h2>打工的账</h2><p class="verdict"><span>对账结论</span>以后的收入分两种：拿工资的，和拿分红的。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>6万人</b><span>微软自愿离职方案覆盖（约27%员工）</span></div><div class="st"><b>12.1万</b><span>今年美国被明确点名因AI的裁员</span></div><div class="st"><b>−13%</b><span>最易被替代职业中22–25岁的相对就业量</span></div><div class="st"><b>1270万</b><span>2026届高校毕业生（预计）</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-072.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<section class="sub" id="a7-1"><h3><span class="subn">1</span>微软的邮件与裁员账本</h3>
+<p>这一笔，可能是今天最扎心的一笔。</p>
+<p class="em">所以我先把话说在前面：<strong>我讲的是账本，不讲预言。</strong></p>
+<p>看数字，结论，你们自己下。</p>
+<p>这两天大家看我的Ai帮我录制视频，它的态度是未来可能不用打工了，当然这只是它的看法，我保留意见。</p>
+<p>在座有打工的，也有老板。今天这一笔，两边都扎。老板先别笑，很多老板，你们在投资人面前，也是打工的。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-073.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>上个月26号，微软做了一件事。</p>
+<p>它向全球大约6万名员工，发出了一份自愿离职方案。</p>
+<p class="em"><strong>6万人，约占全球员工的27%。</strong></p>
+<p>每四个人里，就有一个多，符合条件。方案面向美国、加拿大、印度和英国的员工。</p>
+<p>负责人事的高管说了一句话：这个方案，对微软来说，是新的。当然，这么裁员不赔偿的，当然是新的。</p>
+<p>因为微软没有说，这件事和AI有关。</p>
+<p class="em">同一年，整个行业，在数据中心上投的钱，据估计，可能超过<strong>7000亿美金。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-074.webp" alt="原文配图" style="aspect-ratio:1/0.3130" onerror="this.parentNode.remove()"></figure>
+<p>公平地说，我也要给大家看一组让我后背发凉数字，前些时间梁冬老师说后背发凉多吃点腰子。</p>
+<p>美国有一家机构，叫Challenger，专门统计每个月，企业宣布的裁员。</p>
+<p class="em">今年10月，美国企业宣布的裁员，<strong>43994人</strong>，是2023年以来，同月最低。</p>
+<p class="em">今年前10个月，累计<strong>61.7万人</strong>，比去年同期，少了44%。</p>
+<p class="em">其中，被明确点名，是因为AI的，今年累计<strong>12.1万人</strong>，大约占五分之一。</p>
+<p class="em">10月，只有<strong>1265人</strong>，是今年最少的一个月。</p>
+<p>也就是说，到今天为止，被点名的裁员，是真的，有12万人。</p>
+<p>可是整体的裁员，反而在往下走。</p>
+<p>是的，美国经济没有崩塌。</p>
+<p>我们看到的是，很多被大厂裁掉的人，并没有失业，相反他们跟着几个初创团队继续做了个小应用大厂不会做的，然后可以继续找到工作。</p>
+<p>这就是为什么裁员率反而下降，就业率反而上升了。</p>
+<p>但是这并不代表AI没有在替代人，只是没想到人类的力量太伟大了，他们可以想尽一切办法不被替代。</p>
+<p>大家要知道，恐慌是没用的，要去做点什么。</p>
+<p class="em">这家机构有位负责人说过一句话，我很喜欢：<strong>AI正在改变劳动力市场，没有把它拆掉。</strong></p>
+<p>所以我今天不想吓唬大家。</p>
+<p>账本上的数字，今天还算平静。可是刚才微软那封邮件，和接下来这份报告，说的是明天。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-075.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a7-2"><h3><span class="subn">2</span>Anthropic的2030三种情景</h3>
+<p>所以我继续扒了扒数据，发现今年9月9号，Anthropic发布了一份报告，算2030年的账。</p>
+<p>他们设了三种情景，跟一个没有AI的世界比。</p>
+<p>第一种，温和：AI接手4%的工作任务，GDP多1.6%。</p>
+<p>第二种，显著：接手12%，GDP多8.3%，失业率4.6%，白领岗位少4%。</p>
+<p>第三种，极端：AI接手大约三分之一的工作，GDP多32%，失业率大约12%，白领岗位少20%以上。</p>
+<p>报告的作者反复强调，这三种是情景，是推演，用来给大家讨论的。</p>
+<p class="em">一位经济学家的原话大意是：<strong>这些未来，都没有注定，我们手里有选择权。</strong></p>
+<p>我最在意的，是极端情景里的一个细节。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-076.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>蛋糕大了32%，听上去很棒。可是这份报告同时说，劳动在蛋糕里拿走的份额，从60%，降到45%。</p>
+<p>我算了一下：1.32，乘以45%，除以60%，大约等于1。</p>
+<p>什么意思？蛋糕大了三成多，全体打工人加起来，分到的总量，跟没有AI的世界，差不多。</p>
+<p>多出来的那三成多，去了哪里？去了拥有AI的人。</p>
+<p>吓人么，有了AI，财富的分配没有变化，还是那句话，生产关系没有变化。</p>
+</section>
+<section class="sub" id="a7-3"><h3><span class="subn">3</span>工资与分红</h3>
+<p>当然，这不是我要说的，我想说的是这份报告里，最重要的一个判断，我把它翻译成大白话，就是这一句。</p>
+<p class="em"><strong>以后的收入，分两种：拿工资的，和拿分红的。</strong></p>
+<p class="em"><strong>工资，是你把时间，卖给别人。分红，是你拥有的东西，替你干活。</strong></p>
+<p>我这辈子第一次体会到分红，是我的第一本书《努力》，这本书到今天卖了几百万册了。</p>
+<p>但我24岁的一天晚上，我在梦里惊醒，发现我睡觉的时候，书店里和网上还在卖的瞬间。</p>
+<p>那是我第一次明白，收入，可以不靠时间。</p>
+<p>是的，我十年前写的书，今天还能拿到稿费。</p>
+<p>就跟我录视频也是一样的，我持续生产出好内容，去年的视频还能给我今天带来收入。</p>
+<p>第六笔账里，我给过大家一个数：企业新花在AI上的钱，将近四分之一，是从人头预算里挪出来的。</p>
+<p class="em"><strong>所以，钱，正在从工资那一栏，往别的地方走。</strong></p>
+<p>AI时代，利润越来越多地流向后一种。</p>
+<p>AI上班，工资发给谁？</p>
+<p class="em">答案特别简单：<strong>谁雇了它，发给谁。</strong></p>
+<p>这句话，请大家琢磨一下。</p>
+<p class="em">我们这场演讲的副标题，<strong>叫“让AI上班”。</strong></p>
+<p>AI上班了，它的工资，是要有人领的。</p>
+</section>
+<section class="sub" id="a7-4"><h3><span class="subn">4</span>煤矿里的金丝雀：消失的学徒期</h3>
+<p>这笔账，最先找上门的，是谁？</p>
+<p>斯坦福有一篇论文，题目叫《煤矿里的金丝雀》。</p>
+<p>从前矿工下井，会带一只金丝雀，金丝雀先出事，说明井里有毒气。</p>
+<p>论文用美国的薪资数据发现：在最容易被AI替代的那些职业里，22岁到25岁的年轻人，相对就业量，下降了13%。</p>
+<p>有经验的老员工，基本稳定。</p>
+<p>金丝雀，是年轻人。为什么？因为AI最先接手的，是新人干的活。</p>
+<p>中国每年的毕业生，有一千多万。2026届，教育部预计，1270万。</p>
+<p>对这一千多万人来说，毕业后的第一份工作，本质上是一个东西：学徒期。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-077.png" alt="原文配图" style="aspect-ratio:1/0.3130" onerror="this.parentNode.remove()"></figure>
+<p>学徒期是什么？</p>
+<p>新人进公司，什么都不会，老板让他打杂：整理资料，做表格，写初稿，跑流程。</p>
+<p class="em"><strong>老板用杂活，换他的成长。新人用杂活，换自己的本事。</strong></p>
+<p>现在，AI把杂活干了。</p>
+<p>老板一算账：培养一个新人，成本没变，可是让他练手的那些杂活，没了。这笔账，算不过来。</p>
+</section>
+<section class="sub" id="a7-5"><h3><span class="subn">5</span>从培养人到筛选人</h3>
+<p>我讲一个我自己的故事。</p>
+<p>我在新东方，是被培养出来的。</p>
+<p>公司把我从一个什么都不会的毕业生，培养成了能站在讲台上的老师，当然这也有我背后的努力，我那天跟俞敏洪老师说，咋没培养出其他人写文章这么好呢？</p>
+<p>好吧，当然我一直很感谢新东方给我的机会，然后呢？我走了。</p>
+<p class="em">所以我特别理解老板们：<strong>培养一个人，最怕的，就是培养完，他跑了。</strong></p>
+<p>于是老板们，换了一种算法。我把它叫：筛选人。</p>
+<p class="em"><strong>技能，能教。底色，教不了。</strong></p>
+<p>底色是什么？</p>
+<p>好奇，靠谱，扛事，愿意把一件小事做到底。</p>
+<p>技能，现在AI教得比人快。底色，AI教不了。</p>
+<p>所以今年我看到一个变化：以前，老板招“潜力股”，花两年培养。</p>
+<p>现在，老板招“已经成型的人”，直接上岗。</p>
+<p>这对年轻人，可不太友好啊。</p>
+<p>但换句话说，这世界什么时候对年轻人好过，因为账，从来就是这么算的。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-078.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a7-6"><h3><span class="subn">6</span>干货：自造学徒期三招</h3>
+<p>没有学徒期的年轻人，怎么办？我送三招给大家，家里有年轻人的一定要转发给他们，叫“自造学徒期”。</p>
+<p class="em"><strong>第一招，找一个牛人，给他打下手，免费也行。</strong></p>
+<p>图的是，近距离看一个高手，怎么想问题。别想收费了，多去向他学习。</p>
+<p class="em"><strong>第二招，做一个完整的作品。</strong></p>
+<p>哪怕是个小项目，从头到尾做完，让别人看得见，用得上。一个完整的作品，比十份简历有用。</p>
+<p class="em"><strong>第三招，用AI，把练习的次数，提高十倍。</strong></p>
+<p>以前一个新人，一年练手一百次。现在，你可以练一千次。学徒期被收走了，练习的机会，AI还给了你。</p>
+</section>
+<section class="sub" id="a7-7"><h3><span class="subn">7</span>出题、验题、定规矩：做导演</h3>
+<p>那已经在岗的人呢？我觉得，会出现三个新工种：出题，验题，定规矩。</p>
+<p>我用拍电影来比方。</p>
+<p class="em"><strong>AI是演员，越来越会演。人，要当导演。</strong></p>
+<p>导演干什么？</p>
+<p class="em"><strong>第一，出题。</strong></p>
+<p>决定拍什么，说清楚这场戏，要演成什么样。</p>
+<p class="em"><strong>第二，验题。</strong></p>
+<p>看演得对不对，哪里要重来。</p>
+<p class="em"><strong>第三，定规矩。</strong></p>
+<p>什么戏能演，什么戏不能演，什么叫好。</p>
+<p>一个导演，不用会演戏，可是他必须知道，什么叫演得好。</p>
+<p>这里有个坏消息：导演的位置，比演员少。</p>
+<p>好消息是，每个人，都可以先从自己这一行的导演做起，每个人也都可以成为自己的导演。</p>
+<p>你是会计，你就做会计这一行的导演：让AI做账，你来验账，你来定“什么叫账对了”。</p>
+<p>你是老师，让AI出题，你来决定“什么叫学会了”。</p>
+</section>
+<section class="sub" id="a7-8"><h3><span class="subn">8</span>从工资走向分红的三条路</h3>
+<p class="em"><strong>最后，三条从工资，走向分红的路。</strong></p>
+<p class="em"><strong>第一条，拥有。</strong></p>
+<p>想办法拥有东西的一小块。</p>
+<p>可以是一份股权，一个产品，一份版权，一个你自己的小生意。</p>
+<p class="em"><strong>关键是，你睡着的时候，它也能产出。</strong></p>
+<p class="em"><strong>第二条，杠杆。</strong></p>
+<p>让AI替你上班。</p>
+<p>你出题，你验收，让AI去干活，把自己从一个人，变成一个小团队。</p>
+<p class="em"><strong>你卖结果，按结果收钱。</strong></p>
+<p class="em"><strong>第三条，站位。</strong></p>
+<p>往导演的位置走：做那个出题的人，验题的人，定规矩的人。</p>
+<p class="em">对只拿工资的朋友，我最后说一句：<strong>你的账期，最长。</strong></p>
+<p>长，是好事，说明你还有时间。可是账期有个特点，它从来不会自己消失。</p>
+<p class="em">今晚回家，问自己一个问题：<strong>我的收入里，有多少，是我睡觉的时候，也有人在付的？</strong></p>
+<p class="em">所以第七笔账，我的总结，还是那一句：<strong>以后的收入，分两种，拿工资的，和拿分红的。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-079.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="stamp-line"><span class="seal" aria-hidden="true">已对账</span>第七笔，打工的账，已对账。</p>
+<p>拿分红的前提，是手里有东西。手里的东西，值多少钱，下一笔账，我们重新考一遍。</p>
+</section></div>
+<nav class="pn"><a href="#a6">← 第六笔：应用的账</a><a href="#a8">第八笔：资产的账 →</a></nav></article><article class="acct" id="a8" data-sec="a8">
+<header class="ah"><div class="numeral" aria-hidden="true">捌</div><div class="ah-t"><p class="ah-k">第八笔账</p><h2>资产的账</h2><p class="verdict"><span>对账结论</span>利率回来了，所有资产重新考试。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>4个</b><span>今年看到的顶部信号</span></div><div class="st"><b>130亿</b><span>英伟达收购Hugging Face（美金）</span></div><div class="st"><b>5%</b><span>美债5/10/20/30年期同周全部突破</span></div><div class="st"><b>7%</b><span>美国房贷利率</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-080.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<section class="sub" id="a8-1"><h3><span class="subn">1</span>四个顶部信号</h3>
+<p>前面我讲过一个小姑娘，告诉我该怎么炒美股。</p>
+<p>现在讲第二个信号。</p>
+<p>这个信号，是一位大哥。这故事老有意思了。</p>
+<p>这位大哥，原来跟炒股没什么关系。</p>
+<p>后来行情好，他开始教别人炒股。</p>
+<p>再后来有一天，有人送了他一面锦旗，红底金字，上面写着四个字：硅谷股神。</p>
+<p>他举着那面锦旗，给大家拍照。</p>
+<p>然后自己躺在那面旗子上让大家拍照，他们家每天都是高朋满座，感谢他告诉他代码，那天，很多朋友去他家里玩儿，我看到了他的包裹着旗帜的照片。</p>
+<p>我看着那张照片，心里想的是：又一个。坏了，到顶了。</p>
+<p>登山的人最懂这件事。</p>
+<p>旗子插上去，说明你登顶了。也说明，该下山了。</p>
+<p>一个信号，可以当巧合。两个，就该当真了。</p>
+<p>所以到现在，我手里有三个顶部信号。</p>
+<p class="em"><strong>第一个，有人开始教你买。</strong></p>
+<p class="em"><strong>第二个，外行被封了神。</strong></p>
+<p class="em"><strong>第三个，我是今年9月，在首尔听来的。</strong></p>
+<p>那是我第一次去首尔。</p>
+<p>我在免税店里逛，从顾客到导购，几乎都在说中文。</p>
+<p>我差点以为自己走错了国家。</p>
+<p>在首尔，机场的一个购物中心，我还遇到一个韩国的小姑娘。</p>
+<p>她跟我说，今年夏天，是她最难受的一个夏天。</p>
+<p>她本来从来不炒股。</p>
+<p>可是身边的朋友，一个个都问她：你怎么不炒？你怎么还不炒？</p>
+<p>被问得多了，她就进去了。</p>
+<p>结果，正好站在了山顶上。股民管这个，叫站岗。</p>
+<p>她还说，现在学校里，连老师上课，都在聊股票。</p>
+<p class="em">我听完，在心里记了一句话：<strong>当所有人都在劝你上车的时候，车已经快到站了。</strong></p>
+<p>还有第四个信号，不用看别人，看你自己。</p>
+<p class="em"><strong>你每天开盘之前，要看几遍？</strong></p>
+<p>如果答案是三遍以上，你不用找我，你自己就是第四个信号。</p>
+</section>
+<section class="sub" id="a8-2"><h3><span class="subn">2</span>产业一本账，股票另一本账</h3>
+<p>我从去年圣诞开始，赶上了半导体这一整出戏。</p>
+<p>这出戏很长，主角是半导体，观众是全世界。</p>
+<p>幕落的时候，演员鞠躬，观众鼓掌，只有最后一排的人还在问：下一场几点开？</p>
+<p>我的判断很简单：这一幕，演完了。</p>
+<p class="em">这里面有一个我今年最大的体会：<strong>产业有一本账，股票有另一本账。</strong></p>
+<p>产业的账，看订单，看产能，看技术。股票的账，看谁还愿意接棒。</p>
+<p>产业越来越好的时候，接棒的人，可以先没了。</p>
+<p>我今天只谈一个时代，不推荐任何一只股票。</p>
+<p>我现在仓位很低，坐在台下，看戏。看谁呢？</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-081.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a8-3"><h3><span class="subn">3</span>老黄这一年</h3>
+<p>这出戏的男主角，穿一件黑皮夹克。老黄，黄仁勋。我们家也有一件皮夹克，但现在不穿了。</p>
+<p>这一年，老黄的新闻，是一件接一件。我按时间，给大家捋一遍。</p>
+<p>8月26日，英伟达发财报，第二天，股价涨了8%。</p>
+<p>可是我当时有个感觉：市场悄悄换了引擎。以前大家问，算力卖得多不多。</p>
+<p>从那天起，大家开始问，算力变成收入了没有。</p>
+<p>9月3日，英伟达宣布，花130亿美金，买下Hugging Face。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-082.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>Hugging Face是什么？你们可以把它理解成，全世界AI模型的货架。</p>
+<p>所以我当时说，老黄买下的，是一个货架。</p>
+<p>货架上的两件明星商品，出自杭州。今天在这座城市讲这件事，我还挺自豪。</p>
+<p>然后到了11月。</p>
+<p>11月8日，英伟达在官网上，发了两份文件。</p>
+<p>第一份，是黄仁勋写给全体员工的信。</p>
+<p>他在信里，为自己的私人行为，向家人道歉，也向公司道歉，说自己辜负了这份责任。</p>
+<p>第二份，是董事会的声明。</p>
+<p>董事会宣布，由独立董事组成委员会，请外部律师协助，启动一项独立调查，并且表示，对黄仁勋和他的团队有信心。</p>
+<p>11月10日，独立董事们又宣布，请了一位前联邦检察官，和一家顶级律所，来负责这次调查。六天后，他回来了。</p>
+<p>这件事，他的家事，我不评论。每个人的家事，都应该留给他的家人。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-083.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a8-4"><h3><span class="subn">4</span>接班人的账与单点故障</h3>
+<p>我今天只想讲一本账，叫：接班人的账。</p>
+<p>今年有一个词，反复出现在新闻里：接班人。</p>
+<p>9月1日，苹果换了CEO，库克把位置交给了特努斯。</p>
+<p>9月，伯克希尔，巴菲特卸任董事长，儿子霍华德接任。</p>
+<p>巴菲特的安排，我觉得特别有意思。</p>
+<p>管钱的位置，今年年初，早就交给了职业经理人阿贝尔。</p>
+<p>儿子霍华德接的，是董事长，守的是公司的魂。钱给外人管，魂给儿子守。</p>
+<p>11月，这个问题，摆到了英伟达的面前。</p>
+<p class="em">世界级的公司，都在回答同一个问题：<strong>你走了以后，谁来？</strong></p>
+<p>这也是我最近一直在想的问题，就是我们总是忘记这世界是有周期的，你可以什么都不信，但是你要相信周期，你要相信你好的时候，一定会有下跌，你下跌到底后，肯定会有回调。</p>
+<p>市场最爱讲护城河：技术，生态，客户。</p>
+<p class="em">我今年想加一条：<strong>护城河里面，站的是谁，你站的位置虽然高，但是跌下来后，你在能不能站住。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-084.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>原来我录过一个视频，我说公司再大，只要关键的决定，都压在一个人身上，它的价格里，就有一块，是对这个人的信任。</p>
+<p class="em"><strong>信任在的时候，这块叫溢价。信任出问题的时候，这块叫风险。</strong></p>
+<p>工程师管这个叫：单点故障。一台服务器挂了，整个系统停摆，这是设计里最忌讳的事。</p>
+<p>所以我送大家三个问题，看任何一家公司，都可以问：</p>
+<p class="em"><strong>第一，如果创始人明天离开了，这门生意还成立吗？</strong></p>
+<p class="em"><strong>第二，董事会，敢不敢对创始人说不？</strong></p>
+<p class="em"><strong>第三，接班人是谁？有没有人知道他是谁？</strong></p>
+<p>这三个问题，问完别人，请回头问自己。</p>
+<p>我自己的公司，我自己的这个社群，一旦离了我，还能不能转？我的公司，如果价值很高了，一定会跌下来了。</p>
+<p>这也是我们公司在做的，在逐渐去李尚龙化，变出更多的产品，比如我们的AhaTim，比如我们的 create agent，比如我们的各种AI产品……</p>
+</section>
+<section class="sub" id="a8-5"><h3><span class="subn">5</span>5%的利率与72法则</h3>
+<p>回到我们的主线，再给大家看一个数字。</p>
+<p class="em">9月下旬，美国国债的5年期、10年期、20年期、30年期，同一周之内，收益率全部冲破了<strong>5%。</strong></p>
+<p class="em">美国的房贷利率，冲破了<strong>7%。</strong></p>
+<p>5%是个什么概念？我给大家翻译一下。</p>
+<p>过去十几年，全世界的钱，几乎是白送的。</p>
+<p>借钱不要钱，所有东西都显得很值钱。</p>
+<p>随便借，我们看到很多人借完钱后去投资，去创业。</p>
+<p>现在，借钱要付钱了，而且是真付。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-085.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>教大家一个小工具，叫72法则。</p>
+<p>又是一个干货啊，用72，除以利率，就是本金翻一倍需要的年数。</p>
+<p>5%的利率，72除以5，14年多一点，钱翻一倍。</p>
+<p>7%的房贷，72除以7，10年出头。</p>
+<p>也就是说，一笔7%的债，你要是一分不还，十年出头，它自己长成两倍。</p>
+<p>反过来也一样。</p>
+<p class="em"><strong>利率回来了，躺着的钱，开始有人替你打工。</strong></p>
+<p>可是欠着的钱，也开始替别人打工。</p>
+<p>你站在哪一边，现在得想清楚。</p>
+<p class="em">你是要赚钱还是要借钱，这也是我最近一直思考的问题，其实很多时候，<strong>你要站在时代的哪边，决定了你未来会在哪里。</strong></p>
+</section>
+<section class="sub" id="a8-6"><h3><span class="subn">6</span>所有资产重新考试</h3>
+<p>低利率的时候，所有资产都是优等生，因为老师没出难题。</p>
+<p>利率回来了，老师开始出卷了，而且这次考的很难。</p>
+<p>美国的房子，第一个挂科了。</p>
+<p>房贷七个点，月供一算，很多人算不过来。</p>
+<p>现在这个阶段，如果你还在房地产里，无论在哪，可能你都要面临着资产挂科。</p>
+<p>我之前录制过一个视频，我说我回北京租一个两千万的房子，没人买，但我一个月才给人两万多，到底是房东给我打工还是我给房东打工，后来我得出的结论是，房东在给我打工。</p>
+<p>大家感兴趣自己去看那个视频。</p>
+<p>然后是股票，开始裸考了。</p>
+<p>过去靠“明年会更好”这五个字就能过关，现在老师要看现金流。</p>
+<p class="em"><strong>你到底能不能活到明年，才能决定你是不是会更好。</strong></p>
+<p>最后是科技公司，补考。</p>
+<p>以前融资像刷卡，现在要还本付息了。</p>
+<p>很多新云厂商债都快到百分之7了，这什么概念，就是我都想借钱给他们了。</p>
+<p>但是万一他们倒闭了呢？</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-086.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a8-7"><h3><span class="subn">7</span>干货：三把尺子</h3>
+<p>考试总要有标准。</p>
+<p>我给大家三把尺子。别的记不住没关系，这三把，请记住。</p>
+<p class="em"><strong>第一把，现金流。</strong></p>
+<p>一句话：它自己，能不能养活自己。</p>
+<p>就看一件事，每个月进来的钱，比出去的多，还是少。</p>
+<p>楼下的面馆，卖面的钱够付房租，够发工资，还能剩一点，这就叫养活自己。</p>
+<p>公司，项目，人，都一样。</p>
+<p class="em"><strong>靠故事活着的，叫透支。靠现金流活着的，叫生意。</strong></p>
+<p class="em"><strong>第二把，稀缺性。</strong></p>
+<p>一句话：离了它，别人行不行。</p>
+<p>小区门口十家奶茶店，关一家，没人在意。</p>
+<p>全城就那一位好大夫，他请一天假，一排人着急。</p>
+<p class="em"><strong>谁都能做的东西，价格迟早要掉。</strong></p>
+<p>离了它大家都难受，它才说了算。</p>
+<p class="em"><strong>第三把，融资成本。</strong></p>
+<p>说白了，就是借钱的利息。</p>
+<p>同一套房，同一份工资。</p>
+<p>利息三个点，你敢买。利息七个点，你得回家再商量商量。</p>
+<p>房子没变，你也没变，变的是借钱的价格。所以它是前两把尺子的裁判。</p>
+<p>前面量得再漂亮，利息一涨，都得打个折。</p>
+<p class="em">这三把尺子有个特点：<strong>量别人，特别准。量自己，特别难。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-087.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>我现场演示一遍，拿三样东西，各量一遍。</p>
+<p>一套房子。租金够不够还月供？这个地段，别处有没有？贷款利息多少，会不会涨？</p>
+<p>一只基金。</p>
+<p>它赚的钱，靠生意，还是靠下一个接盘的人？它投的东西，别人能不能随便替？它的钱，是自己的，还是借的？</p>
+<p>你自己。</p>
+<p>你的收入，有几个来源？你走了，公司多久能找到人顶上？每个月不花不行的钱，有多少？</p>
+<p>你会发现，第三样最难打分。</p>
+<p>量自己的时候，每个人的手，都会松。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-088.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>所以这一页，我建议大家拍下来。今晚回家，拿你手里最大的一笔资产，用这三把尺子，各打一次分。</p>
+<p>那笔资产可以是一只基金，一家店，一份工作，也可以是你自己。</p>
+<p>打完分，你可能睡不着。那说明，这张卷子出对了。</p>
+<p class="em">所以我今年最后的判断，就一句话：<strong>利率回来了，所有资产重新考试。</strong></p>
+<p>那么，2027年，你能考多少分？</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-089.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="stamp-line"><span class="seal" aria-hidden="true">已对账</span>第八笔，资产的账，已对账。</p>
+<p>所有资产里，最该先考的，是身体。下一笔账，我们换个话题。</p>
+</section></div>
+<nav class="pn"><a href="#a7">← 第七笔：打工的账</a><a href="#a9">第九笔：身体的账 →</a></nav></article><article class="acct" id="a9" data-sec="a9">
+<header class="ah"><div class="numeral" aria-hidden="true">玖</div><div class="ah-t"><p class="ah-k">第九笔账</p><h2>身体的账</h2><p class="verdict"><span>对账结论</span>诊断可以白送，兜底最贵。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>2.3亿</b><span>每周向ChatGPT问健康问题的人</span></div><div class="st"><b>1614个</b><span>FDA名单上的AI医疗器械（至9月）</span></div><div class="st"><b>85.5% vs 20%</b><span>疑难病例：AI系统 vs 医生（受限条件）</span></div><div class="st"><b>−42%</b><span>个性化癌症疫苗组复发或死亡风险</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-090.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<section class="sub" id="a9-1"><h3><span class="subn">1</span>先问AI，再去医院</h3>
+<p>开场我说过，应用有两个方向，我自己看好：医疗，和教育科技。这一笔，讲第一个。</p>
+<p>先给大家看一张图。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-091.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>网上流传着一张图，据说是某家诊所门口贴的告示，写着：已在豆包获得诊断的患者，请勿再向我们寻求意见。</p>
+<p>我看到的时候，笑了很久。笑完，有点心酸。</p>
+<p>这张图为什么能传开？</p>
+<p class="em">因为它说中了一件事：<strong>我们很多人，已经习惯了先问AI，再去医院。</strong></p>
+<p>我今年还去看了蚂蚁阿福，感觉AI渗透的第一个赛道，无论是中国还是美国，都是医疗。</p>
+<p>来，做个小调查。</p>
+<p class="poll">最近一年，去医院之前，先把症状问过AI的，请扣1。</p>
+<p class="poll">把AI的回答，拿给医生看过的，请扣2。</p>
+<p class="poll">医生看完，沉默了三秒的，请继续扣3。</p>
+<p>好，请放下。</p>
+<p>那三秒，我问过我医生朋友，医生在心里默念的是：是三个字，不说哪三个字了，直播不能说脏话。</p>
+<p>其实他想说，我要冷静。我不想杀人，我是医生。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-092.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a9-2"><h3><span class="subn">2</span>2.3亿人的候诊室</h3>
+<p>今年1月，OpenAI推出了一个单独的健康空间，并且披露：全球每周，有超过2.3亿人，在向ChatGPT问健康问题。</p>
+<p>2.3亿，比整个巴西的人口还多。</p>
+<p>想象一下，一个比巴西人口还多的候诊室，每个星期，都在排队，哦，对，不用排队，拿出电脑就行。</p>
+<p class="em">OpenAI自己也写得很清楚：<strong>这个产品，是支持医生，不替代医生，也不用于诊断和治疗。</strong></p>
+<p>再看一个官方的数字。</p>
+<p>美国食品药品监督管理局，也就是FDA，有一张公开的名单，登记所有批准上市的、带AI的医疗器械。</p>
+<p class="em">到今年9月，这张名单上，<strong>累计1614个</strong>。去年同期，是1451个。</p>
+<p>2018年，全年批了65个。去年，全年批了335个，五倍多。</p>
+<p>这速度，是在有了Ai之后的另一次疯狂迭代。</p>
+<p>这1614个里，1230个，大约四分之三，是放射影像：CT，核磁，X光，看片子的。</p>
+<p>心血管的，154个。神经科的，76个。</p>
+<p>所以AI进医院，第一个上岗的科室，叫放射科。</p>
+<p>为什么？因为片子，是数据最整齐、对错最容易验收的一类活。</p>
+<p class="em">大家还记得么，第六笔账，我讲过一条规律：<strong>AI最先赚到钱的，是能验收的活。</strong></p>
+<p>医院里，一模一样。</p>
+<p>就跟我这次做PPT也是一样，我只需要问AI，帮我验收一下，就不需要我一张一张PPT核对。</p>
+</section>
+<section class="sub" id="a9-3"><h3><span class="subn">3</span>AI诊断准不准</h3>
+<p class="poll">那AI的诊断，到底准不准？觉得准的朋友可以扣1， 不准的可以扣2。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-093.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>我来说答案，答案是准，非常准，微软做过一个实验。</p>
+<p>304个《新英格兰医学杂志》上的疑难病例，让一套AI诊断系统去解。</p>
+<p>它的准确率，85.5%。</p>
+<p>同样的病例，21位有5到20年经验的医生，平均是20%。</p>
+<p>我们不能怪这些医生，因为我看了原文，发现那21位医生，被限制了。</p>
+<p>不能问同事，不能查书，不能用AI。这就像让一位开了二十年车的老司机，不许看路，只许看地图，去跟导航比赛。</p>
+<p class="em">但这个实验至少说明了一件事：<strong>在“根据信息，猜出是什么病”这一步，AI已经很强了。</strong></p>
+</section>
+<section class="sub" id="a9-4"><h3><span class="subn">4</span>诊断可以白送，兜底最贵</h3>
+<p>再看医生们自己，怎么用AI。</p>
+<p>是的，医生自己最先用AI，美国医学会今年3月的调查，近1700位医生，81%，在工作中用AI，是2023年的两倍多。</p>
+<p>可是他们最常拿它干的事，是总结文献，概率有39%。</p>
+<p>写出院小结、病程记录，有30%。</p>
+<p>做各种记录，28%。拿它来辅助诊断的，17%。</p>
+<p>在我们的调研里，发现医院里，AI最先接手的，是文书。但是诊断这一步，医生们自己，还拿着。</p>
+<p>为什么？我给大家一句话。</p>
+<p class="em"><strong>诊断可以白送，兜底最贵。</strong></p>
+<p>诊断，是一句话的事情：你得了什么病。</p>
+<p>兜底，是一件事：这个结论，我签字，出了问题，我负责。</p>
+<p class="em"><strong>还是那句话，AI不能替你坐牢。医生真正的伟大，是替你做决定。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-094.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>诊断，AI会越来越准，越来越便宜，最后，接近免费。像路边发的传单。</p>
+<p>兜底，要有人，要有执照，要有保险，要有名字，要有承担后果的能力。像一份盖了章的合同。</p>
+<p class="em"><strong>传单可以免费发。合同，要有人签字。</strong></p>
+</section>
+<section class="sub" id="a9-5"><h3><span class="subn">5</span>看病三层：翻译、参谋、签字</h3>
+<p>今年我去医院次数比较多，是因为我父亲一直在医院住着，我跟很多医生都成为了好朋友。</p>
+<p>还记得那天我从医院出来，看了北大第一医院的蓝天，眼圈红了，眼泪打湿了口罩。</p>
+<p>我摘掉口罩一个大夫叫住了我，说：你不是李尚龙么？我赶紧把眼泪擦干，她说，你不是在美国么？</p>
+<p>我说我父亲刚做完手术，她看我难过，让我去她的科室坐了很久，那天我第一次对看病这件事有了深刻的理解。</p>
+<p>看病这件事，其实可以拆成三层：翻译，参谋，签字。</p>
+<p class="em"><strong>第一层，翻译。</strong></p>
+<p>化验单上那些箭头和缩写，翻成人话。</p>
+<p>这一层，AI已经做得很好，基本不要钱。</p>
+<p class="em"><strong>第二层，参谋。</strong></p>
+<p>你的症状，可能是哪几种情况，该挂哪个科，要先排除哪些危险。</p>
+<p>这一层，AI做得不错，也会错，所以要多问几个，交叉着看。</p>
+<p class="em"><strong>第三层，签字。</strong></p>
+<p>这个结论，我担保，出了事我负责。</p>
+<p>这一层，目前只能是人。</p>
+<p>那位主任跟我说：AI可以替代一切的今天，可能只有你的陪伴和决定对你父亲有用。</p>
+<p>这就是为什么这次回来，我待了一个多月的原因。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-095.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a9-6"><h3><span class="subn">6</span>AI当参谋：OpenEvidence与未来医生</h3>
+<p>说到AI当参谋，医疗行业可能是最值得关注的地方。</p>
+<p>因为这里的每一个建议，都可能关系到一条人命。</p>
+<p>美国有家公司叫OpenEvidence，专门帮医生查资料。</p>
+<p>你问一个问题，它给你一个有医学依据、有出处的答案。</p>
+<p class="em">据报道，今年9月，它的估值已经达到<strong>150亿美元。</strong></p>
+<p>但医疗最难的是什么？是根本没有标准答案。</p>
+<p>比如一个病人，肺、心脏和肾都不好。</p>
+<p>三本医学指南摆在一起，可能会互相打架，那怎么办？</p>
+<p>中国有家公司叫未来医生，研究的就是这类难题。</p>
+<p>它和北京顶级三甲医院胸外科团队做了一项研究，250位三甲医院医生参与，针对复杂肺癌病例进行方案比较。</p>
+<p>结果呢？在750份医生独立完成的诊疗方案中，有660份评分低于AI。</p>
+<p>换算成比分，就是PPT上的88比12。</p>
+<p>当然，这只是离线方案评分，不代表AI已经在真实临床中战胜医生。</p>
+<p class="em">所以，我更看重右边这个数字：<strong>24.1%。</strong></p>
+<p>医生用上未来医生MedGPT以后，诊疗方案的平均评分提升了24.1%。</p>
+<p>这才是我认为医疗AI最重要的方向。</p>
+<p>88比12，听着像医生输了。</p>
+<p>但我觉得，是医生赚了。</p>
+<p>因为未来最好的医疗AI，会让每个医生背后，都站着一个随时待命的专家团队。</p>
+<p class="em"><strong>AI负责出谋划策，医生负责最终决策。</strong></p>
+</section>
+<section class="sub" id="a9-7"><h3><span class="subn">7</span>促进与规范，以及“挂两个号”</h3>
+<p>国家卫健委去年11月，发了一份文件，题目叫《关于促进和规范“人工智能+医疗卫生”应用发展的实施意见》。</p>
+<p class="em">大家看题目里的两个动词：<strong>促进，规范。</strong></p>
+<p>我觉得这两个词放在一起，很有分寸：一边鼓励用，一边讲规矩。</p>
+<p>我自己的做法，大家可能觉得好笑：我现在看病，标准动作，叫挂两个号。</p>
+<p>一个号，挂AI，反正也便宜。一个号，挂医生。</p>
+<p>两边的意见，我来传话，我当中间商，赚差价。我是最大的受益者。</p>
+<p>说句认真的。</p>
+<p>我爸生病的时候，我第一个反应还是没有问AI，还是打给了一位医生朋友北大第一医院的谢主任。</p>
+<p>我每天都在用AI，我很信它。</p>
+<p>可是那个时候，我要的是一个人，一个愿意为这个答案负责的人。</p>
+<p>那天后来发生的事，我留到最后一笔账，再讲。</p>
+</section>
+<section class="sub" id="a9-8"><h3><span class="subn">8</span>AI在药上兑现</h3>
+<p>说了半天兜底，我想给大家看两个，AI在药上兑现的例子。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-096.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>先看第一个。</p>
+<p>今年10月，欧洲肿瘤内科学会的年会上，公布了一项三期临床。</p>
+<p>Moderna和默沙东，做的个性化癌症疫苗，联合一个已有的免疫药，用在术后高风险的黑色素瘤患者身上，一共1137人。</p>
+<p>结果发现：复发或者死亡的风险，降低了42%。发生远处转移或者死亡的风险，降低了38%。</p>
+<p>这件事，我今年做过三条视频，我还想再讲一次，因为它是“新冠留给人类最大的遗产”。</p>
+<p>“个性化”是什么意思？</p>
+<p>先给每个病人的肿瘤，做基因测序，找出这个人的肿瘤，独有的特征。</p>
+<p>再用算法，挑出最可能让免疫系统认出来的几个靶点。然后，为这个人，单独做一针疫苗。</p>
+<p>一人一针，为你一个人定制。虽然现在价格还是很贵，但这个故事再这么讲下去，很多病就治愈了。</p>
+<p>第二个，发生在中国。</p>
+<p>今年9月10号，北京协和医院，一位病人用上了一款药，一场三期临床，开始了。</p>
+<p>同一天，上海市肺科医院，也招到了第一位病人。</p>
+<p>这款药，叫rentosertib，我不知道发音对不对，治一种叫特发性肺纤维化的病：肺，慢慢变硬，越来越喘不上气。</p>
+<p>按公司的说法，这是全球第一个，由生成式AI发现、开发出来的药物候选。</p>
+<p>它的靶点，叫TNIK，他们的研究者说，之前从来没有人，把它跟纤维化联系起来过。但AI做到了。</p>
+<p>二期的初步结果，去年登在《自然·医学》上，显示肺功能有改善的趋势，而且很明显。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-097.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>这一次的三期：320位病人，47家中心，都在中国。</p>
+<p>随机，双盲，用安慰剂对照，吃52周，主要看一个指标：一年里，肺活量下降得有多快。</p>
+<p>这个药，最后能不能成，没有人知道。三期，是最难的一关，不少药倒在这里。</p>
+<p>我讲它，只想说一件事，这是一个新时代的标志，因为：靶点，是AI找的，分子，是AI设计的，医院，是中国的医院，病人，是中国的病人。</p>
+<p>是的，朋友们，全部是AI自己搞定的，不是人搞定的。欢迎各位，来到一个新时代。</p>
+<p>有了AI之后，新药研发，会快到我们无法想象。这是我的判断。</p>
+<p>我问了斯坦福医学院的慧君教授，也是我们公司董事会的成员，她说，如果这十年我们能活过去，人类是有机会实现永生的。</p>
+<p>我甚至觉得，2027年，我们很可能第一次看到，AI独立完成一个完整的医学或者科学项目。</p>
+<p>这也是我未来一年，要关注的赛道，AI4S，大家欢迎加入AIN社群看我最新的调研。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-098.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="stamp-line"><span class="seal" aria-hidden="true">已对账</span>第九笔，身体的账，已对账。</p>
+<p>身体的账，我们是一个人，对自己。下一笔账，更重，是对孩子。</p>
+<div class="clip" aria-label="现场短片"><span class="clip-mark">▶</span><span>现场放映短片 · 视频未随网页保存，可在原文中观看</span></div>
+</section></div>
+<nav class="pn"><a href="#a8">← 第八笔：资产的账</a><a href="#a10">第十笔：孩子的账 →</a></nav></article><article class="acct" id="a10" data-sec="a10">
+<header class="ah"><div class="numeral" aria-hidden="true">拾</div><div class="ah-t"><p class="ah-k">第十笔账</p><h2>孩子的账</h2><p class="verdict"><span>对账结论</span>答案可以白送，想学的那股劲最贵。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>26811名</b><span>研究追踪的中学生</span></div><div class="st"><b>+18% / −20%</b><span>用AI后作业分 / 闭卷月考分</span></div><div class="st"><b>50万+</b><span>纽约市禁用AI的学前班到初二学生</span></div><div class="st"><b>792万</b><span>2025年全国出生人口（2024年954万）</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-099.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<section class="sub" id="a10-1"><h3><span class="subn">1</span>家长的盲区</h3>
+<p>开场我说的第二个方向，教育。这一笔，我不讲生意，讲孩子。</p>
+<p class="em">我今年播放量最高的一条视频之一，<strong>1143万</strong>，讲的是富裕家庭教孩子，有什么不一样。比如不让孩子用手机，比如让孩子认识一些厉害的人。</p>
+<p>1143万次是什么意思，是一千多万次有人停下来想了一下：我的孩子，怎么办？</p>
+<p class="poll">我先做个调查。家里有孩子在上学的，请扣1。</p>
+<p class="poll">孩子用过AI做作业的，请扣2。</p>
+<p class="poll">你清楚他是怎么用的，是拿AI讲题，还是直接抄答案的，请扣3。</p>
+<p>好，请放下。大家看，这一路问下来，越来越少。</p>
+<p>最后那个问题，是所有家长的盲区。</p>
+<p class="em"><strong>到底要不要用AI给孩子讲题，或者说，到底要不要给孩子用AI。</strong></p>
+</section>
+<section class="sub" id="a10-2"><h3><span class="subn">2</span>生成式AI的学习惩罚</h3>
+<p>今年6月，有一篇论文，叫《生成式AI的学习惩罚》。</p>
+<p>研究者追踪了中国某县26811名中学生，7年级到12年级，三十个月，九门课。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-100.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>不说过程了，直接说结论，结果很有意思。</p>
+<p class="em">用了AI之后，作业的分数，涨了<strong>18%</strong>，做作业的时间，少了30%。听上去，AI简直是神器啊。</p>
+<p class="em">可是，到了每个月的闭卷考试，六个月之内，分数低了<strong>20%。</strong></p>
+<p>升学考试，成绩下降了18%到24%。</p>
+<p class="em"><strong>为什么，因为作业的分数，是AI考的。闭卷的分数，是孩子自己考的。</strong></p>
+<p>你们发现了吗？</p>
+<p>这就是一笔赊账。先赊后还。</p>
+<p>作业分涨18%，是赊的。月考跌20%，是还的。</p>
+<p>所以，谁再说Ai时代学习和知识不重要，把我这段视频甩他脸上。</p>
+<p>研究者还发现：大约80%用AI的孩子，有“外包”的迹象：把作业整个交给AI，把思考交给Ai，把答案和未来交给AI。</p>
+<p>那些做作业的时间，和不用AI的同学差不多的，也就是自己也在想的孩子，损失很小。</p>
+<p>损失更大的，是低年级的孩子，成绩好的孩子，还有一个反常识的：男孩子。</p>
+<p>是的，女孩子反而没那么大损失，不知道为啥。</p>
+</section>
+<section class="sub" id="a10-3"><h3><span class="subn">3</span>土耳其实验：枪手与家教</h3>
+<p>这个结论，别的国家也有人测过。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-101.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>土耳其，近1000名高中生，学数学，分成三组。</p>
+<p>第一组，不用AI，只有课本和笔记。</p>
+<p>第二组，用一个跟ChatGPT差不多的聊天窗口，想问什么问什么。</p>
+<p>第三组，也用AI，但这个AI是改造过的：它不直接给答案，只给提示，像一个家教。</p>
+<p>练习的时候，第二组，比不用AI的，成绩高了48%。第三组，更夸张，高了127%。</p>
+<p>然后到了考试，收走AI，大家各凭本事。</p>
+<p>第二组，比从来没用过AI的同学，低了17%。</p>
+<p>第三组，跟没用AI的，差不多。</p>
+<p>同样是AI，普通版，练习的时候涨分，考试的时候还债，一还还了17%。家教版，没有伤到孩子。</p>
+<p class="em"><strong>注意，没有哪一组，因为用了AI，考试成绩更高。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-102.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>家教版能保证不伤到孩子，可没有哪个版本，替孩子长了脑子。</p>
+<p>差别在哪儿？</p>
+<p>问题从来不是用不用，而是怎么用，就跟当年有人问我孩子该不该看电视，差别在于应该怎么看。</p>
+<p class="em">总结一下来，怎么用AI就在一点：<strong>它肯不肯，直接把答案给你。</strong></p>
+</section>
+<section class="sub" id="a10-4"><h3><span class="subn">4</span>禁与不禁，都躲不掉</h3>
+<p>我原来以为硅谷是比较AI激进的，后来调研后才知道，硅谷很多地方是不让孩子用AI的，甚至在美国，有的地方，已经做了决定。</p>
+<p>纽约市，今年新学年，从学前班到初二，学生不得使用AI，涉及50多万名学生。</p>
+<p>高中不禁，反而开了AI素养课。</p>
+<p>陪伴型的聊天机器人，也一起禁了。</p>
+<p>从学前班到初二，不许用AI。</p>
+<p>这是纽约的小朋友，今年第一次，体验石器时代。</p>
+<p>禁与不禁，各有各的道理。站队的事，留给教育专家。</p>
+<p>我今天给大家一个方法。</p>
+<p class="em"><strong>因为用不用不重要，重要的是怎么用。</strong></p>
+<p>因为不用，问题也会存在，讲两件事。</p>
+<p>七十年前，"人工智能"这个词，是从达特茅斯的数学系叫响的。</p>
+<p>今年11月，这个数学系的博士，停招了一届。</p>
+<p>申请材料都交了，学校说，不看了，停招了。</p>
+<p>再看翻译。被叫作"翻译界哈佛"的蒙特雷国际研究学院，去年宣布停办校园里的研究生项目，明年6月送走最后一批学生。</p>
+<p>官方说法，一家是做评估，一家是亏损，都没提AI。</p>
+<p>可你不提它，它也坐在会议室里。</p>
+<p>被关在门外的那些学生，用没用过AI，没人问。所以躲你是躲不掉的。可是用，也有用的坑。</p>
+</section>
+<section class="sub" id="a10-5"><h3><span class="subn">5</span>先自己想，再让AI碰</h3>
+<p>我自己用AI，有过一段时间，觉得自己变笨了。</p>
+<p class="em">后来我改了方法，就一句话：<strong>先自己想，再让AI碰。</strong></p>
+<p>就像我这个演讲，我在写的时候，很久没有几个小时突然的心流状态了，尤其是有了AI之后，很久没有过了。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-103.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>在我做任何调研的时候，我都会先自己出一个答案，哪怕是错的。</p>
+<p>然后拿给AI，让它挑毛病，让它提反对意见，碰撞出一个更好的答案。</p>
+<p>不给答案，给提示。</p>
+<p>这样，我保护住了我的思考的权利，同时提高了效率。</p>
+</section>
+<section class="sub" id="a10-6"><h3><span class="subn">6</span>兜底，不是代劳</h3>
+<p class="em">再给大家看一个数字。国家统计局的数据：2025年，全国出生人口<strong>792万</strong>，2024年是<strong>954万。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-104.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>孩子少了，每一个孩子身边，围着的大人越来越多。大人多了，兜底的人，就多了。</p>
+<p class="em">越是这样，越要小心一件事：<strong>把“兜底”，做成“代劳”。</strong></p>
+<p>还有一种代劳，更隐蔽，叫把孩子当成理财产品。</p>
+<p>每年投入多少钱，报多少个班，盯着回报，恨不得孩子是一只年化20%的基金。</p>
+<p>我每次回国，最难受的，就是听朋友讲孩子的事。大家一边讲一边难受。</p>
+<p class="em"><strong>因为孩子不是理财产品，也不是产品，孩子是作品，是生命。</strong></p>
+</section>
+<section class="sub" id="a10-7"><h3><span class="subn">7</span>真正的复利：自主性</h3>
+<p>孩子这个所谓的“产品”，有一个特点：按我的观察，你盯得越紧，他的内驱力越弱。</p>
+<p class="em"><strong>真正的复利，叫自主性。</strong></p>
+<p>英文里有个更准的词，叫agency。</p>
+<p>翻成大白话：没人催，自己动；没人教，自己找；搞砸了，自己认。</p>
+<p>我在硅谷见过的最好的孩子，都是这一款。</p>
+<p>成绩未必第一，可他们手里都有一件自己非做不可的事。</p>
+<p>到了AI时代，这个本事更值钱。AI什么都会，就是不会替你想要。</p>
+<p class="em"><strong>答案满地都是，缺的是开口提问的人。</strong></p>
+<p class="em">往后人和人最大的差别，就在这儿：<strong>有人等着被安排，有人自己给自己派活。AI专抢前一种人的饭碗。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-105.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>一个孩子，因为“不学，对不起爸妈”而学习，他会长成一个最标准的执行者：让他做什么，他做什么，还做得很好。</p>
+<p>可是打工的账里，我讲过导演和演员。AI是演员，越来越会演。</p>
+<p>只会执行的孩子，长大以后，要去跟AI抢演员的饭碗。</p>
+<p class="em">所以我对家长的一个提醒：<strong>你替孩子把路铺得越平，他以后，越没有力气自己走。</strong></p>
+<p>怎么养自主性，就三件小事。</p>
+<p class="em"><strong>第一，让他自己选。</strong></p>
+<p>小到周末干什么，选错了也算数。</p>
+<p class="em"><strong>第二，让他自己扛。</strong></p>
+<p>忘带作业，别替他送。</p>
+<p class="em"><strong>第三，你少说一句。</strong></p>
+<p>他问怎么办，你先回一句：你觉得呢。</p>
+<p>路上留几个坑，他才知道腿是干什么用的。</p>
+</section>
+<section class="sub" id="a10-8"><h3><span class="subn">8</span>儿子挨的那一巴掌</h3>
+<p>我讲一个我儿子的故事。</p>
+<p>他在幼儿园，被一个小朋友打了一巴掌。</p>
+<p>回来我问他，你还手了吗？他说，没有。</p>
+<p>我问为什么，他说：还手就打起来了，就没有朋友了。</p>
+<p>我当时愣了一下。</p>
+<p>这个小孩，已经会算社交成本了。</p>
+<p>可是我脱口而出的是：下次谁打你，你就还回去，爸爸给你兜底。</p>
+<p>后来我想，我说错了半句。</p>
+<p>我让他还手，其实不对。</p>
+<p>兜底的意思，是让他知道，不管发生什么，家都在。</p>
+<p>于是我继续问他，你怎么守住自己的边界，我们聊了一会儿，然后我教他用话说出来：请你停下来，我不喜欢这样。</p>
+<p class="em"><strong>坚定表达，而不是打回去。</strong></p>
+<p>想通这件事，我又想到了AI。</p>
+<p>替他还手，他学不会守边界。替他写作业，他学不会思考。</p>
+<p class="em"><strong>兜底，是他摔倒的时候，你在。代劳，是他还没迈步，你已经把路铺平了。</strong></p>
+<p>AI是世界上最勤快的家长。它随叫随到，不会累，不会烦。</p>
+<p class="em">它最大的危险，也是这个：<strong>它什么都肯替你做。</strong></p>
+</section>
+<section class="sub" id="a10-9"><h3><span class="subn">9</span>给家长的三条建议</h3>
+<p>所以第十笔账，我的总结只有一句。</p>
+<p class="em motto"><strong>答案可以白送，想学的那股劲，最难得。</strong></p>
+<p>前面第五笔账，我留了一条规律，说讲到孩子，要再用一次。</p>
+<p class="em">现在用：<strong>风口行业的天价工资，永远先发给没学过这个专业的人。</strong></p>
+<p>等大学把这个专业开出来，红利就结束了。</p>
+<p>有的家长，现在着急，要给孩子选“AI专业”“机器人专业”。等孩子毕业，红利早就过了。</p>
+<p>所以我对家长的建议，只有三条。</p>
+<p class="em"><strong>第一条，先自己想，再让AI碰。</strong></p>
+<p>作业先自己做一遍，哪怕做错，再让AI批改，讲解，出变式题。AI当陪练，不当枪手。</p>
+<p class="em"><strong>第二条，用AI问问题，不用AI要答案。</strong></p>
+<p>让孩子把“我卡在哪儿了”说出来，比“这题怎么做”值钱。</p>
+<p>更好的办法，是让孩子给AI讲一遍，看它听不听得懂。</p>
+<p class="em"><strong>第三条，每个星期，留一段没有AI的时间。</strong></p>
+<p>一顿饭，一次散步，一本纸质书。</p>
+<p>这三条之外，还有一句，是我在第四笔账里说过的：教育，卖的是环境。</p>
+<p>知识，AI免费送。</p>
+<p class="em"><strong>孩子身边坐着谁，饭桌上聊什么，才是你给得出的东西。</strong></p>
+<p>要不要用，已经不用问了。该问的，是怎么用。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-106.png" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="stamp-line"><span class="seal" aria-hidden="true">已对账</span>第十笔，孩子的账，已对账。</p>
+<p>十笔账，对完了外面的世界。接下来这一笔，是我自己的。</p>
+</section></div>
+<nav class="pn"><a href="#a9">← 第九笔：身体的账</a><a href="#a11">第十一笔：我的2027 →</a></nav></article><article class="acct" id="a11" data-sec="a11">
+<header class="ah"><div class="numeral" aria-hidden="true">拾壹</div><div class="ah-t"><p class="ah-k">第十一笔账</p><h2>我的2027</h2><p class="verdict"><span>对账结论</span>上杠杆之前，先成为更好的自己。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>1月</b><span>拉斯维加斯CES，第一批产品亮相</span></div><div class="st"><b>第一季度</b><span>综艺《AI智造者》上线</span></div><div class="st"><b>100组</b><span>上节目的AI创业团队</span></div><div class="st"><b>0倍杠杆</b><span>AIN铁律：只用自己的钱</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-107.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<section class="sub" id="a11-1"><h3><span class="subn">1</span>决定：放下基金</h3>
+<p>开场的时候我说过，最后会宣布一个决定。今天要说了。</p>
+<p>今年是我第一次投资炒股，老天眷顾我，让我运气好，认识了我的基金合伙人，让我们有了四倍的收益，但我知道，管人钱是一件特别心累的事情。</p>
+<p>所以，前面十笔账，都在说外面的世界。现在，轮到我自己的2027。</p>
+<p class="em">7月底离场以后，我给自己出了一道题：接<strong>下来，我想一心一意做什么？</strong></p>
+<p>这道题，我想了一阵子。答案其实很清楚。</p>
+<p class="em">我的决定是：<strong>明年，我放下基金，去做点事情，去造让AI上班的东西。</strong></p>
+<p>我知道，有些朋友现在心里在想：龙哥，你疯了吧？今年这么好的成绩，说放就放？</p>
+<p>理由我有三个。</p>
+<p>前两个，说得出口。第三个，是我给投资人打电话的时候，才想明白的。</p>
+<p class="em"><strong>第一个理由，时机。</strong></p>
+<p>我想了想，最好的放下，就是在你还不需要放下的时候放下。</p>
+<p class="em"><strong>人在赚钱的时候做决定，比在亏钱的时候清醒。</strong></p>
+<p class="em"><strong>第二个理由，眼睛。</strong></p>
+<p>管钱的人，看的是别人的K线。造东西的人，看的是别人的需求。</p>
+<p>我想把眼睛，从屏幕上，挪到人身上。</p>
+<p>过去一年，我没有睡过一次懒觉，因为每天硅谷早上六点半开盘，刚好是华尔街的九点半。</p>
+<p>而且，我也没晚睡过一次，好消息是每次我回国也不用参加酒局了，因为九点半开盘后我不能喝酒，喝完酒就亏钱了，要保持清醒。</p>
+<p>听着挺自律。可眼睛长在K线上，心就跟着K线跳。</p>
+<p>它往上，我心跳加速。它往下，我心跳还是加速。</p>
+<p>一条线，管着我几点起，管着我喝不喝，还管着我的心率。</p>
+<p>说实话，我受不了这种自己说了不算的日子。</p>
+<p>做投资的都懂一个词，叫对冲。</p>
+<p>我得找一件自己说了算的事，去对冲这条线。</p>
+<p class="em"><strong>K线涨不涨，我说了不算。东西做得好不好，我说了算。</strong></p>
+<p>解散基金这件事，我已经先跟我的投资人说了。</p>
+<p>他们很信任我。听完，很感激，也很不舍。</p>
+<p>我跟他们说，谢谢你们，祝你们都好。然后我又补了一句心里话：等我脑子清楚了，再回来帮大家管钱。</p>
+<p>你们别笑。这就是第三个理由。管钱的人，最容易脑子不清楚。</p>
+<p class="em"><strong>钱管得越多，觉睡得越少。觉睡得越少，脑子越不清楚。</strong></p>
+<p class="em"><strong>脑子越不清楚，越想赶紧多赚一点。</strong></p>
+<p>这是个死循环。我决定，先从这个循环里走出来。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-108.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>我跟尔湾和温哥华的两个大哥打电话的时候，也是憋了很久才跟他们说。</p>
+<p>我最近不想搞基金了，过去一年，我没有一天是6:30之后起来的，也经常睡觉梦到股市崩盘了，也经常梦到K线图一根阴线把我吓个半醒。</p>
+<p>对我来说，生命的体验是第一位的，基金这件事，我已经搞明白了。</p>
+<p>我不太想继续了。等我再过几年再做吧，现在这个阶段，可能我要对我的这么大的流量负责，做点不一样的事情，等我退休再做投资。</p>
+<p>现在我才36岁，我还有大把时间去体验这个世界。</p>
+<p>谢谢这个世界和老天还愿意给我机会让我做点事。</p>
+<p>两位大哥都无条件告诉我：尚龙，未来你只要想做基金或者需要钱，随时找大哥。</p>
+<p>谢谢几位LP对我的信任，LP也称为老婆，多么亲密的关系，当然，今年你们也要感谢我了。</p>
+<p>可能未来亏钱了，我再找找你们。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-109.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>有朋友会问：基金不做了，AIN怎么办？</p>
+<p>大家不用担心，AIN明年照常。</p>
+<p>我换一个位置，和会员站在一起，用一个普通投资人的身份，一起研究，一起复盘。</p>
+<p>有好的研究，我依然第一时间分享给大家。另外，明年我们会去全世界各个地方跟大家见面，所以大家放心。</p>
+</section>
+<section class="sub" id="a11-2"><h3><span class="subn">2</span>造东西：AI硬件与AI应用</h3>
+<p>放下基金，我去干什么？造东西。</p>
+<p class="em">明年我要做的，是两个词：<strong>AI硬件，AI应用。</strong></p>
+<p>我们要把好的东西，能做成爆款的AI应用带出海。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-110.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>刚才讲中美那笔账的时候，我说过，大脑在硅谷，手脚在深圳。</p>
+<p>AI的脑子，这两年长得最快。</p>
+<p>可是一个只有脑子的AI，只能坐在屏幕里回答问题。</p>
+<p>它要真的替你上班，得能看，能听，能动手，能走进厨房，走进车间，走进你家客厅。</p>
+<p>我们的create agent已经造出来了，已经有MCN公司买了，有了真实的订单。</p>
+<p>我们的写书AI也开始造了，预计明年跟大家见面，明年，我们还会搞出一些好品质的东西给大家，比如好的红酒。</p>
+<p>AI现在已经有了脑子。它的下一步，是长出手和脚。</p>
+<p>手和脚，就是硬件。这一步，我想亲手去做。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-111.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>不光是我这么想。你们看今年的信号。</p>
+<p>OpenAI，做大模型的那家公司，据媒体报道，第一款自己的硬件，预计明年年初亮相，是一个带摄像头的智能音箱。连做脑子的人，都要自己做身体了。</p>
+<p>再看刚才讲过的AI眼镜，上半年出货涨了263%。再看机器人，教它走路的博士，年薪150万起。</p>
+<p>手和脚，已经开始值钱了。</p>
+<p class="em">可是我得讲句实话<strong>：做硬件，比做软件难。</strong></p>
+<p>软件写错了，改一行代码，发个更新，明天就好了。硬件做错了，叫召回。</p>
+<p>软件多复制一份，成本几乎是零。</p>
+<p>硬件多做一台，就是一台的材料，一台的库存。</p>
+<p>软件通常是用户先付钱，服务后到。</p>
+<p>硬件常常反过来，货先备好，钱后到手。现金流这件事，让硬件人睡不着觉。</p>
+<p class="em">所以我给自己定了一条：<strong>硬件，先小批量，先做给第一批人，听他们批评我们，再放大。</strong></p>
+<p>骂的人越多，说明他们越在乎。</p>
+<p>当然最好别骂，我们希望做得好。</p>
+<p>然后我们第一批用户，大家不喜欢的我会无条件退款。</p>
+</section>
+<section class="sub" id="a11-3"><h3><span class="subn">3</span>做产品的三条土规矩</h3>
+<p class="em">先讲一个我这几年想明白的道理：<strong>先有人，再有产品。</strong></p>
+<p>也是我在上海说的事情，开过饭馆的人都知道，装修最豪华的，往往倒得最快。生意好的馆子，常常是先有人排队，后有人装修。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-112.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>做产品也一样。</p>
+<p>很多人的顺序是反的：先琢磨一个自己觉得很值钱的东西，闷头做一年，然后到处找人来用。</p>
+<p>我的顺序是倒过来的。</p>
+<p class="em"><strong>先把人聚起来，听他们说话，看他们缺什么。</strong></p>
+<p>他们的需求，倒逼着我把产品做出来。</p>
+<p>我管这个叫倒逼。人倒逼产品。倒逼出来的产品，有人要，有人付钱，有人催更。</p>
+<p class="em"><strong>一个产品自己觉得值钱，没用。一群人追着你要，才值钱。</strong></p>
+<p>所以我做产品，有三条土规矩。</p>
+<p class="em"><strong>第一条，先有人，再有产品。</strong></p>
+<p class="em"><strong>第二条，自己先用。</strong></p>
+<p>我想要什么App，就自己做一个。自己都不用的东西，别拿给别人。啊哈时间就是这么做出来的。</p>
+<p class="em"><strong>第三条，先交卷。</strong></p>
+<p>每个产品，先回答三个问题：谁付钱，替掉了哪笔预算，凭什么续费。</p>
+<p>这三个问题，是前面讲应用那一笔，我送给大家的。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-113.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a11-4"><h3><span class="subn">4</span>产品：CA智学院、CreateAgent、小窗、AhaTime</h3>
+<p>拿明年一月刚上线的CA智学院来说。</p>
+<p>CA，是Co-Intelligence Academy，那个Co，是合作的意思，人和AI合作。</p>
+<p>它是被人群倒逼出来的。</p>
+<p>看我内容的人里，有很多人想学新东西，又上不起传统的商学院。</p>
+<p>需求就摆在那里，我们就把它做出来。</p>
+<p>它的方式很简单：用刷视频的方式，学习，读书，上课。课全是新的，AI投研，AI营销，做自媒体，企业出海。</p>
+<p>这些东西，旧课本里找不到。</p>
+<p>我最开心的一点，是那些以前上不起商学院的同学，现在上得起了。</p>
+<p>2027年一月份，我们和大家见面。</p>
+<p>第二条规矩，自己先用。我现在做事，有一个习惯：想要什么，我就自己做一个App。</p>
+<p>我自己用的很多东西，都是我自己做的。</p>
+<p>比如CreateAgent，帮我把想说的话，变成稿子的那个东西，我每天都在用。</p>
+<p>我们虽然没有完全对外，但我们已经跟几家商学院合作一起获取流量。</p>
+<p>欢迎美国和中国的学校、MCN机构来找我们内测这个产品。</p>
+<p class="em">它没有向所有人大规模开放。原因很实在：<strong>每多一个人用，我们就多一笔算力账单。</strong></p>
+<p>AI的账，我自己也在付。所以今天讲收账，讲的也有我自己。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-114.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>我投的产品里，还有一个叫小窗，是一台AI问答机。</p>
+<p>我是它的股东，先把话说在前面。</p>
+<p>我们也是先看到很多家长担心孩子长时间看手机屏幕，我们才觉得是不是要给孩子一个不是手机的东西，让他们先用上小窗。</p>
+<p>我今天上飞机的时候，还看到有个孩子在后面拿着小窗跟着妈妈聊天，里面放的是我的声音。</p>
+<p>教育这块，我们自己还做了一个App，叫AhaTime，啊哈时间。</p>
+<p>这是我们自营的产品，先把话说在前面。</p>
+<p>它现在在做一件事：给每个人，生成只属于他的学习视频。</p>
+<p>三个词：个性化，有趣，有反馈。</p>
+<p>前面讲孩子那笔账，我说过，普通版AI是枪手，家教版AI是陪练。</p>
+<p>有反馈，就是陪练。</p>
+<p>现在好评很多，大家每天都在上面打卡。</p>
+<p>我还说过，答案可以白送，想学的那股劲最贵。</p>
+<p>AhaTime想接住的，就是这股劲。</p>
+<p>未来的教育长什么样，我们想自己动手定义一次。这件事，刚刚开始。</p>
+<p>前面讲应用的时候，我给了大家三个问题，用来判断。</p>
+<p>我们的第一张卷子，是CA商学院，明年一月上线，我的第一门课叫《AI时代的一人投研三十讲》。</p>
+<p>更大的卷子在后面：CES之后，我们会拿出几样颠覆性的产品。</p>
+<p>分数我打了不算，交给时间。</p>
+<p>这张卷子的分数，我打了不算，交给时间。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-115.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a11-5"><h3><span class="subn">5</span>路线：从CES走向世界</h3>
+<p>产品做出来，往哪儿走？我的路线很清楚。</p>
+<p>第一站，明年1月，拉斯维加斯的CES。</p>
+<p>第一批产品，会在那里和大家见面。</p>
+<p>我们也会做直播，不去现场的朋友，在线上就能看。</p>
+<p>主打市场，是美国。</p>
+<p>因为我们是一家美国上市公司，先从那边开始，顺理成章。</p>
+<p>之后是东南亚，新加坡，日本。</p>
+<p>产品不只来自中国，也有美国的。</p>
+<p>好的产品，我们帮它们走向世界。</p>
+<p>做AI硬件，我得两边跑，这一点，前面讲过了。</p>
+<p>航空公司的朋友，明年我们继续见。</p>
+<p>现在谁都可以得罪，航空公司的朋友得罪不了，因为这些都是我的基本盘。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-116.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a11-6"><h3><span class="subn">6</span>AIN：一个全球的社群</h3>
+<p>讲到走出去，还有一件事，我想单独讲。</p>
+<p>AIN，AI Investment Network，我们那个投资社群。</p>
+<p>很多朋友，是从那里认识我的。</p>
+<p class="em">今天我想把一个想法，告诉大家：<strong>我们要把AIN，做成一个全球的，关于AI、关于一线投资的社群。</strong></p>
+<p>为什么要全球的？因为AI的一线，散落在很多个地方。</p>
+<p>最好的模型，大多数在硅谷。最快的硬件，在深圳。</p>
+<p>最愿意押注AI的资本，有一大批在中东。东南亚，是中国企业出海的第一站。</p>
+<p>日本，是亚洲最成熟的市场之一，机器人和内容，都有几十年的积累……</p>
+<p>当然，我们未来还会去很多地方，宁夏、大理、广州……</p>
+<p class="em"><strong>一个只待在一个城市的社群，看到的，永远只是AI的一个侧面。我们想把这些侧面，拼起来。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-117.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>这条路，我们已经走了不少地方。</p>
+<p>杭州，我们办过大会，今天又回来了。深圳，办过。北京，办过。香港，办过。</p>
+<p>上个星期，我们刚在上海办完会员聚会。美国，拉斯维加斯，办过。硅谷，办过。</p>
+<p class="em">每到一个地方，我们做的事情很简单：<strong>把当地最一线的人，和我们的会员，放进同一个房间。</strong></p>
+<p>接下来，还有三个新地方，我刚刚从这些地方回来：东京，广州（微信官方小镇）、银川图兰朵贺兰山脚下，这次我跟演员肖央老师一起去考察。</p>
+<p>我们不仅要走出中国，去美国，我们还要去全世界所有的地方。</p>
+<p>有人会问，龙哥，你明年放下基金，怎么还要把社群做这么大？</p>
+<p class="em">我的回答是：<strong>基金管的是钱，社群连的是人。</strong></p>
+<p>我刚才说，我想把眼睛，从屏幕上，挪到人身上。社群，就是人。</p>
+<p>还有一个原因，我在第八笔账里留了个悬念：我自己的社群，离了我，还能不能转？</p>
+<p>一个社群，想走到全世界，不能只靠我一个人。只靠我一个人，那叫个人巡演。</p>
+<p>AIN明年的样子，是一群人，一起往前走。</p>
+<p>每个城市，都有当地的朋友，当地的故事。他们出故事，我出机票。</p>
+<p>我只是那个，每次都飞过去的人。</p>
+<p>也就是说，航空公司明年还会继续赚我的钱。</p>
+<p>别人追求财务自由，我先实现了里程自由。我对航空公司只有一个请求：延误可以，别取消。</p>
+<p class="em"><strong>如果你已经是AIN的会员，谢谢你们。</strong></p>
+<p>是你们让我知道，一个社群，可以走多远。也让我知道，一个群，一天能攒多少条未读。</p>
+<p>如果你还没加入，今天我不放二维码。说了不卖货，我忍得住。想了解的，在视频号搜橱窗就行。</p>
+<p class="em">对了，宣布一个小决定：<strong>以后我们的线下大会，只带AIN的会员一起。场地就那么大，椅子就那么多，先紧着自己人。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-118.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+</section>
+<section class="sub" id="a11-7"><h3><span class="subn">7</span>综艺《AI智造者》</h3>
+<p>除了做产品，明年第一季度，我们还会推出一档综艺，叫《AI智造者》。智，是智力的智。</p>
+<p>别的综艺，看人谈恋爱。我们这档，看人谈估值。</p>
+<p>一百组做AI产品的创业者上台，投资人当场出难题，当场砍价。</p>
+<p>你在屏幕前，扫个码就能试用他们的产品，好不好用，你也有一票。</p>
+<p>评委席上坐谁，我先卖个关子。</p>
+<p>我们就想用这档节目，把好产品一个一个找出来，再带着它们，出海去全世界。</p>
+<p>这一个月，我回北京以后，做得最多的一件事，就是见AI产品经理。</p>
+<p>他们很多都是特别年轻的创始人，二十多岁的，与一个点子，融一笔钱，在原来是不可能实现的，现在有了AI，一切都有了可能。</p>
+<p>我一个一个见，听他们讲，做了什么，卡在哪儿。</p>
+<p class="em">我的感受是：<strong>AI应用这一波，真的来了。好的产品经理，现在比好的钱还稀缺。</strong></p>
+<p>做它的原因很朴素：好用的AI应用太多了，很多人根本不知道。我想把它们一个一个拿出来，推荐给全世界的人。</p>
+<p class="em">怎么选？还是那三个问题：<strong>谁付钱，替掉了哪笔预算，凭什么续费。答不上来的，上不了节目。</strong></p>
+<p>还有一条规矩：凡是我持股的产品，我会在节目里先说一句，我是股东。账要摊开，才叫对账。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-119.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="em"><strong>如果你手里有真实的AI产品，八分钟能讲明白的，欢迎把BP发给我们。</strong></p>
+<p>只有想法的，先别急，先做出来。</p>
+</section>
+<section class="sub" id="a11-8"><h3><span class="subn">8</span>2027时间表</h3>
+<p>明年的事，我放在一张表上。想拍的，现在拍。</p>
+<p>1月，拉斯维加斯，CES，第一批产品，和大家见面。第一季度，综艺《AI智造者》，和大家见面。</p>
+<p>明年，AIN的会员，在东京、广州、银川见面。之后，是迪拜，是新加坡。</p>
+<p>全年，AI硬件，AI应用，一个一个发出来。</p>
+</section>
+<section class="sub" id="a11-9"><h3><span class="subn">9</span>杠杆越小，越要先站稳</h3>
+<p>最后，我想用一句话，收这个部分。</p>
+<p class="em"><strong>管别人的钱，是一种杠杆。做产品，找融资，上规模，也都是杠杆。</strong></p>
+<p>杠杆有个特点：它放大一切。放大你的优点，也放大你的毛病。</p>
+<p>开场的时候，我说过，我们一直想用最小的杠杆，撬最大的机会。</p>
+<p class="em">那句话还有后半句，我留到现在讲：<strong>杠杆越小，越要先把自己站稳。</strong></p>
+<p>今年夏天，有个例子，我印象特别深。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-120.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>硅谷有一家很有名的AI主题基金，也就是著名的硅谷股神，用了四五倍的杠杆。</p>
+<p>7月，一个月之内，净值回撤了大约三分之二。</p>
+<p>7月30号，它把大部分公开市场的持仓，打折卖给了一家大型对冲基金。</p>
+<p>它看的方向，很多人觉得是对的。</p>
+<p class="em">可是杠杆这东西，有一个特点<strong>：它不用等你判断错了，才让你出局。判断对的时候，也可以出局。</strong></p>
+<p>因为路上的坑，比终点近。</p>
+<p class="em">所以在AIN，我们从头到尾，只有一条铁律：<strong>只用自己的钱，不加杠杆。</strong></p>
+<p>这条规矩，我会一直讲下去。</p>
+<p>我还写《杠杆思维》，讲了很多种杠杆。AI也是这样。它是个放大器，放大的，是用它的人。</p>
+<p>所以明年这个时候，我会再站在这里，把今天说过的每一句话，拿出来对账。对了，我领功。错了，我认罚。</p>
+<p class="em">所以我给明年的自己，定了一条规矩：<strong>上杠杆之前，先成为更好的自己。</strong></p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-121.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="stamp-line"><span class="seal" aria-hidden="true">已对账</span>第十一笔，我的2027，已对账。</p>
+<p>还差最后一笔。这一笔，我想单独讲。因为它最小，也最贵。</p>
+</section></div>
+<nav class="pn"><a href="#a10">← 第十笔：孩子的账</a><a href="#a12">第十二笔：回家吃饭 →</a></nav></article><article class="acct" id="a12" data-sec="a12">
+<header class="ah"><div class="numeral" aria-hidden="true">拾贰</div><div class="ah-t"><p class="ah-k">第十二笔账</p><h2>回家吃饭</h2><p class="verdict"><span>对账结论</span>让AI上班，让人回家吃饭。</p></div></header>
+<div class="stats" aria-label="本笔关键数字"><div class="st"><b>+19%</b><span>用AI的程序员实际多花的时间（自认为快了20%）</span></div><div class="st"><b>77%</b><span>员工说AI让工作量变多</span></div><div class="st"><b>4160</b><span>活到80岁大约的星期数</span></div><div class="st"><b>360顿</b><span>往后二十年和父母一起吃的饭</span></div></div>
+<div class="txt"><figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-122.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<section class="sub" id="a12-1"><h3><span class="subn">1</span>AI到底省了多少时间</h3>
+<p>最后一笔账，是时间。</p>
+<p>AI替我们上班，省下来的时间，我们拿去干什么？这个问题，我想了一年，我终于想明白了，我想用这个故事结尾。</p>
+<p>先问大家一个更基础的问题：AI，到底给我们省了多少时间？</p>
+<p>去年，美国有一家研究机构做了一个实验。</p>
+<p>16位有经验的程序员，246个真实任务，随机分成两组，一组可以用AI，一组不能用。</p>
+<p>结果，用AI的那一组，完成任务花的时间，多了19%。这个事儿很有趣。</p>
+<p>更有意思的是他们自己的感觉：他们觉得，自己快了20%。</p>
+<p>今年2月，这家机构说，他们想再测一次，没测成。</p>
+<p class="em">原因很有意思：<strong>现在的程序员，已经离不开AI了，找不到愿意不用AI的人，来做对照组。</strong></p>
+<p>再看另一份调查。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-123.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>美国有个叫Upwork的平台，2024年问过几千位员工和高管。</p>
+<p>96%的高管，期待AI提高生产力。</p>
+<p>可是77%的员工说，AI让他们的工作量，变多了。</p>
+<p>老板觉得，AI是省钱的机器。员工发现，它是印活的机器。</p>
+<p>因为现在太多人在工作上用AI生成了一大堆乱七八糟的东西。</p>
+<p>给同事看，同事看不懂，一气之下，干脆用AI看，然后看来看去，浪费了大量时间，还增加了工作量。</p>
+<p>所以我的结论是：感觉这东西最不可靠。AI到底给你省没省时间，别靠感觉，靠自己记一周的账。为了把这件事说清楚，我先讲一件历史上的小事。</p>
+</section>
+<section class="sub" id="a12-2"><h3><span class="subn">2</span>洗衣机悖论：时间会被填满</h3>
+<p>上个世纪，洗衣机，吸尘器，电饭煲，一样一样进了千家万户。</p>
+<p>按道理，家务时间应该大大减少。你们猜怎么着？</p>
+<p>有位美国的科技史学者，翻出当年的数据，发现，主妇们做家务的时间，几乎没怎么少。为什么？</p>
+<p class="em"><strong>机器省出来的时间，被新的标准吃掉了。</strong></p>
+<p>衣服可以天天洗了，那就天天洗。床单可以每周换了，那就每周换。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-124.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p class="em"><strong>时间这个东西，没人管，它就会被下一件事填满。</strong></p>
+<p>AI也一样。</p>
+<p>它省下来的第一个小时，你要是不指定去哪儿，它会自动变成下一封邮件，下一个会议，下一条视频。</p>
+<p>所以我的结论是：时间不会自己回家，要自己去收。AI省了时间，你又会整出其他幺蛾子。</p>
+<p>所以，时间是你的自己的，目标也是你自己，你要自己会计划。</p>
+</section>
+<section class="sub" id="a12-3"><h3><span class="subn">3</span>4160个星期</h3>
+<p>那这个时间，一共有多少？我给大家看一张图。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-125.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>一个人，活到80岁，大约是4160个星期。图上，一个点，是一个星期。</p>
+<p>假如你今年40岁，已经用掉了一半，2080个星期。</p>
+<p>剩下的2080个星期里，睡觉，要拿走三分之一。真正醒着的星期，大约只剩1400个。</p>
+<p>AI省下来的那几十分钟，放在这张图里，是零钱。零钱，最容易花丢。</p>
+<p>那我想收回来的，是什么？想到最后，答案很小，小到可以装进一只碗里。</p>
+<p class="em">我有一句话，一直放在心里：<strong>食物越来越容易获得，对食物的感受的判断，却越来越艰难。</strong></p>
+<p class="em"><strong>什么都越来越容易得到，唯独坐下来，好好吃一口饭，越来越难。</strong></p>
+<p>我有个预测，放在2027年：AI越发达，一起吃饭这件事，越会变成奢侈品。</p>
+<p>以前，吃饭是日常。</p>
+<p>以后，一桌人，同时坐下来，没有一个人看手机，那叫「在场」。</p>
+<p>在场，会变成最贵的东西。</p>
+<p>我有时候特别喜欢跟朋友一起吃小龙虾，因为吃小龙虾的时候，不用也不能看手机，平时吃饭，总是看到一边吃一边看手机，不知道大家在干什么。</p>
+<p>在场这件事，未来是最重要的。</p>
+</section>
+<section class="sub" id="a12-4"><h3><span class="subn">4</span>父亲的第一口稀饭</h3>
+<p>今年我其实很难受，因为我爸的肿瘤扩散了。</p>
+<p>当我知道这件事的时候，刚好就在国内，他吃不了饭了，做完膀胱切除手术后还是肠道粘连。</p>
+<p>我回来看他的时候，他已经一个月没吃饭，瘦的一塌糊涂。</p>
+<p>我妈告诉我，他已经一个多月，没有好好吃饭。我见到他的时候，我已经快认不出他了。</p>
+<p>我做的第一件事，是给医生朋友打电话。我说，请你，一定要帮帮他。</p>
+<p>医生说很难，但他愿意试试。</p>
+<p>手术做了七个小时，那天我在杭州和几个朋友在晚餐，7个小时后，医生出来，说，不太好，扩散了。</p>
+<p>我在饭桌上，忽然就泪崩了，跟我的几个朋友很快结束了饭局。</p>
+<p>我一边哭着一边看着杭州那天晚上落下的叶子，像人生命的凋零。</p>
+<p>那落叶落在地上的瞬间，我的哭声停止了，因为我知道，生死本就是人的宿命，我唯一能做的，就是多陪陪他。</p>
+<p>后来，我带着家人和孩子，从美国，搬回了北京，陪他。</p>
+<p>搬回来那天，我心里有一种很淡的忧伤。</p>
+<p>我以为，这辈子都不会再回北京了。可是为了家人，我回来了。</p>
+<p>因为我不知道，我还能见我爸多长时间。</p>
+<p>但在场可能是我唯一能做的，医生帮他做了造口，说，但是不确定他还能不能吃饭，希望能通吧。</p>
+<p>我回来以后，他很开心，我看到他的状态，好了一些。</p>
+<p>在我准备这个演讲的时候，医生跟我说了一个好消息：他可以吃饭了。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-126.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>他吃的第一口饭，是稀饭。</p>
+<p>他就坐在那儿，吃了一口稀饭。我看着他，吃那第一口饭，热泪盈眶。</p>
+<p>前几天，我又去陪了他。他又能吃一碗面了。虽然，他一直在瘦。但我当时，脑子里这篇演讲稿的后半部的主题就出来了。</p>
+<p>是啊，没什么能比吃口饭，更让人幸福了。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-127.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>我想起五月天的一首歌，叫《一颗苹果》，里面有一句词：活着其实很好，再吃一颗苹果。</p>
+<p>这句话，我今年才听懂。</p>
+<p>各位，这一年，我见了很多人，看了很多数据，算了很多账。</p>
+<p class="em">算到最后我发现，<strong>在这个AI的时代，最稀缺、最难得的东西，是能够安安稳稳，吃上一口饭。</strong></p>
+<p>当我知道我父亲的病后，那天我一个人去了一家很贵的日料店。</p>
+<p>我虽然从来不会自己花那么多钱吃这么贵的饭，但我突然明白了，我自己也很久没有这么安静不因为什么去吃一顿饭了。</p>
+<p>我吃的鼻涕一把泪一把，但只有我知道，我在为我自己吃这一顿饭，这一顿饭，是AI替代不了的。</p>
+</section>
+<section class="sub" id="a12-5"><h3><span class="subn">5</span>最小的一笔账：360顿饭</h3>
+<p>年度演讲的最后，我替大家，算一笔最小的账。</p>
+<p>假设你一年回家两次，每次待三天，每天吃三顿饭，这一年，你和父母一起吃的饭，是18顿。</p>
+<p>假设他们还健康地陪你二十年。十八乘二十，360顿。</p>
+<p>一年有多少顿饭？一千零九十五顿。</p>
+<p>也就是说，你这辈子剩下的，和父母一起吃的所有饭，加起来，还凑不满一年的三分之一。</p>
+<p>这笔账，AI算得出来。AI替不了的，是你去把它吃掉。替你和父母一起吃了。</p>
+<p>所以，我再忙，也会在硅谷，给我的孩子，做饭。</p>
+<p>每天早上，我边看着华尔街的数据和K线图，一边把鸡蛋放进锅里，看他们被做成不同形状，等我孩子起床把鸡蛋端到他们面前。</p>
+<p>硅谷有时候挺无聊的，没什么夜生活，我一般九点就抓着孩子睡觉了。</p>
+<p>可是当我开始做饭的时候，我才真正回到了生活。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-128.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>今年我还看了一部电影，文牧野导演的《欢迎来龙餐馆》。</p>
+<p>电影里有些台词，比如张嘴，我第一反应是：这些台词，AI写不出来。</p>
+<p>有些话，是要经历过，才写得出来的。</p>
+<p>这部戏的监制宁浩是我很好的朋友，当时上映的时候，我还担心AI电影这么火爆，会不会把他们大电影的份额吃掉了，但很快我担心错了，这部电影票房口碑都证明了，人类的创意是无限的。</p>
+<p>看完我想，好好吃饭，是一个人最后的秩序。</p>
+<p>AI可以替你上班，替你写稿，替你算账。它替不了的，是你回家，坐下来，吃一口饭。</p>
+</section>
+<section class="sub" id="a12-6"><h3><span class="subn">6</span>十二笔账，一起收尾</h3>
+<p>今天十二笔账，我们一起收个尾。每一笔，我念一句，你们看一眼。</p>
+<p>第一笔，对自己的账：2026年AI在赊账，2027年账期到了。</p>
+<p>第二笔，钱的账：讲故事要付利息了。</p>
+<p>第三笔，补贴的账：补贴是预支，总有人来结账。</p>
+<p>第四笔，内容的账：稿子让AI写，经历写不了。</p>
+<p>第五笔，中美的账：美国AI收企业的钱，中国AI收时间的钱。</p>
+<p>第六笔，应用的账：以前比跑分，以后比谁把活干完。</p>
+<p>第七笔，打工的账：以后的收入分两种，拿工资的和拿分红的。</p>
+<p>第八笔，资产的账：利率回来了，所有资产重新考试。</p>
+<p>第九笔，身体的账：诊断可以白送，兜底最贵。</p>
+<p>第十笔，孩子的账：答案可以白送，想学的那股劲最贵。</p>
+<p>第十一笔，我的账：上杠杆之前，先成为更好的自己。</p>
+<p>第十二笔，时间的账：让AI上班，让人回家吃饭。</p>
+<p>十二笔，对完了。</p>
+<p>所以，这场演讲的名字，叫《2027，AI开始收账》。</p>
+<p>2027年，AI会来收很多很多账。</p>
+<p>我最想收的，只有一笔：一家人坐下来的，一顿热饭，一次唠叨，一个拥抱。</p>
+<p class="em">我父亲因为化疗剃了光头，当我回来看他的时候，他终于在两个月后吃了第一口饭，我当时脑子里想到的第一件事就是这个主题的副标题有了：<strong>让AI上班，让人回家吃饭。</strong></p>
+<p>虽然每次回国，我们董事会跟我开玩笑说，我们公司股价都在跌，但我其实不担心，因为陪家人这件事可能是最重要的。</p>
+<p class="em"><strong>股价可以上上下下，人最终只能走向死亡，经历是一切的，你在离开世界的时候，可以自豪的说，我不后悔就好。</strong></p>
+<p>谢谢高科技的药，让我父亲的病可以暂时控制住，能让我下周带着家人回硅谷，接下来一年，我可能会成为空中飞人。</p>
+</section>
+<section class="sub" id="a12-7"><h3><span class="subn">7</span>三个作业，以及“吃了吗”</h3>
+<p>我也给自己留了三个作业：</p>
+<p class="em"><strong>第一，每个星期，定一顿饭，手机放到另一个房间。就一顿。</strong></p>
+<p class="em"><strong>第二，AI省下来的第一个小时，别让它自己溜走。写进日程，名字就叫「回家」。</strong></p>
+<p class="em"><strong>第三个作业，也是今晚的作业。我们一起做。</strong></p>
+<p>散场以后，给家里人打个电话，问一句：吃了吗。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-129.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>这句话，我们说了很多很多年。过去，它是一句客套。今年我才知道，它是一笔账：问的人，在乎。被问的人，被在乎。</p>
+<p class="poll">三个小时前，我让大家在屏幕上扣123，最后再互动一次。今晚回家，愿意给家里人打一个电话的，请扣个1。</p>
+<p>好，我看到了。大家持续刷吧。这个号会一直陪大家。生命中最美好的事情，其实就是这样：</p>
+<p>天南海北，有缘相会；地久天长，只争朝夕；世间万物，体验而已；万家灯火，一盏等你。</p>
+<p>账，明年再算也来得及。饭，要趁热，回家吃。</p>
+<p>这只手，先别放下。散场以后，拨给家里。</p>
+<p>愿你问一句"吃了吗"，那头总有人答你。愿很多很多年以后，你再问，他们还在那里。</p>
+<figure class="pic"><img loading="lazy" referrerpolicy="no-referrer" src="images/img-130.webp" alt="原文配图" style="aspect-ratio:1/0.3120" onerror="this.parentNode.remove()"></figure>
+<p>谢谢大家。</p>
+<p>往后每一年，我都争取留出这一天，把我看到的未来，讲给你。</p>
+<p>明年，我们请更多的人来，听最新的世界，也对一对各自的账，看这一年，过得值不值。</p>
+<p>愿明年今天，你们都在，我也还在这里。</p>
+<p>明年见，后会有期。</p>
+<div class="clip" aria-label="现场短片"><span class="clip-mark">▶</span><span>现场放映短片 · 视频未随网页保存，可在原文中观看</span></div>
+</section></div>
+<nav class="pn"><a href="#a11">← 第十一笔：我的2027</a><a href="#top">回到总账 ↑</a></nav></article>
+<footer>全文整理自李尚龙公众号文章《李尚龙年度演讲：2027，AI开始收账》。演讲中的观点为讲者个人看法，不构成投资建议。<br><a href="#top">回到总账 ↑</a></footer>
+</div></main>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const body=document.body;
+// ledger rows
+$$('.ledger tr[data-href]').forEach(r=>{const go=()=>location.hash=r.dataset.href;r.addEventListener('click',e=>{if(e.target.tagName!=='A')go()});r.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
+// toggles
+const tog=(btn,cls,inv)=>{btn.addEventListener('click',()=>{const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',on);body.classList.toggle(cls,inv?!on:on);if(cls==='skim')onScroll()})};
+tog($('#skim'),'skim');tog($('#pic'),'nopic',true);tog($('#night'),'night');
+let fs=17;const setfs=d=>{fs=Math.min(22,Math.max(14,fs+d));document.documentElement.style.setProperty('--fs',fs+'px')};
+$('#fsm').onclick=()=>setfs(-1);$('#fsp').onclick=()=>setfs(1);
+// mobile menu
+const menu=$('#menu');menu.onclick=()=>{const o=body.classList.toggle('navopen');menu.setAttribute('aria-expanded',o)};
+$$('.side a').forEach(a=>a.addEventListener('click',()=>{body.classList.remove('navopen');menu.setAttribute('aria-expanded',false)}));
+// scrollspy
+const secs=$$('[data-sec]').filter(e=>e.tagName!=='LI');
+const subs=$$('.sub');
+let ticking=false;
+function onScroll(){
+  const y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  $('#prog').style.width=(h>0?y/h*100:0)+'%';
+  const line=y+innerHeight*0.3;
+  let cur='top';for(const s of secs){if(s.offsetTop<=line)cur=s.dataset.sec}
+  $$('.side li[data-sec]').forEach(li=>li.classList.toggle('on',li.dataset.sec===cur));
+  let cs=null;for(const s of subs){if(s.getBoundingClientRect().top+y<=line)cs=s.id}
+  $$('.ns a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cs));
+  const act=$('.side li.on');if(act&&!body.classList.contains('navopen')){const r=act.getBoundingClientRect(),sb=$('#side').getBoundingClientRect();if(r.top<sb.top||r.top>sb.bottom-80)act.scrollIntoView({block:'nearest'})}
+  ticking=false}
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+// search
+const paras=$$('.txt p, .txt h3, .verdict');
+const q=$('#q'),res=$('#res');
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const secName=el=>{const a=el.closest('.acct');if(!a)return'';const h=a.querySelector('.ah-k'),t=a.querySelector('h2');return (h?h.textContent+'　':'')+(t?t.textContent:'')};
+let timer;
+q.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,150)});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){res.classList.remove('on');q.blur()}if(e.key==='ArrowDown'){const b=res.querySelector('button');if(b){e.preventDefault();b.focus()}}});
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))res.classList.remove('on')});
+q.addEventListener('focus',()=>{if(q.value.trim().length)res.classList.add('on')});
+function run(){
+  const v=q.value.trim();res.innerHTML='';
+  if(!v){res.classList.remove('on');return}
+  const re=new RegExp(escRe(v),'gi');const hits=paras.filter(p=>p.textContent.match(re));
+  const c=document.createElement('div');c.className='rc';c.textContent=hits.length?`找到 ${hits.length} 处`+(hits.length>80?'，显示前 80 处':''):'没有找到匹配内容，换个关键词试试';res.appendChild(c);
+  hits.slice(0,80).forEach(p=>{const t=p.textContent;const i=t.search(re);const s=Math.max(0,i-24);
+    const snip=(s>0?'…':'')+t.slice(s,i+v.length+48)+(i+v.length+48<t.length?'…':'');
+    const b=document.createElement('button');b.type='button';
+    b.innerHTML='<small></small><span></span>';b.querySelector('small').textContent=secName(p);
+    b.querySelector('span').innerHTML=snip.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])).replace(new RegExp(escRe(v.replace(/[&<>]/g,'')),'gi'),m=>'<mark>'+m+'</mark>');
+    b.onclick=()=>{if(getComputedStyle(p).display==='none'){$('#skim').click()}res.classList.remove('on');p.scrollIntoView({block:'center'});p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash')};
+    b.onkeydown=e=>{if(e.key==='ArrowDown'&&b.nextSibling){e.preventDefault();b.nextSibling.focus()}if(e.key==='ArrowUp'){e.preventDefault();(b.previousSibling&&b.previousSibling.tagName==='BUTTON'?b.previousSibling:q).focus()}};
+    res.appendChild(b)});
+  res.classList.add('on')}
+})();
+</script>
+</body>
+</html>
