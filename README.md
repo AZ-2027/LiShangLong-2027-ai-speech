@@ -1,6 +1,7 @@
 # 2027，AI开始收账 · 李尚龙年度演讲全文
 
 Source article from his offical WeChat account: https://mp.weixin.qq.com/s/bXNfmy25K9DOh3mrVMyZZg
+
 A navigable, single-page reading edition of the speech: full text, 12 accounts with subsections, search, and a skim mode.
 
 ## Files
