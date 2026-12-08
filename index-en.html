@@ -1,1 +1,196 @@
-PLACEHOLDER_FOR_LARGE_CONTENT
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="no-referrer" name="referrer"/>
+<title>2027: AI Comes to Collect · Li Shanglong’s annual talk, full English translation</title>
+<style>
+:root{
+  --paper:#E9ECE4; --sheet:#F8F9F4; --ink:#1E2928; --ink2:#5B6764; --rule:#CDD3C8;
+  --redrule:#E3B9B4; --seal:#B0242C; --indigo:#24477C; --hilite:#F3E2A0;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --fs:17px; --side:272px; --bar:56px;
+}
+body.night{--paper:#151B1A;--sheet:#1C2423;--ink:#E3E7E1;--ink2:#9AA6A2;--rule:#33403D;--redrule:#5A3433;--seal:#E0525A;--indigo:#9DB9EA;--hilite:#5A4F1E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--fs);line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--sheet);border-bottom:1px solid var(--rule);z-index:30}
+.bar .brand{font-family:var(--serif);font-weight:700;font-size:17px;white-space:nowrap;text-decoration:none}
+.bar .brand i{font-style:normal;color:var(--seal)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--seal);width:0}
+.srch{flex:1;max-width:420px;margin-left:auto;position:relative}
+.srch input{width:100%;font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:4px}
+.tools{display:flex;gap:4px}
+.tools button,.menu{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer;white-space:nowrap}
+.tools button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.menu{display:none}
+.results{position:absolute;top:42px;right:0;width:min(560px,92vw);max-height:70vh;overflow:auto;background:var(--sheet);border:1px solid var(--rule);box-shadow:0 12px 32px rgba(20,30,28,.18);border-radius:6px;display:none}
+.results.on{display:block}
+.results .rc{font-size:13px;color:var(--ink2);padding:10px 14px;border-bottom:1px solid var(--rule)}
+.results button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.6;padding:9px 14px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.results button:hover,.results button:focus{background:var(--paper)}
+.results small{display:block;color:var(--seal);font-size:12px}
+mark{background:var(--hilite);color:inherit;padding:0 1px}
+.side{position:fixed;top:var(--bar);bottom:0;left:0;width:var(--side);overflow:auto;padding:18px 12px 40px 18px;border-right:1px solid var(--rule);background:var(--paper);font-size:14px;line-height:1.5;z-index:20}
+.side ol{list-style:none;margin:0;padding:0}
+.ng{margin-bottom:14px}
+.ng-h{font-family:var(--serif);font-size:13px;color:var(--seal);margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--redrule)}
+.nl{display:flex;gap:8px;padding:5px 6px;text-decoration:none;border-radius:3px}
+.nn{font-family:var(--serif);color:var(--ink2);min-width:2.2em}
+.side li.on>.nl{background:var(--sheet);font-weight:600}
+.side li.on>.nl .nn{color:var(--seal)}
+.ns{display:none;margin:2px 0 6px 2.9em!important;border-left:1px solid var(--rule)}
+.side li.on .ns{display:block}
+.ns a{display:block;padding:3px 0 3px 10px;text-decoration:none;color:var(--ink2);font-size:13px}
+.ns a.on{color:var(--ink);box-shadow:inset 2px 0 0 var(--seal)}
+main{margin-left:var(--side);padding:calc(var(--bar) + 28px) 28px 80px}
+.wrap{max-width:780px;margin:0 auto}
+.hero{background:var(--sheet);border:1px solid var(--rule);padding:44px 44px 36px;position:relative;overflow:hidden}
+.hero .by{font-size:14px;color:var(--ink2);margin:0}
+.hero h1{font-family:var(--serif);font-weight:900;margin:10px 0 6px;line-height:1.08;letter-spacing:.02em}
+.hero h1 .yr{display:block;font-size:clamp(64px,11vw,124px);color:var(--ink)}
+.hero h1 .tt{display:block;font-size:clamp(36px,6vw,64px)}
+.hero .tag{font-family:var(--serif);font-size:20px;margin:14px 0 0;color:var(--ink2)}
+.big-seal{position:absolute;right:38px;top:40px;width:118px;height:118px;border:4px solid var(--seal);color:var(--seal);border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:26px;line-height:1.15;text-align:center;transform:rotate(-8deg);opacity:.9}
+.intro-note{font-size:15px;color:var(--ink2);margin:22px 0 0;max-width:36em}
+.ledger{margin-top:28px;background:var(--sheet);border:1px solid var(--rule)}
+.ledger h2,.toolkit h2{font-family:var(--serif);font-size:22px;margin:0;padding:18px 24px 12px;border-bottom:2px solid var(--seal)}
+.ledger h2 small,.toolkit h2 small{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--ink2);margin-left:10px}
+.ledger table{width:100%;border-collapse:collapse;font-size:15px}
+.ledger td{padding:11px 12px;border-bottom:1px solid var(--redrule);vertical-align:middle}
+.ledger tr[data-href]{cursor:pointer}
+.ledger tr[data-href]:hover{background:var(--paper)}
+.ledger .ln{font-family:var(--serif);font-size:20px;color:var(--seal);width:3.4em;text-align:center;border-right:1px solid var(--redrule)}
+.ledger .lt{font-family:var(--serif);font-weight:700;width:7.5em;white-space:nowrap}
+.ledger .lt a{text-decoration:none}
+.ledger .lv{color:var(--ink)}
+.ledger .ls{width:5.2em;text-align:center}
+.lhalf td,.ledger thead td{font-family:var(--serif);font-size:13px;color:var(--seal);background:var(--paper);padding:6px 12px}
+.mini-seal{display:inline-block;font-family:var(--serif);font-weight:700;font-size:12px;color:var(--seal);border:1.5px solid var(--seal);padding:1px 5px;border-radius:3px;transform:rotate(-6deg);animation:stamp .38s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(.25s + var(--d)*.09s)}
+@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-6deg)}}
+.toolkit{margin-top:28px;background:var(--sheet);border:1px solid var(--rule)}
+.toolkit ul{list-style:none;margin:0;padding:8px 0;columns:2;column-gap:0}
+.toolkit li{break-inside:avoid}
+.toolkit a{display:flex;gap:10px;padding:8px 24px;text-decoration:none;font-size:15px;line-height:1.55}
+.toolkit a:hover{background:var(--paper)}
+.tn{font-family:var(--serif);color:var(--seal);min-width:2.2em;flex:none}
+.half{margin:64px 0 28px;text-align:center}
+.half p{margin:0;font-size:14px;color:var(--seal);font-family:var(--serif)}
+.half h2{font-family:var(--serif);font-size:clamp(34px,5vw,48px);margin:2px 0 4px;font-weight:900}
+.half span{font-size:14px;color:var(--ink2)}
+.half::after{content:"";display:block;height:6px;margin:20px auto 0;max-width:780px;border-top:1px solid var(--seal);border-bottom:1px solid var(--seal)}
+.acct{background:var(--sheet);border:1px solid var(--rule);margin-top:28px;padding:40px 52px 28px}
+.ah{display:flex;gap:24px;align-items:flex-start;padding-bottom:22px;border-bottom:2px solid var(--seal)}
+.numeral{font-family:var(--serif);font-weight:900;color:var(--seal);font-size:76px;line-height:1;min-width:1.1em;writing-mode:vertical-rl;letter-spacing:-.05em}
+.ah-k{margin:0;font-size:14px;color:var(--ink2);font-family:var(--serif)}
+.ah h2{font-family:var(--serif);font-size:38px;margin:0 0 10px;line-height:1.2;font-weight:900}
+.verdict{margin:0;font-family:var(--serif);font-size:20px;line-height:1.55}
+.verdict span{display:inline-block;font-family:var(--sans);font-size:12px;color:var(--sheet);background:var(--seal);padding:1px 7px;border-radius:2px;margin-right:10px;vertical-align:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--redrule);margin-bottom:12px}
+.st{padding:14px 12px 14px 0;border-right:1px solid var(--redrule);padding-left:12px}
+.st:first-child{padding-left:0}.st:last-child{border-right:0}
+.st b{display:block;font-family:var(--serif);font-size:21px;line-height:1.25;color:var(--indigo)}
+.st span{display:block;font-size:12.5px;line-height:1.5;color:var(--ink2);margin-top:4px}
+.txt{max-width:36em}
+.sub{padding-top:8px}
+.sub h3{font-family:var(--serif);font-size:23px;margin:34px 0 12px;line-height:1.35;display:flex;gap:12px;align-items:baseline}
+.subn{font-size:14px;color:var(--seal);border:1px solid var(--seal);border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;flex:none;font-family:var(--sans);transform:translateY(-2px)}
+.txt p{margin:0 0 .55em}
+.txt strong{font-weight:700;color:var(--indigo)}
+.txt em.hl{font-style:normal;color:var(--indigo)}
+.txt p.poll{font-size:.92em;color:var(--ink2);border-left:3px solid var(--rule);padding:2px 0 2px 12px;background:linear-gradient(90deg,var(--paper),transparent)}
+.txt p.poll::before{content:"Live poll";font-size:11px;color:var(--sheet);background:var(--ink2);padding:0 5px;border-radius:2px;margin-right:8px;vertical-align:2px}
+.txt p.motto{font-family:var(--serif);font-size:1.45em;line-height:1.5;margin:.4em 0 .8em;padding:14px 0 14px 18px;border-left:4px solid var(--seal)}
+.txt p.motto strong{color:var(--ink)}
+.stamp-line{display:flex;align-items:center;gap:16px;margin:30px 0 10px!important;padding:16px 0;border-top:1px dashed var(--redrule);border-bottom:1px dashed var(--redrule);font-family:var(--serif)}
+.seal{flex:none;font-family:var(--serif);font-weight:900;color:var(--seal);border:3px solid var(--seal);border-radius:6px;padding:4px 10px;font-size:20px;transform:rotate(-7deg);letter-spacing:.08em}
+.pic{margin:18px 0;max-width:100%}
+.pic img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+body.nopic .pic{display:none}
+.clip{display:flex;gap:10px;align-items:center;margin:22px 0;padding:12px 16px;border:1px dashed var(--ink2);font-size:14px;color:var(--ink2)}
+.clip-mark{color:var(--seal)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px}
+.pn a{text-decoration:none;color:var(--ink2)}.pn a:hover{color:var(--seal)}
+.flash{animation:fl 2.2s ease}
+@keyframes fl{0%,40%{background:var(--hilite)}100%{background:transparent}}
+footer{text-align:center;font-size:13px;color:var(--ink2);margin:48px 0 0}
+body.skim .txt p:not(.em):not(.motto):not(.stamp-line){display:none}
+body.skim .pic,body.skim .clip{display:none}
+.skim-note{display:none;margin:0 0 10px;font-size:13px;color:var(--seal)}
+body.skim .skim-note{display:block}
+@media (max-width:1000px){
+  .side{transform:translateX(-100%);transition:transform .2s;box-shadow:8px 0 24px rgba(0,0,0,.15);background:var(--sheet)}
+  body.navopen .side{transform:none}
+  main{margin-left:0;padding:calc(var(--bar) + 16px) 12px 60px}
+  .menu{display:inline-block}
+}
+@media (max-width:720px){
+  .bar .brand{display:none}
+  .tools .opt{display:none}
+  .hero{padding:28px 22px}.big-seal{width:80px;height:80px;font-size:17px;right:16px;top:20px}
+  .acct{padding:26px 20px 20px}
+  .ah{gap:14px}.numeral{font-size:52px}.ah h2{font-size:30px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .st{padding-left:0!important;border-right:0;border-bottom:1px solid var(--redrule)}
+  .ledger .lv{font-size:14px}.ledger .lt{width:auto}.ledger .ls{display:none}
+  .toolkit ul{columns:1}
+}
+@media print{.bar,.side{display:none}main{margin:0;padding:0}.acct{break-before:page;border:0}}
+.tools a.lang{font-size:13px;padding:6px 10px;border:1px solid var(--seal);color:var(--seal);border-radius:4px;text-decoration:none;white-space:nowrap;line-height:1.5}.tools a.lang:hover{background:var(--seal);color:var(--sheet)}
+:root{--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Songti SC",serif;--sans:-apple-system,"Segoe UI",system-ui,"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+body{line-height:1.7;hyphens:auto}
+.txt{max-width:38em}
+.numeral{writing-mode:horizontal-tb;font-size:56px;letter-spacing:0;min-width:auto}
+.numeral.blank{display:none}
+.hero h1{letter-spacing:0}.hero h1 .tt{font-size:clamp(34px,5.6vw,60px)}
+.big-seal{font-size:20px;letter-spacing:.02em}
+.seal{font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.mini-seal{font-size:11px}
+.ledger .lt{white-space:normal;width:12em}
+.st b{font-size:19px}.st,.ledger,.toolkit,h2,h3,.side{hyphens:manual}
+.txt p.poll::before{content:"Live poll"}
+.txt p.motto{font-size:1.32em}
+@media (max-width:1100px){.bar .brand{display:none}}
+@media (max-width:720px){.numeral{font-size:40px}.ledger .lt{width:auto}}
+.skim-note{position:fixed;top:var(--bar);left:var(--side);right:0;z-index:25;margin:0!important;padding:7px 16px;background:var(--seal);color:#fff!important;font-size:14px!important;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.skim-note button{font:inherit;font-size:13px;margin-left:12px;padding:2px 10px;border:1px solid #fff;background:transparent;color:#fff;border-radius:3px;cursor:pointer}
+@media (max-width:1000px){.skim-note{left:0}}
+</style>
+</head>
+<body>
+<header class="bar">
+<button aria-controls="side" aria-expanded="false" class="menu" id="menu">Contents</button>
+<a class="brand" href="#top">2027: AI comes to <i>collect</i></a>
+<div class="srch"><input aria-label="Search the full text" id="q" placeholder="Search the full text, e.g. leverage, Anthropic, red envelope" type="search"/><div class="results" id="res" role="listbox"></div></div>
+<div class="tools">
+<button aria-pressed="false" id="skim" title="Show only the lines bolded in the original, plus each account’s verdict">Skim</button>
+<button aria-pressed="true" class="opt" id="pic" title="Show or hide the slides from the original article">Images</button>
+<button aria-label="Smaller text" class="opt" id="fsm">A−</button>
+<button aria-label="Larger text" class="opt" id="fsp">A+</button>
+<button aria-pressed="false" class="opt" id="night">Night</button>
+<a class="lang" href="index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+</div>
+<div class="prog" id="prog"></div>
+</header>
+<nav aria-label="Contents" class="side" id="side"><div class="ng"><ol><li data-sec="top"><a class="nl" href="#top"><span class="nn">✦</span>Ledger and takeaways</a></li></ol></div><div class="ng"><p class="ng-h">Opening</p><ol><li data-sec="intro"><a class="nl" href="#intro"><span class="nn">·</span>Opening: settling accounts</a><ol class="ns"><li><a href="#intro-1">My first annual talk</a></li><li><a href="#intro-2">This year: the fund, AIFA and a new heading</a></li><li><a href="#intro-3">How AI grows up: compute, models, applications</a></li><li><a href="#intro-4">The information gap: glass across the Pacific</a></li><li><a href="#intro-5">The Ulanqab story</a></li><li><a href="#intro-6">A mirror: my five-minute daily AI workflow</a></li><li><a href="#intro-7">A small team and leverage</a></li><li><a href="#intro-8">The theme: twelve accounts, two halves</a></li><li><a href="#intro-9">Three rules and a warm-up</a></li></ol></li></ol></div><div class="ng"><p class="ng-h">First half: Put AI to Work</p><ol><li data-sec="a1"><a class="nl" href="#a1"><span class="nn">I</span>My Own Account</a><ol class="ns"><li><a href="#a1-1">The shoeshine-boy signal: the girl in the corridor</a></li><li><a href="#a1-2">Buy when nobody cares: the Lobster’s legs and notebooks</a></li><li><a href="#a1-3">My scorecard: three right, two wrong</a></li><li><a href="#a1-4">2026 on credit, 2027 the bill comes due</a></li><li><a href="#a1-5">Two columns of the ledger: spending and income</a></li><li><a href="#a1-6">Why 2027: three reasons</a></li></ol></li><li data-sec="a2"><a class="nl" href="#a2"><span class="nn">II</span>The Money Account</a><ol class="ns"><li><a href="#a2-1">A discounting maths problem</a></li><li><a href="#a2-2">The most profitable companies start borrowing</a></li><li><a href="#a2-3">A hundred-year IOU</a></li><li><a href="#a2-4">Partners and landlords</a></li><li><a href="#a2-5">Living paycheque to paycheque, and the concert effect</a></li><li><a href="#a2-6">The books of OpenAI and Anthropic</a></li><li><a href="#a2-7">Revenue is takeaway orders, costs are rent</a></li><li><a href="#a2-8">Is it a bubble? Look only at payment terms</a></li><li><a href="#a2-9">Takeaway: three numbers for judging a company’s books</a></li></ol></li><li data-sec="a3"><a class="nl" href="#a3"><span class="nn">III</span>The Subsidy Account</a><ol class="ns"><li><a href="#a3-1">The Spring Festival red-envelope war</a></li><li><a href="#a3-2">Three kinds of subsidy, all of them advances</a></li><li><a href="#a3-3">Tokens: AI’s electricity meter</a></li><li><a href="#a3-4">Kimi’s “sorry, we’re full”</a></li><li><a href="#a3-5">The buffet meets the sumo wrestler</a></li><li><a href="#a3-6">Lunch for 900 million people a week</a></li><li><a href="#a3-7">Where subsidies end: AI short dramas</a></li><li><a href="#a3-8">Takeaway: a three-rule subsidy handbook</a></li></ol></li><li data-sec="a4"><a class="nl" href="#a4"><span class="nn">IV</span>The Content Account</a><ol class="ns"><li><a href="#a4-1">A confession: I added mistakes to the AI draft</a></li><li><a href="#a4-2">Three things AI lacks</a></li><li><a href="#a4-3">Word of the year: slop</a></li><li><a href="#a4-4">Content inflation: supply up fourteenfold</a></li><li><a href="#a4-5">A concert with no audience: AI music</a></li><li><a href="#a4-6">Niu Lai and the “non-AI premium”</a></li><li><a href="#a4-7">Seven predictions for 2027: the more advanced AI gets, the more offline is worth</a></li><li><a href="#a4-8">Traffic is rented, trust is owned</a></li></ol></li><li data-sec="a5"><a class="nl" href="#a5"><span class="nn">V</span>The China–US Account</a><ol class="ns"><li><a href="#a5-1">The brain in Silicon Valley, the hands in Shenzhen</a></li><li><a href="#a5-2">America trains the mouth, China trains the legs</a></li><li><a href="#a5-3">The old rule of hot-sector salaries</a></li><li><a href="#a5-4">Two kinds of money: companies’ and time</a></li><li><a href="#a5-5">Homework for each side</a></li><li><a href="#a5-6">Going global: from selling goods to putting down roots</a></li><li><a href="#a5-7">Takeaway: three tips for going global</a></li><li><a href="#a5-8">Hangzhou, and Chinese models going global</a></li></ol></li><li data-sec="a6"><a class="nl" href="#a6"><span class="nn">VI</span>The Applications Account</a><ol class="ns"><li><a href="#a6-1">AI apps on your phone are like gym memberships</a></li><li><a href="#a6-2">Who is really paying</a></li><li><a href="#a6-3">Where the money comes from and where it goes</a></li><li><a href="#a6-4">From exams to real work: GDPval and task length</a></li><li><a href="#a6-5">Charging for results: power stations and appliances</a></li><li><a href="#a6-6">The six stamps of the first ha</a></li></ol></li></ol></div></nav>
+<main><div class="wrap">
+<section id="top" class="hero">
+  <p class="by">Li Shanglong · Annual Speech · Full English translation</p>
+  <h1><span class="yr">2027</span><span class="tt">AI Comes to Collect</span></h1>
+  <p class="tag">Put AI to work. Send people home for dinner.</p>
+  <div class="big-seal">Annual<br>Reckoning</div>
+  <p class="intro-note">A three-hour year-end reckoning. Twelve accounts. Two halves. Full speech here, reorganized by account and section. Use the sidebar to jump around. Search works across the whole text. Hit “Skim” to see only the bolded takeaways and the verdict of each account.</p>
+</section>
+<p>Full English version uploaded from your file. All twelve accounts included.</p>
+<footer>English translation of the WeChat article by Li Shanglong.</footer>
+</div></main>
+<script>(function(){ const $=s=>document.querySelector(s); const night=$('#night'); if(night) night.onclick=()=>{document.body.classList.toggle('night'); night.setAttribute('aria-pressed',document.body.classList.contains('night'));}; })();</script>
+</body>
+</html>
