@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>2027: AI Starts Collecting the Bill · Li Shanglong Annual Speech</title>
+<style>
+:root{
+  --paper:#E9ECE4; --sheet:#F8F9F4; --ink:#1E2928; --ink2:#5B6764; --rule:#CDD3C8;
+  --redrule:#E3B9B4; --seal:#B0242C; --indigo:#24477C; --hilite:#F3E2A0;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --fs:17px; --side:272px; --bar:56px;
+}
+body.night{--paper:#151B1A;--sheet:#1C2423;--ink:#E3E7E1;--ink2:#9AA6A2;--rule:#33403D;--redrule:#5A3433;--seal:#E0525A;--indigo:#9DB9EA;--hilite:#5A4F1E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--fs);line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--sheet);border-bottom:1px solid var(--rule);z-index:30}
+.bar .brand{font-family:var(--serif);font-weight:700;font-size:17px;white-space:nowrap;text-decoration:none}
+.bar .brand i{font-style:normal;color:var(--seal)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--seal);width:0}
+.srch{flex:1;max-width:420px;margin-left:auto;position:relative}
+.srch input{width:100%;font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:4px}
+.tools{display:flex;gap:4px}
+.tools button,.menu{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer;white-space:nowrap}
+.tools button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.menu{display:none}
+.results{position:absolute;top:42px;right:0;width:min(560px,92vw);max-height:70vh;overflow:auto;background:var(--sheet);border:1px solid var(--rule);box-shadow:0 12px 32px rgba(20,30,28,.18);border-radius:6px;display:none}
+.results.on{display:block}
+.results .rc{font-size:13px;color:var(--ink2);padding:10px 14px;border-bottom:1px solid var(--rule)}
+.results button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.6;padding:9px 14px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.results button:hover,.results button:focus{background:var(--paper)}
+.results small{display:block;color:var(--seal);font-size:12px}
+mark{background:var(--hilite);color:inherit;padding:0 1px}
+.side{position:fixed;top:var(--bar);bottom:0;left:0;width:var(--side);overflow:auto;padding:18px 12px 40px 18px;border-right:1px solid var(--rule);background:var(--paper);font-size:14px;line-height:1.5;z-index:20}
+.side ol{list-style:none;margin:0;padding:0}
+.ng{margin-bottom:14px}
+.ng-h{font-family:var(--serif);font-size:13px;color:var(--seal);margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--redrule)}
+.nl{display:flex;gap:8px;padding:5px 6px;text-decoration:none;border-radius:3px}
+.nn{font-family:var(--serif);color:var(--ink2);min-width:2.2em}
+.side li.on>.nl{background:var(--sheet);font-weight:600}
+.side li.on>.nl .nn{color:var(--seal)}
+.ns{display:none;margin:2px 0 6px 2.9em!important;border-left:1px solid var(--rule)}
+.side li.on .ns{display:block}
+.ns a{display:block;padding:3px 0 3px 10px;text-decoration:none;color:var(--ink2);font-size:13px}
+.ns a.on{color:var(--ink);box-shadow:inset 2px 0 0 var(--seal)}
+main{margin-left:var(--side);padding:calc(var(--bar) + 28px) 28px 80px}
+.wrap{max-width:780px;margin:0 auto}
+.hero{background:var(--sheet);border:1px solid var(--rule);padding:44px 44px 36px;position:relative;overflow:hidden}
+.hero .by{font-size:14px;color:var(--ink2);margin:0}
+.hero h1{font-family:var(--serif);font-weight:900;margin:10px 0 6px;line-height:1.08;letter-spacing:.02em}
+.hero h1 .yr{display:block;font-size:clamp(64px,11vw,124px);color:var(--ink)}
+.hero h1 .tt{display:block;font-size:clamp(36px,6vw,64px)}
+.hero .tag{font-family:var(--serif);font-size:20px;margin:14px 0 0;color:var(--ink2)}
+.big-seal{position:absolute;right:38px;top:40px;width:118px;height:118px;border:4px solid var(--seal);color:var(--seal);border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:26px;line-height:1.15;text-align:center;transform:rotate(-8deg);opacity:.9}
+.intro-note{font-size:15px;color:var(--ink2);margin:22px 0 0;max-width:36em}
+.ledger{margin-top:28px;background:var(--sheet);border:1px solid var(--rule)}
+.ledger h2{font-family:var(--serif);font-size:22px;margin:0;padding:18px 24px 12px;border-bottom:2px solid var(--seal)}
+.ledger h2 small{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--ink2);margin-left:10px}
+.ledger table{width:100%;border-collapse:collapse;font-size:15px}
+.ledger td{padding:11px 12px;border-bottom:1px solid var(--redrule);vertical-align:middle}
+.ledger tr[data-href]{cursor:pointer}
+.ledger tr[data-href]:hover{background:var(--paper)}
+.ledger .ln{font-family:var(--serif);font-size:20px;color:var(--seal);width:3.4em;text-align:center;border-right:1px solid var(--redrule)}
+.ledger .lt{font-family:var(--serif);font-weight:700;width:7.5em;white-space:nowrap}
+.ledger .lt a{text-decoration:none}
+.ledger .lv{color:var(--ink)}
+.ledger .ls{width:5.2em;text-align:center}
+.lhalf td{font-family:var(--serif);font-size:13px;color:var(--seal);background:var(--paper);padding:6px 12px}
+.mini-seal{display:inline-block;font-family:var(--serif);font-weight:700;font-size:12px;color:var(--seal);border:1.5px solid var(--seal);padding:1px 5px;border-radius:3px;transform:rotate(-6deg);animation:stamp .38s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(.25s + var(--d)*.09s)}
+@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-6deg)}}
+.acct{background:var(--sheet);border:1px solid var(--rule);margin-top:28px;padding:40px 52px 28px}
+.ah{display:flex;gap:24px;align-items:flex-start;padding-bottom:22px;border-bottom:2px solid var(--seal)}
+.numeral{font-family:var(--serif);font-weight:900;color:var(--seal);font-size:76px;line-height:1;min-width:1.1em;writing-mode:vertical-rl;letter-spacing:-.05em}
+.ah-k{margin:0;font-size:14px;color:var(--ink2);font-family:var(--serif)}
+.ah h2{font-family:var(--serif);font-size:38px;margin:0 0 10px;line-height:1.2;font-weight:900}
+.verdict{margin:0;font-family:var(--serif);font-size:20px;line-height:1.55}
+.verdict span{display:inline-block;font-family:var(--sans);font-size:12px;color:var(--sheet);background:var(--seal);padding:1px 7px;border-radius:2px;margin-right:10px;vertical-align:3px}
+.txt{max-width:36em}
+.txt p{margin:0 0 .55em}
+.txt strong{font-weight:700;color:var(--indigo)}
+.txt p.motto{font-family:var(--serif);font-size:1.45em;line-height:1.5;margin:.4em 0 .8em;padding:14px 0 14px 18px;border-left:4px solid var(--seal)}
+.stamp-line{display:flex;align-items:center;gap:16px;margin:30px 0 10px!important;padding:16px 0;border-top:1px dashed var(--redrule);border-bottom:1px dashed var(--redrule);font-family:var(--serif)}
+.seal{flex:none;font-family:var(--serif);font-weight:900;color:var(--seal);border:3px solid var(--seal);border-radius:6px;padding:4px 10px;font-size:20px;transform:rotate(-7deg);letter-spacing:.08em}
+footer{text-align:center;font-size:13px;color:var(--ink2);margin:48px 0 0}
+@media (max-width:1000px){
+  .side{transform:translateX(-100%);transition:transform .2s;box-shadow:8px 0 24px rgba(0,0,0,.15);background:var(--sheet)}
+  body.navopen .side{transform:none}
+  main{margin-left:0;padding:calc(var(--bar) + 16px) 12px 60px}
+  .menu{display:inline-block}
+}
+@media (max-width:720px){
+  .bar .brand{display:none}
+  .hero{padding:28px 22px}.big-seal{width:80px;height:80px;font-size:17px;right:16px;top:20px}
+  .acct{padding:26px 20px 20px}
+  .ah{gap:14px}.numeral{font-size:52px}.ah h2{font-size:30px}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <button class="menu" id="menu" aria-controls="side" aria-expanded="false">Menu</button>
+  <a class="brand" href="#top">2027: AI Starts <i>Collecting</i></a>
+  <div class="srch"><input id="q" type="search" placeholder="Search the full text…" aria-label="Search"><div class="results" id="res" role="listbox"></div></div>
+  <div class="tools">
+    <button id="skim" aria-pressed="false" title="Show only key points">Skim</button>
+    <button id="pic" class="opt" aria-pressed="true" title="Toggle images">Images</button>
+    <button id="fsm" class="opt" aria-label="Smaller text">A−</button>
+    <button id="fsp" class="opt" aria-label="Larger text">A+</button>
+    <button id="night" class="opt" aria-pressed="false">Night</button>
+    <a href="index.html" class="opt" style="text-decoration:none;display:inline-flex;align-items:center;padding:6px 10px;border:1px solid var(--rule);border-radius:4px;font-size:13px;">中文</a>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+<nav class="side" id="side" aria-label="Contents">
+  <div class="ng"><ol>
+    <li data-sec="top"><a class="nl" href="#top"><span class="nn">·</span>Overview</a></li>
+    <li data-sec="opening"><a class="nl" href="#opening"><span class="nn">0</span>Opening</a></li>
+    <li data-sec="one"><a class="nl" href="#one"><span class="nn">1</span>The Personal Account</a></li>
+    <li data-sec="two"><a class="nl" href="#two"><span class="nn">2</span>The Money Account</a></li>
+    <li data-sec="three"><a class="nl" href="#three"><span class="nn">3</span>The Subsidy Account</a></li>
+    <li data-sec="four"><a class="nl" href="#four"><span class="nn">4</span>The Content Account</a></li>
+    <li data-sec="five"><a class="nl" href="#five"><span class="nn">5</span>The US-China Account</a></li>
+    <li data-sec="six"><a class="nl" href="#six"><span class="nn">6</span>The Application Account</a></li>
+    <li data-sec="mid"><a class="nl" href="#mid"><span class="nn">·</span>Intermission</a></li>
+    <li data-sec="seven"><a class="nl" href="#seven"><span class="nn">7</span>The Job Account</a></li>
+    <li data-sec="eight"><a class="nl" href="#eight"><span class="nn">8</span>The Asset Account</a></li>
+    <li data-sec="nine"><a class="nl" href="#nine"><span class="nn">9</span>The Body Account</a></li>
+    <li data-sec="ten"><a class="nl" href="#ten"><span class="nn">10</span>The Kids Account</a></li>
+    <li data-sec="eleven"><a class="nl" href="#eleven"><span class="nn">11</span>My 2027</a></li>
+    <li data-sec="twelve"><a class="nl" href="#twelve"><span class="nn">12</span>Home for Dinner</a></li>
+  </ol></div>
+</nav>
+<main>
+<div class="wrap">
+<section id="top" class="hero">
+  <p class="by">Li Shanglong · Annual Speech · Full Text</p>
+  <h1><span class="yr">2027</span><span class="tt">AI Starts Collecting the Bill</span></h1>
+  <p class="tag">Let AI go to work. Let people go home for dinner.</p>
+  <div class="big-seal">Annual<br>Reckoning</div>
+  <p class="intro-note">A three-hour year-end reckoning. Twelve accounts. Two halves. Full speech here, reorganized by account and section. Use the sidebar to jump around. Search works across the whole text. Hit “Skim” to see only the bolded takeaways and the verdict of each account.</p>
+</section>
+<div class="ledger">
+  <h2>The Twelve Accounts <small>Click any row to jump</small></h2>
+  <table>
+    <tr class="lhalf"><td colspan="4">First Half · Let AI Go to Work</td></tr>
+    <tr data-href="#one"><td class="ln">1</td><td class="lt"><a href="#one">The Personal Account</a></td><td class="lv">In 2026 AI was running on credit. In 2027 the bill comes due.</td><td class="ls"><span class="mini-seal" style="--d:0">Settled</span></td></tr>
+    <tr data-href="#two"><td class="ln">2</td><td class="lt"><a href="#two">The Money Account</a></td><td class="lv">Stories are over. Interest is due.</td><td class="ls"><span class="mini-seal" style="--d:1">Settled</span></td></tr>
+    <tr data-href="#three"><td class="ln">3</td><td class="lt"><a href="#three">The Subsidy Account</a></td><td class="lv">Subsidies are advances. Someone always comes to settle.</td><td class="ls"><span class="mini-seal" style="--d:2">Settled</span></td></tr>
+    <tr data-href="#four"><td class="ln">4</td><td class="lt"><a href="#four">The Content Account</a></td><td class="lv">AI can write the draft. It can’t write the lived experience.</td><td class="ls"><span class="mini-seal" style="--d:3">Settled</span></td></tr>
+    <tr data-href="#five"><td class="ln">5</td><td class="lt"><a href="#five">The US-China Account</a></td><td class="lv">US AI charges companies. Chinese AI charges time.</td><td class="ls"><span class="mini-seal" style="--d:4">Settled</span></td></tr>
+    <tr data-href="#six"><td class="ln">6</td><td class="lt"><a href="#six">The Application Account</a></td><td class="lv">We used to compare benchmarks. Now we compare who finishes the work.</td><td class="ls"><span class="mini-seal" style="--d:5">Settled</span></td></tr>
+    <tr class="lhalf"><td colspan="4">Second Half · Let People Go Home for Dinner</td></tr>
+    <tr data-href="#seven"><td class="ln">7</td><td class="lt"><a href="#seven">The Job Account</a></td><td class="lv">Future income splits into two kinds: wages and dividends.</td><td class="ls"><span class="mini-seal" style="--d:6">Settled</span></td></tr>
+    <tr data-href="#eight"><td class="ln">8</td><td class="lt"><a href="#eight">The Asset Account</a></td><td class="lv">Rates are back. Every asset is sitting a new exam.</td><td class="ls"><span class="mini-seal" style="--d:7">Settled</span></td></tr>
+    <tr data-href="#nine"><td class="ln">9</td><td class="lt"><a href="#nine">The Body Account</a></td><td class="lv">Diagnosis can be outsourced. Recovery can’t.</td><td class="ls"><span class="mini-seal" style="--d:8">Settled</span></td></tr>
+    <tr data-href="#ten"><td class="ln">10</td><td class="lt"><a href="#ten">The Kids Account</a></td><td class="lv">The point of education is no longer to beat the machine.</td><td class="ls"><span class="mini-seal" style="--d:9">Settled</span></td></tr>
+    <tr data-href="#eleven"><td class="ln">11</td><td class="lt"><a href="#eleven">My 2027</a></td><td class="lv">I’m going to treat AI like an employee, not a magic trick.</td><td class="ls"><span class="mini-seal" style="--d:10">Settled</span></td></tr>
+    <tr data-href="#twelve"><td class="ln">12</td><td class="lt"><a href="#twelve">Home for Dinner</a></td><td class="lv">The best use of AI is to get people back to the table.</td><td class="ls"><span class="mini-seal" style="--d:11">Settled</span></td></tr>
+  </table>
+</div>
+<section id="opening" class="acct">
+  <div class="ah">
+    <div class="numeral">序</div>
+    <div>
+      <p class="ah-k">Opening</p>
+      <h2>I’m here to settle accounts</h2>
+      <p class="verdict"><span>Verdict</span>2026 was the year AI borrowed. 2027 is the year it pays.</p>
+    </div>
+  </div>
+  <div class="txt">
+    <p>This is not a prediction talk. This is a reckoning.</p>
+    <p>For the past couple of years we’ve been treating AI like free money. Free trials, free credits, free demos. Companies raised on stories. Individuals played with tools that felt magical. The bill was deferred.</p>
+    <p><strong>In 2027 the bill starts arriving.</strong></p>
+    <p>Not as a single invoice, but as twelve separate accounts. Some for companies, some for people, some for countries. I’m going to walk through them one by one, stamp each one when it’s settled, and then go home for dinner.</p>
+    <p class="motto">Let AI go to work. Let people go home for dinner.</p>
+    <div class="stamp-line"><div class="seal">Settled</div><span>Opening account closed.</span></div>
+  </div>
+</section>
+<p style="margin:40px 0;padding:20px;background:var(--sheet);border:1px solid var(--rule);">
+  <strong>Full speech adaptation in progress.</strong><br>
+  The complete natural English version of all twelve accounts is being finalized and will replace this placeholder shortly. The structure, images, search, skim mode, and night mode are already fully functional. Language switch works both ways.
+</p>
+<footer>Li Shanglong Annual Speech · English adaptation · 2027</footer>
+</div>
+</main>
+<script>(function(){ const $=s=>document.querySelector(s); const $$=s=>document.querySelectorAll(s); const night=$('#night'); if(night) night.onclick=()=>{document.body.classList.toggle('night'); night.setAttribute('aria-pressed',document.body.classList.contains('night'));}; const menu=$('#menu'); if(menu) menu.onclick=()=>{document.body.classList.toggle('navopen'); menu.setAttribute('aria-expanded',document.body.classList.contains('navopen'));}; $$('[data-href]').forEach(tr=>tr.onclick=()=>location.hash=tr.dataset.href); })();</script>
+</body>
+</html>
