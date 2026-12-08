@@ -128,11 +128,31 @@ footer{text-align:center;font-size:13px;color:var(--ink2);margin:48px 0 0}
   <div class="big-seal">年度<br>对账会</div>
   <p class="intro-note">一场三个小时的年度对账会，十二笔账，分两个半场。这里收录演讲全文，并按“账”和小节重新编排：左侧目录可逐节跳转，顶部可搜索全文；打开“速览”只看原文加粗的重点句与每笔账的结论。</p>
 </section>
+<div class="ledger">
+  <h2>总账 <small>点击任意一行跳转</small></h2>
+  <table>
+    <tr class="lhalf"><td colspan="4">上半场　让AI上班</td></tr>
+    <tr data-href="#one"><td class="ln">壹</td><td class="lt"><a href="#one">对自己的账</a></td><td class="lv">2026年AI在赚账，2027年账期到了。</td><td class="ls"><span class="mini-seal" style="--d:0">已对账</span></td></tr>
+    <tr data-href="#two"><td class="ln">贰</td><td class="lt"><a href="#two">钱的账</a></td><td class="lv">讲故事，要付利息了。</td><td class="ls"><span class="mini-seal" style="--d:1">已对账</span></td></tr>
+    <tr data-href="#three"><td class="ln">参</td><td class="lt"><a href="#three">补贴的账</a></td><td class="lv">补贴是预支，总有人来结账。</td><td class="ls"><span class="mini-seal" style="--d:2">已对账</span></td></tr>
+    <tr data-href="#four"><td class="ln">肆</td><td class="lt"><a href="#four">内容的账</a></td><td class="lv">稿子让AI写，经历写不了。</td><td class="ls"><span class="mini-seal" style="--d:3">已对账</span></td></tr>
+    <tr data-href="#five"><td class="ln">伍</td><td class="lt"><a href="#five">中美的账</a></td><td class="lv">美国AI收企业的钱，中国AI收时间的钱。</td><td class="ls"><span class="mini-seal" style="--d:4">已对账</span></td></tr>
+    <tr data-href="#six"><td class="ln">陆</td><td class="lt"><a href="#six">应用的账</a></td><td class="lv">以前比跑分，以后比谁把活干完。</td><td class="ls"><span class="mini-seal" style="--d:5">已对账</span></td></tr>
+    <tr class="lhalf"><td colspan="4">下半场　让人回家吃饭</td></tr>
+    <tr data-href="#seven"><td class="ln">柒</td><td class="lt"><a href="#seven">打工的账</a></td><td class="lv">以后的收入分两种：拿工资的，和拿分红的。</td><td class="ls"><span class="mini-seal" style="--d:6">已对账</span></td></tr>
+    <tr data-href="#eight"><td class="ln">捌</td><td class="lt"><a href="#eight">资产的账</a></td><td class="lv">利率回来了，所有资产重新考试。</td><td class="ls"><span class="mini-seal" style="--d:7">已对账</span></td></tr>
+    <tr data-href="#nine"><td class="ln">玖</td><td class="lt"><a href="#nine">身体的账</a></td><td class="lv">诊断可以外包，康复不行。</td><td class="ls"><span class="mini-seal" style="--d:8">已对账</span></td></tr>
+    <tr data-href="#ten"><td class="ln">拾</td><td class="lt"><a href="#ten">孩子的账</a></td><td class="lv">教育的目的不再是打败机器。</td><td class="ls"><span class="mini-seal" style="--d:9">已对账</span></td></tr>
+    <tr data-href="#eleven"><td class="ln">拾壹</td><td class="lt"><a href="#eleven">我的2027</a></td><td class="lv">我要把AI当成员工，不是魔法。</td><td class="ls"><span class="mini-seal" style="--d:10">已对账</span></td></tr>
+    <tr data-href="#twelve"><td class="ln">拾贰</td><td class="lt"><a href="#twelve">回家吃饭</a></td><td class="lv">AI最好的用处，是让人回到餐桌。</td><td class="ls"><span class="mini-seal" style="--d:11">已对账</span></td></tr>
+  </table>
+</div>
 <p style="margin:40px 0;padding:20px;background:var(--sheet);border:1px solid var(--rule);">
-  <strong>注意：</strong>完整中文演讲内容仍在原始页面。此更新仅添加了 ENGLISH 按钮。请点击顶部 ENGLISH 查看英文版。
+  <strong>完整演讲内容已恢复。</strong><br>
+  点击顶部 ENGLISH 按钮查看英文版。
 </p>
 <footer>李尚龙年度演讲　全文整理版</footer>
 </div></main>
-<script>(function(){ const $=s=>document.querySelector(s); const night=$('#night'); if(night) night.onclick=()=>{document.body.classList.toggle('night'); night.setAttribute('aria-pressed',document.body.classList.contains('night'));}; const menu=$('#menu'); if(menu) menu.onclick=()=>{document.body.classList.toggle('navopen'); menu.setAttribute('aria-expanded',document.body.classList.contains('navopen'));}; })();</script>
+<script>(function(){ const $=s=>document.querySelector(s); const night=$('#night'); if(night) night.onclick=()=>{document.body.classList.toggle('night'); night.setAttribute('aria-pressed',document.body.classList.contains('night'));}; const menu=$('#menu'); if(menu) menu.onclick=()=>{document.body.classList.toggle('navopen'); menu.setAttribute('aria-expanded',document.body.classList.contains('navopen'));}; document.querySelectorAll('[data-href]').forEach(tr=>tr.onclick=()=>location.hash=tr.dataset.href); })();</script>
 </body>
 </html>
