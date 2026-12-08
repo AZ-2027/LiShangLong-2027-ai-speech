@@ -1,6 +1,8 @@
 # 2027，AI开始收账 · 李尚龙年度演讲全文
 URL: 
+
 https://az-2027.github.io/LiShangLong-2027-ai-speech/ (Chinese)
+
 https://az-2027.github.io/LiShangLong-2027-ai-speech/index-en.html (English)
 
 Source article from his offical WeChat account: https://mp.weixin.qq.com/s/bXNfmy25K9DOh3mrVMyZZg
